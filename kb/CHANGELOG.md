@@ -12,3 +12,17 @@
 
 ## 2026-12-03 · retro wald-armor
 - auto check "glitch_frames" failed (6); counted against lesson "glitch-frames"
+
+## 2026-12-04 · retro black-sheep
+- new lesson "seated-legs-looked-bent-splayed-and-sofa" (characters)
+- new eye check "Seated legs show fully in trouser colour in front of the seat; no furniture edge crosses a leg"
+- new lesson "characters-lost-legs-or-bodies-at" (camera)
+- new eye check "Everyone in a group shot is whole from head to feet for the whole move"
+- new lesson "story-needed-a-female-lead-but" (voices)
+- new eye check "Each speaker's voice matches the character's gender"
+- new lesson "double-punch-ins-on-a-close-up-pushed" (camera)
+- new eye check "Heads never touch the top edge after a punch-in"
+- new lesson "static-holds-before-and-after-a" (camera)
+- new eye check "No 12+ frame frozen holds"
+- new lesson "mix-came-out-at-18-7-lufs" (sound)
+- new eye check "Loudness between -17.5 and -13.5 LUFS"

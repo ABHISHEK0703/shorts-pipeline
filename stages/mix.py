@@ -61,8 +61,21 @@ def run(ep):
     env = np.convolve(np.abs(vox), np.ones(3600) / 3600, 'same'); duck = 1 - 0.5 * np.clip(env / 0.05, 0, 1)
     out = (vox + music * 0.32 * duck + fx * 0.5)[:N]
     out = np.tanh(out / np.abs(out).max() * 1.6) / np.tanh(1.6) * 0.9
-    sf.write(f'{ep}/audio.wav', out.astype(np.float32), SR)
-    return {'audio_s': round(len(out) / SR, 2), 'cues': len(cues)}
+    # loudness target: Shorts sit around -15 LUFS. Measure, add gain, soft-limit, repeat (quiet voices fell to -18.7)
+    for _ in range(3):
+        sf.write(f'{ep}/audio.wav', out.astype(np.float32), SR)
+        l = lufs(f'{ep}/audio.wav')
+        if l is None or abs(l - TARGET_LUFS) < 0.5: break
+        g = 10 ** ((TARGET_LUFS - l) / 20)
+        out = np.tanh(out * g * 1.2) / np.tanh(1.2) * 0.95 if g > 1 else out * g
+    return {'audio_s': round(len(out) / SR, 2), 'cues': len(cues), 'lufs': l}
+
+
+TARGET_LUFS = -15.0
+def lufs(path):
+    import subprocess
+    lo = subprocess.run(['ffmpeg', '-v', 'info', '-i', path, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    return next((float(x.split('I:')[1].split()[0]) for x in reversed(lo.splitlines()) if 'I:' in x), None)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,124 @@
+{
+ "video": "/home/claude/shorts-pipeline/episodes/black-sheep/black-sheep.mp4",
+ "metrics": {
+  "duration_s": 66.31,
+  "wpm": 212,
+  "words": 232,
+  "mocker_first_s": 19.08,
+  "first_word_s": 0.0,
+  "glitch_frames": 0,
+  "black_white_frames": 0,
+  "frozen_runs": 0,
+  "last_frame_luma": 131.7,
+  "lufs": -15.0,
+  "frames": 1989
+ },
+ "auto": [
+  {
+   "id": "duration",
+   "value": 66.31,
+   "ok": true,
+   "why": "Reference Shorts run 56-78 s; ours target about 60-66"
+  },
+  {
+   "id": "wpm",
+   "value": 212,
+   "ok": true,
+   "why": "Reference narration pace 210-230 wpm"
+  },
+  {
+   "id": "mocker_by",
+   "value": 19.08,
+   "ok": true,
+   "why": "Mocker should arrive by about 25 s"
+  },
+  {
+   "id": "hook_voice",
+   "value": 0.0,
+   "ok": true,
+   "why": "Voice starts on frame 0"
+  },
+  {
+   "id": "glitch_frames",
+   "value": 0,
+   "ok": true,
+   "why": "Broken frames left after the fix pass"
+  },
+  {
+   "id": "black_white",
+   "value": 0,
+   "ok": true,
+   "why": "No black or white frames"
+  },
+  {
+   "id": "frozen_runs",
+   "value": 0,
+   "ok": true,
+   "why": "No 12+ frame frozen holds"
+  },
+  {
+   "id": "last_frame",
+   "value": 131.7,
+   "ok": true,
+   "why": "Last frame must not be blank"
+  },
+  {
+   "id": "loudness",
+   "value": -15.0,
+   "ok": true,
+   "why": "Shorts loudness around -14 to -16 LUFS"
+  }
+ ],
+ "manual": [
+  {
+   "id": "hook-action-frame0",
+   "text": "Frame 0 shows the character doing the hook action",
+   "ok": null
+  },
+  {
+   "id": "accessories-follow-head",
+   "text": "Caps, moustaches and glasses move with the head on tilts and turns",
+   "ok": null
+  },
+  {
+   "id": "seated-correctly",
+   "text": "Seated characters sit on top of the seat with bent knees",
+   "ok": null
+  },
+  {
+   "id": "limbs-outlined",
+   "text": "Every arm and leg has the dark outline; hands are white outlined circles",
+   "ok": null
+  },
+  {
+   "id": "camera-clear-of-models",
+   "text": "Camera never inside a model or close enough to cut a person",
+   "ok": null
+  },
+  {
+   "id": "faces-above-captions",
+   "text": "Faces sit above the caption line in every close-up",
+   "ok": null
+  },
+  {
+   "id": "sets-packed",
+   "text": "Every visible corner of every set has a story prop",
+   "ok": null
+  },
+  {
+   "id": "no-blocking-foreground",
+   "text": "No foreground prop or cloud blocks the shot",
+   "ok": null
+  },
+  {
+   "id": "actions-on-words",
+   "text": "Each action lands on its word, with its sound",
+   "ok": null
+  },
+  {
+   "id": "smooth-impact-shakes",
+   "text": "Impact shakes look smooth, no single-frame jumps",
+   "ok": null
+  }
+ ]
+}

@@ -148,6 +148,48 @@
    "from": [
     "impact-kick-strobe"
    ]
+  },
+  {
+   "id": "seated-legs-show-fully-in-trouser-colour",
+   "text": "Seated legs show fully in trouser colour in front of the seat; no furniture edge crosses a leg",
+   "from": [
+    "seated-legs-looked-bent-splayed-and-sofa"
+   ]
+  },
+  {
+   "id": "everyone-in-a-group-shot-is-whole-from-h",
+   "text": "Everyone in a group shot is whole from head to feet for the whole move",
+   "from": [
+    "characters-lost-legs-or-bodies-at"
+   ]
+  },
+  {
+   "id": "each-speaker-s-voice-matches-the-charact",
+   "text": "Each speaker's voice matches the character's gender",
+   "from": [
+    "story-needed-a-female-lead-but"
+   ]
+  },
+  {
+   "id": "heads-never-touch-the-top-edge-after-a-p",
+   "text": "Heads never touch the top edge after a punch-in",
+   "from": [
+    "double-punch-ins-on-a-close-up-pushed"
+   ]
+  },
+  {
+   "id": "no-12-frame-frozen-holds",
+   "text": "No 12+ frame frozen holds",
+   "from": [
+    "static-holds-before-and-after-a"
+   ]
+  },
+  {
+   "id": "loudness-between-17-5-and-13-5-lufs",
+   "text": "Loudness between -17.5 and -13.5 LUFS",
+   "from": [
+    "mix-came-out-at-18-7-lufs"
+   ]
   }
  ]
 }

@@ -262,7 +262,7 @@ const officeCast = (t: number, shot: string): Actor[] => {
 
 // ---------------------------------------------------------------- shots
 type Cam = {p: V3; l: V3; f: number; roll?: number};
-type Shot = {name: string; set: 'office' | 'kitchen'; s: number; e: number; a: Cam; b: Cam; focus: (t: number) => V3; blur: number; xfade?: boolean; push?: number[]; exact?: boolean};
+type Shot = {name: string; set: 'office' | 'kitchen'; s: number; e: number; a: Cam; b: Cam; focus: (t: number) => V3; blur: number; xfade?: boolean; push?: number[]; exact?: boolean; pushK?: number};
 const C = (p: V3, l: V3, f: number, roll = 0): Cam => ({p, l, f, roll});
 const DH = (t: number) => (t >= T_SIT || !fighting(t) ? headOf(DADP, true) : headOf(DAD_UP, false));
 const MH = headOf(MOMP, true), SH = headOf(SISP, true, true), OH = headOf(SONP, true, true), THH: V3 = [THP[0], 1.2, THP[2]];
@@ -274,7 +274,7 @@ const CARD: V3 = [TABLE.x + 0.35, 0.45, TABLE.z + 0.05];
 export const SHOTS: Shot[] = [
   {name: 'hook', set: 'office', s: 0, e: st('yousee'), a: C([-1.15, 1.55, 4.9], [-1.1, 1.0, -1.2], 64, 0.03), b: C([-1.0, 1.3, 1.0], PARENTS, 44, 0.02), focus: (t) => (t < T_REST - 0.3 ? FAM : PARENTS), blur: 9},
   {name: 'yousee', set: 'office', s: st('yousee'), e: st('setup'), a: C([-0.5, 1.25, 0.9], [SONP[0], 1.0, SONP[2]], 54, -0.04), b: C([-0.1, 1.2, 0.6], [SONP[0], 1.0, SONP[2]], 50, -0.03), focus: () => OH, blur: 12, xfade: true, push: [W('yousee', 'fix')]},
-  {name: 'setup_son', set: 'office', s: st('setup'), e: W('setup', 'Mom') - 0.1, a: C([1.20, 1.02, 0.4], OH, 40, 0.03), b: C([1.25, 1.03, 0.1], OH, 38, 0.03), focus: () => OH, blur: 14, push: [W('setup', 'lies'), W('setup', 'fights')]},
+  {name: 'setup_son', set: 'office', s: st('setup'), e: W('setup', 'Mom') - 0.1, a: C([1.20, 1.02, 0.4], OH, 40, 0.03), b: C([1.25, 1.03, 0.1], OH, 38, 0.03), focus: () => OH, blur: 14, push: [W('setup', 'fights')], pushK: 0.07},
   {name: 'setup_mom', set: 'office', s: W('setup', 'Mom') - 0.1, e: W('setup', 'Dad') - 0.1, a: C([-0.18, 1.17, -0.2], MH, 38, -0.04), b: C([-0.23, 1.18, -0.4], MH, 36, -0.04), focus: () => MH, blur: 15},
   {name: 'setup_dad', set: 'office', s: W('setup', 'Dad') - 0.1, e: W('setup', 'And') - 0.05, a: C([-0.95, 1.17, -0.2], headOf(DADP, true), 38, 0.05), b: C([-1.00, 1.18, -0.45], headOf(DADP, true), 36, 0.06), focus: () => headOf(DADP, true), blur: 15},
   {name: 'setup_sis', set: 'office', s: W('setup', 'And') - 0.05, e: st('therapist'), a: C([0.67, 1.0, 0.1], SH, 40, 0.0), b: C([0.62, 1.0, -0.2], SH, 36, 0.0), focus: () => SH, blur: 15},
@@ -292,10 +292,10 @@ export const SHOTS: Shot[] = [
   {name: 'twist_b', set: 'office', s: W('twist', 'And') - 0.08, e: st('sit'), a: C([0.6, 1.2, 0.6], [0.55, 1.15, -1.3], 42, -0.03), b: C([0.58, 1.18, 0.2], [0.55, 1.16, -1.3], 38, -0.03), focus: () => headOf(SIS_UP, false, true), blur: 14, push: [W('twist', 'skipping')]},
   {name: 'sit', set: 'office', s: st('sit'), e: st('buthow'), a: C([-1.08, 1.45, 1.6], [-1.1, 1.45, -1.2], 44, 0.04), b: C([-1.18, 1.05, 0.5], [-1.2, 1.15, SZ], 42, 0.03), focus: (t) => DH(t), blur: 12},
   {name: 'buthow', set: 'office', s: st('buthow'), e: st('well'), a: C([-0.8, 1.2, 2.9], THH, 44), b: C([-1.1, 1.2, 2.5], THH, 40), focus: () => THH, blur: 13},
-  {name: 'well', set: 'kitchen', s: st('well'), e: st('cooker2'), a: C([1.4, 1.6, 2.9], [0.4, 1.15, -0.95], 50), b: C([1.1, 1.6, 2.35], [0.35, 1.2, -0.95], 48), focus: () => COOKER_TOP, blur: 8, xfade: true, exact: true},
+  {name: 'well', set: 'kitchen', s: st('well'), e: st('cooker2'), a: C([1.4, 1.6, 2.9], [0.45, 1.15, -0.95], 50), b: C([1.3, 1.6, 2.65], [0.45, 1.17, -0.95], 49), focus: () => COOKER_TOP, blur: 8, xfade: true, exact: true},
   {name: 'cooker2', set: 'kitchen', s: st('cooker2'), e: st('pressure'), a: C([0.3, 1.85, 1.2], [0.15, 1.35, -0.95], 46, -0.03), b: C([0.7, 1.7, 3.1], [0.55, 1.1, -0.95], 56, 0.04), focus: () => COOKER, blur: 7, exact: true},
   {name: 'pressure', set: 'office', s: st('pressure'), e: st('label'), a: C([-0.5, 1.45, 2.9], [-0.55, 1.35, -1.9], 54), b: C([-0.55, 1.45, 2.3], [-0.55, 1.4, -1.9], 52), focus: () => [-0.55, 1.3, SZ], blur: 8, xfade: true},
-  {name: 'label', set: 'office', s: st('label'), e: T_NAME - 0.05, a: C([1.05, 1.05, 0.45], [SONP[0], 0.95, SONP[2]], 40, -0.03), b: C([1.25, 1.03, -0.05], [SONP[0], 0.95, SONP[2]], 36, -0.03), focus: () => OH, blur: 14, push: [W('label', 'loud'), W('label', 'different')]},
+  {name: 'label', set: 'office', s: st('label'), e: T_NAME - 0.05, a: C([1.05, 1.05, 0.45], [SONP[0], 0.95, SONP[2]], 40, -0.03), b: C([1.25, 1.03, -0.05], [SONP[0], 0.95, SONP[2]], 36, -0.03), focus: () => OH, blur: 14, push: [W('label', 'different')], pushK: 0.07},
   {name: 'label_b', set: 'office', s: T_NAME - 0.05, e: st('final'), a: C([0.2, 1.38, 4.4], [0.2, 0.78, -1.6], 60, -0.02), b: C([0.2, 1.36, 4.2], [0.2, 0.78, -1.6], 59, -0.02), focus: () => FAM, blur: 6, exact: true},
   {name: 'final', set: 'office', s: st('final'), e: W('final', 'Because') - 0.1, a: C([1.25, 1.1, 0.75], OH, 42, 0.02), b: C([1.3, 1.08, 0.4], OH, 40, 0.02), focus: () => OH, blur: 14, xfade: true},
   {name: 'final_b', set: 'office', s: W('final', 'Because') - 0.1, e: TOTAL, a: C([0.95, 1.15, 1.6], [1.15, 0.8, -1.4], 50, -0.02), b: C([0.2, 1.4, 4.4], [0.2, 0.78, -1.6], 61, -0.03), focus: (t) => (t < T_NEED ? OH : FAM), blur: 6, exact: true},
@@ -333,9 +333,10 @@ const camAt = (shot: Shot, t: number, frame: number): Cam => {
   const roll = lerp(shot.a.roll ?? 0, shot.b.roll ?? 0, e);
   if (shot.name === 'hook' && t < T_REST - 1.0) f *= 1 - 0.0012 * t * FPS;          // slow creep from frame 0, no static hold
   if (shot.name === 'final_b' && t > T_NEED + 0.3) f *= 1 - 0.0011 * (t - T_NEED - 0.3) * FPS;
+  if (shot.name === 'sit') { f *= 1 - 0.0012 * (t - shot.s) * FPS; p[0] += 0.004 * (t - shot.s) * FPS; }   // never a frozen hold around the sit
   for (const pt of shot.push ?? []) {
     const k = clamp((t - pt + 0.05) / (5 / FPS));
-    f *= 1 - 0.12 * (1 - Math.pow(1 - k, 3));
+    f *= 1 - (shot.pushK ?? 0.12) * (1 - Math.pow(1 - k, 3));
   }
   for (const kk of KICKS) {                                            // damped shake: ~10 Hz, 12 frames, never a one-frame strobe
     const age = frame - Math.round(kk.t * FPS);
