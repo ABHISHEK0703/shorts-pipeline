@@ -1,0 +1,31 @@
+{
+ "words": [
+  220,
+  240
+ ],
+ "wpm": [
+  210,
+  230
+ ],
+ "max_named_people": 1,
+ "hook_max_words": 20,
+ "mocker_line_max_words": 10,
+ "hero_line_max_words": 8,
+ "must_have": [
+  "You see,",
+  "But how",
+  "Well, ever"
+ ],
+ "max_exact_numbers": 1,
+ "beats": [
+  "hook",
+  "You see,",
+  "setup",
+  "mocker by ~25 s",
+  "escalation x2-3",
+  "But how...?",
+  "Well, ever...? analogy",
+  "payoff",
+  "loop line"
+ ]
+}

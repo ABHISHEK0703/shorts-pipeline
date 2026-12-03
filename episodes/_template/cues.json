@@ -1,0 +1,122 @@
+[
+ {
+  "sfx": "boom",
+  "at": 0,
+  "gain": 0.9
+ },
+ {
+  "sfx": "whoosh",
+  "at": "yousee",
+  "offset": -0.25,
+  "args": {
+   "d": 0.35
+  },
+  "gain": 0.8
+ },
+ {
+  "sfx": "dun",
+  "at": "hero_line1",
+  "offset": 0.05,
+  "gain": 0.5
+ },
+ {
+  "laugh": "Hah!",
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "at": "mock1",
+  "offset": -0.4,
+  "gain": 0.55
+ },
+ {
+  "sfx": "boing",
+  "at": "laugh_room",
+  "gain": 0.45
+ },
+ {
+  "laugh": "Ha ha ha ha ha!",
+  "voice": "am_fenrir",
+  "speed": 1.25,
+  "at": "laugh_room",
+  "offset": 0.05,
+  "gain": 0.45
+ },
+ {
+  "laugh": "Hah ha ha!",
+  "voice": "am_eric",
+  "speed": 1.2,
+  "at": "laugh_room",
+  "offset": 0.25,
+  "gain": 0.32
+ },
+ {
+  "sfx": "pfft",
+  "at": "mock2",
+  "offset": 0.02,
+  "gain": 0.8
+ },
+ {
+  "sfx": "whistle_down",
+  "at": "collapse:sit",
+  "offset": -0.95,
+  "args": {
+   "d": 0.9
+  },
+  "gain": 0.7
+ },
+ {
+  "sfx": "thud",
+  "at": "collapse:sit",
+  "offset": -0.05,
+  "gain": 1.0
+ },
+ {
+  "sfx": "chime_q",
+  "at": "buthow:end",
+  "offset": -0.4,
+  "gain": 0.9
+ },
+ {
+  "sfx": "whoosh",
+  "at": "well",
+  "offset": -0.25,
+  "args": {
+   "d": 0.4
+  },
+  "gain": 0.5
+ },
+ {
+  "sfx": "scratch",
+  "at": "stops",
+  "offset": -0.05,
+  "gain": 0.9
+ },
+ {
+  "music_cut": [
+   "stops",
+   "final:end"
+  ]
+ },
+ {
+  "sfx": "riser",
+  "at": "final:end",
+  "offset": -1.6,
+  "args": {
+   "d": 1.2
+  },
+  "gain": 0.7
+ },
+ {
+  "sfx": "boom",
+  "at": "final:end",
+  "offset": -0.4,
+  "args": {
+   "d": 0.7
+  },
+  "gain": 0.6
+ },
+ {
+  "sfx": "ding",
+  "at": "final:end",
+  "gain": 0.9
+ }
+]

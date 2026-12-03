@@ -1,0 +1,153 @@
+{
+ "auto": [
+  {
+   "id": "duration",
+   "metric": "duration_s",
+   "op": "between",
+   "value": [
+    56,
+    68
+   ],
+   "why": "Reference Shorts run 56-78 s; ours target about 60-66"
+  },
+  {
+   "id": "wpm",
+   "metric": "wpm",
+   "op": "between",
+   "value": [
+    205,
+    235
+   ],
+   "why": "Reference narration pace 210-230 wpm"
+  },
+  {
+   "id": "mocker_by",
+   "metric": "mocker_first_s",
+   "op": "<=",
+   "value": 28,
+   "why": "Mocker should arrive by about 25 s"
+  },
+  {
+   "id": "hook_voice",
+   "metric": "first_word_s",
+   "op": "<=",
+   "value": 0.1,
+   "why": "Voice starts on frame 0"
+  },
+  {
+   "id": "glitch_frames",
+   "metric": "glitch_frames",
+   "op": "==",
+   "value": 0,
+   "why": "Broken frames left after the fix pass"
+  },
+  {
+   "id": "black_white",
+   "metric": "black_white_frames",
+   "op": "==",
+   "value": 0,
+   "why": "No black or white frames"
+  },
+  {
+   "id": "frozen_runs",
+   "metric": "frozen_runs",
+   "op": "==",
+   "value": 0,
+   "why": "No 12+ frame frozen holds"
+  },
+  {
+   "id": "last_frame",
+   "metric": "last_frame_luma",
+   "op": ">=",
+   "value": 20,
+   "why": "Last frame must not be blank"
+  },
+  {
+   "id": "loudness",
+   "metric": "lufs",
+   "op": "between",
+   "value": [
+    -17.5,
+    -13.5
+   ],
+   "why": "Shorts loudness around -14 to -16 LUFS"
+  }
+ ],
+ "glitch_threshold": 16,
+ "manual": [
+  {
+   "id": "hook-action-frame0",
+   "text": "Frame 0 shows the character doing the hook action",
+   "from": [
+    "hook-frame0",
+    "hook-did-not-start-right-off-the-bat"
+   ]
+  },
+  {
+   "id": "accessories-follow-head",
+   "text": "Caps, moustaches and glasses move with the head on tilts and turns",
+   "from": [
+    "accessories-head"
+   ]
+  },
+  {
+   "id": "seated-correctly",
+   "text": "Seated characters sit on top of the seat with bent knees",
+   "from": [
+    "sit-pose",
+    "officer-s-legs-disappeared-when-he-sat-p"
+   ]
+  },
+  {
+   "id": "limbs-outlined",
+   "text": "Every arm and leg has the dark outline; hands are white outlined circles",
+   "from": [
+    "limb-outlines",
+    "hands-and-legs-had-no-dark-outline-like-"
+   ]
+  },
+  {
+   "id": "camera-clear-of-models",
+   "text": "Camera never inside a model or close enough to cut a person",
+   "from": [
+    "camera-inside-model",
+    "person-cut-by-camera"
+   ]
+  },
+  {
+   "id": "faces-above-captions",
+   "text": "Faces sit above the caption line in every close-up",
+   "from": [
+    "faces-under-captions"
+   ]
+  },
+  {
+   "id": "sets-packed",
+   "text": "Every visible corner of every set has a story prop",
+   "from": [
+    "empty-sets"
+   ]
+  },
+  {
+   "id": "no-blocking-foreground",
+   "text": "No foreground prop or cloud blocks the shot",
+   "from": [
+    "blocking-props"
+   ]
+  },
+  {
+   "id": "actions-on-words",
+   "text": "Each action lands on its word, with its sound",
+   "from": [
+    "action-on-word"
+   ]
+  },
+  {
+   "id": "smooth-impact-shakes",
+   "text": "Impact shakes look smooth, no single-frame jumps",
+   "from": [
+    "impact-kick-strobe"
+   ]
+  }
+ ]
+}

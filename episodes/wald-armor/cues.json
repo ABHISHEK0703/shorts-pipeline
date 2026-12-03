@@ -1,0 +1,373 @@
+[
+ {
+  "sfx": "boom",
+  "at": 0,
+  "gain": 0.9
+ },
+ {
+  "sfx": "boom",
+  "at": "hook:never",
+  "args": {
+   "d": 0.4
+  },
+  "gain": 0.3
+ },
+ {
+  "sfx": "whoosh",
+  "at": "yousee",
+  "offset": -0.25,
+  "args": {
+   "d": 0.35
+  },
+  "gain": 0.8
+ },
+ {
+  "sfx": "drone",
+  "at": "yousee",
+  "span_line": "yousee",
+  "gain": 1.0
+ },
+ {
+  "sfx": "flak",
+  "at": "yousee",
+  "offset": 0.5,
+  "repeat": 6,
+  "every": 0.85,
+  "gain": 0.7
+ },
+ {
+  "sfx": "whistle_down",
+  "at": "yousee",
+  "offset": 1.4,
+  "args": {
+   "d": 1.6
+  },
+  "gain": 0.8
+ },
+ {
+  "sfx": "whoosh",
+  "at": "check",
+  "offset": -0.25,
+  "args": {
+   "d": 0.4
+  },
+  "gain": 0.5
+ },
+ {
+  "sfx": "squeak",
+  "at": "check:red",
+  "gain": 0.9
+ },
+ {
+  "sfx": "stamp",
+  "at": "check:Covered",
+  "offset": 0.05,
+  "gain": 0.9
+ },
+ {
+  "sfx": "stamp",
+  "at": "check:Covered#2",
+  "offset": 0.05,
+  "gain": 0.9
+ },
+ {
+  "sfx": "stamp",
+  "at": "check:Covered#3",
+  "offset": 0.05,
+  "gain": 0.9
+ },
+ {
+  "sfx": "whoosh",
+  "at": "engines",
+  "offset": -0.15,
+  "args": {
+   "d": 0.3
+  },
+  "gain": 0.4
+ },
+ {
+  "sfx": "sparkle",
+  "at": "engines:spotless",
+  "gain": 1.0
+ },
+ {
+  "sfx": "stab",
+  "at": "plan:Armor",
+  "args": {
+   "d": 0.45
+  },
+  "gain": 0.8
+ },
+ {
+  "sfx": "knock",
+  "at": "wald:taps",
+  "gain": 1.0
+ },
+ {
+  "sfx": "knock",
+  "at": "wald:taps",
+  "offset": 0.16,
+  "gain": 0.8
+ },
+ {
+  "sfx": "dun",
+  "at": "wald_line1",
+  "offset": 0.05,
+  "gain": 0.5
+ },
+ {
+  "laugh": "Hah!",
+  "voice": "am_fenrir",
+  "speed": 1.1,
+  "at": "mock1",
+  "offset": -0.4,
+  "gain": 0.55
+ },
+ {
+  "sfx": "whoosh",
+  "at": "mock1",
+  "offset": -0.4,
+  "args": {
+   "d": 0.3,
+   "up": false
+  },
+  "gain": 0.35
+ },
+ {
+  "sfx": "boom",
+  "at": "mock1:engines",
+  "args": {
+   "d": 0.5
+  },
+  "gain": 0.25
+ },
+ {
+  "sfx": "boom",
+  "at": "mock1:nobody",
+  "args": {
+   "d": 0.5
+  },
+  "gain": 0.35
+ },
+ {
+  "sfx": "boing",
+  "at": "laugh_room",
+  "gain": 0.45
+ },
+ {
+  "laugh": "Ha ha ha ha ha!",
+  "voice": "am_fenrir",
+  "speed": 1.25,
+  "at": "laugh_room",
+  "offset": 0.05,
+  "gain": 0.45
+ },
+ {
+  "laugh": "Hah ha ha!",
+  "voice": "am_eric",
+  "speed": 1.2,
+  "at": "laugh_room",
+  "offset": 0.25,
+  "gain": 0.32
+ },
+ {
+  "laugh": "Ha ha ha ha!",
+  "voice": "am_liam",
+  "speed": 1.3,
+  "at": "laugh_room",
+  "offset": 0.5,
+  "gain": 0.28
+ },
+ {
+  "sfx": "whoosh",
+  "at": "more1",
+  "offset": -0.2,
+  "args": {
+   "d": 0.5
+  },
+  "gain": 0.4
+ },
+ {
+  "sfx": "clocktick",
+  "at": "more1",
+  "offset": 0.05,
+  "gain": 0.8
+ },
+ {
+  "sfx": "pop",
+  "spread": {
+   "from": "more1:More",
+   "to": "more1:He",
+   "n": 24
+  },
+  "gain": 0.55
+ },
+ {
+  "sfx": "whoosh",
+  "at": "more1:He",
+  "offset": -0.12,
+  "args": {
+   "d": 0.25
+  },
+  "gain": 0.3
+ },
+ {
+  "sfx": "pfft",
+  "at": "mock2",
+  "offset": 0.02,
+  "gain": 0.8
+ },
+ {
+  "sfx": "boom",
+  "at": "mock2:paint",
+  "args": {
+   "d": 0.5
+  },
+  "gain": 0.3
+ },
+ {
+  "sfx": "pop",
+  "spread": {
+   "from": "more2",
+   "to": "more2:end",
+   "n": 16
+  },
+  "gain": 0.55
+ },
+ {
+  "sfx": "dun",
+  "at": "wald_line3",
+  "offset": 0.02,
+  "gain": 0.6
+ },
+ {
+  "laugh": "Ha ha ha ha! Hah ha ha ha!",
+  "voice": "am_fenrir",
+  "speed": 1.2,
+  "at": "sit",
+  "offset": 0.15,
+  "gain": 0.42
+ },
+ {
+  "sfx": "whistle_down",
+  "at": "sit:sit",
+  "offset": -0.95,
+  "args": {
+   "d": 0.9
+  },
+  "gain": 0.7
+ },
+ {
+  "sfx": "thud",
+  "at": "sit:sit",
+  "offset": -0.05,
+  "gain": 1.0
+ },
+ {
+  "sfx": "creak",
+  "at": "sit:sit",
+  "gain": 0.8
+ },
+ {
+  "sfx": "chime_q",
+  "at": "buthow:shooting",
+  "gain": 0.9
+ },
+ {
+  "sfx": "whoosh",
+  "at": "well",
+  "offset": -0.25,
+  "args": {
+   "d": 0.4
+  },
+  "gain": 0.5
+ },
+ {
+  "sfx": "beep",
+  "at": "well",
+  "offset": 0.8,
+  "repeat": 3,
+  "every": 1.6,
+  "gain": 0.6
+ },
+ {
+  "sfx": "heartbeat",
+  "at": "well:heart",
+  "gain": 0.9
+ },
+ {
+  "sfx": "whoosh",
+  "at": "lost",
+  "offset": -0.25,
+  "args": {
+   "d": 0.4
+  },
+  "gain": 0.5
+ },
+ {
+  "sfx": "sputter",
+  "at": "lost",
+  "span_line": "lost",
+  "gain": 1.0
+ },
+ {
+  "sfx": "whistle_down",
+  "at": "lost",
+  "offset": 0.8,
+  "args": {
+   "d": 2.0
+  },
+  "gain": 0.6
+ },
+ {
+  "sfx": "scratch",
+  "at": "stops",
+  "offset": -0.05,
+  "gain": 0.9
+ },
+ {
+  "music_cut": [
+   "stops",
+   "final:deadliest"
+  ]
+ },
+ {
+  "sfx": "whoosh",
+  "at": "final",
+  "offset": -0.1,
+  "args": {
+   "d": 0.4
+  },
+  "gain": 0.3
+ },
+ {
+  "sfx": "riser",
+  "at": "final:deadliest",
+  "offset": -1.2,
+  "args": {
+   "d": 1.2
+  },
+  "gain": 0.7
+ },
+ {
+  "sfx": "clank",
+  "at": "final:deadliest",
+  "repeat": 4,
+  "every": 0.09,
+  "gain": 0.7
+ },
+ {
+  "sfx": "boom",
+  "at": "final:deadliest",
+  "args": {
+   "d": 0.7
+  },
+  "gain": 0.6
+ },
+ {
+  "sfx": "ding",
+  "at": "final:deadliest",
+  "offset": 0.45,
+  "gain": 0.9
+ }
+]

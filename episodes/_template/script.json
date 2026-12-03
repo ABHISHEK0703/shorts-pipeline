@@ -1,0 +1,77 @@
+[
+ {
+  "id": "hook",
+  "speaker": "narrator",
+  "text": "<One sentence: the strange thing someone did, reason hidden.>"
+ },
+ {
+  "id": "yousee",
+  "speaker": "narrator",
+  "text": "You see, <stakes and one verified number>."
+ },
+ {
+  "id": "setup",
+  "speaker": "narrator",
+  "text": "<The evidence everyone sees, in short repeated fragments.>"
+ },
+ {
+  "id": "hero_line1",
+  "speaker": "hero",
+  "text": "<1-8 words>"
+ },
+ {
+  "id": "mock1",
+  "speaker": "mocker",
+  "text": "<1-10 word sarcastic line>"
+ },
+ {
+  "id": "laugh_room",
+  "speaker": "narrator",
+  "text": "And the whole <room> loses it."
+ },
+ {
+  "id": "more1",
+  "speaker": "narrator",
+  "text": "<Escalation 1.>"
+ },
+ {
+  "id": "mock2",
+  "speaker": "mocker",
+  "text": "<Cockier jab>"
+ },
+ {
+  "id": "more2",
+  "speaker": "narrator",
+  "text": "<Escalation 2.>"
+ },
+ {
+  "id": "collapse",
+  "speaker": "narrator",
+  "text": "Now the <mocker> is laughing so hard he has to sit down."
+ },
+ {
+  "id": "buthow",
+  "speaker": "narrator",
+  "text": "But how <the viewer's question>?"
+ },
+ {
+  "id": "well",
+  "speaker": "narrator",
+  "text": "Well, ever <everyday analogy>?"
+ },
+ {
+  "id": "payoff",
+  "speaker": "narrator",
+  "text": "<What actually happened.>"
+ },
+ {
+  "id": "stops",
+  "speaker": "narrator",
+  "text": "The <mocker> stops laughing."
+ },
+ {
+  "id": "final",
+  "speaker": "narrator",
+  "text": "<Loop line that flips the hook.>"
+ }
+]

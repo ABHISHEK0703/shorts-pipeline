@@ -1,0 +1,22 @@
+[
+ {"id":"hook","speaker":"narrator","text":"He told the army to put armor on the only part of the plane that never got shot."},
+ {"id":"yousee","speaker":"narrator","text":"You see, bombers are getting shot down every single day, and armor is so heavy they can only cover a few spots."},
+ {"id":"check","speaker":"narrator","text":"So every plane that limps home gets checked, and every bullet hole gets a red dot on the map. The wings? Covered. The tail? Covered. The body? Covered."},
+ {"id":"engines","speaker":"narrator","text":"But the engines? Almost spotless."},
+ {"id":"plan","speaker":"narrator","text":"The colonel already knows the answer. Armor the holes."},
+ {"id":"wald","speaker":"narrator","text":"But the new math guy from New York just taps the map and goes,"},
+ {"id":"wald_line1","speaker":"hero","text":"The engines."},
+ {"id":"mock1","speaker":"mocker","text":"The engines? That's the one part nobody's even hitting!"},
+ {"id":"laugh_room","speaker":"narrator","text":"And the whole hangar loses it."},
+ {"id":"more1","speaker":"narrator","text":"A week later, more planes limp home. More holes in the wings. He still points at the engines."},
+ {"id":"mock2","speaker":"mocker","text":"Sure, genius. Want us to armor the paint too?"},
+ {"id":"more2","speaker":"narrator","text":"More holes in the tail."},
+ {"id":"wald_line3","speaker":"hero","text":"Engines."},
+ {"id":"sit","speaker":"narrator","text":"Now the colonel is laughing so hard he has to sit down."},
+ {"id":"buthow","speaker":"narrator","text":"But how do you protect the one part nobody's shooting?"},
+ {"id":"well","speaker":"narrator","text":"Well, ever sat in a hospital waiting room? Tons of people with broken arms. Almost nobody shot in the heart."},
+ {"id":"hospital2","speaker":"narrator","text":"Not because hearts don't get hit. Because those people never make it to the waiting room."},
+ {"id":"lost","speaker":"narrator","text":"The planes hit in the engines didn't come home with holes. They didn't come home at all."},
+ {"id":"stops","speaker":"narrator","text":"The colonel stops laughing."},
+ {"id":"final","speaker":"narrator","text":"Those clean engines weren't the safest part of the plane. They were the deadliest."}
+]

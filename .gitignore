@@ -1,0 +1,13 @@
+models/
+studio/node_modules
+studio/public/audio.wav
+studio/src/timeline.json
+studio/src/active.ts
+episodes/*/*.mp4
+episodes/*/*.wav
+episodes/*/fix/
+episodes/*/stills/
+episodes/*/partframes/
+episodes/*/qa_sheets/
+episodes/*/redo.json
+__pycache__/

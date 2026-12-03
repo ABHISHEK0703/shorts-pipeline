@@ -1,0 +1,22 @@
+{
+ "narrator": {
+  "voice": "am_puck",
+  "speed": 1.15,
+  "gap": 0.12
+ },
+ "hero": {
+  "voice": "am_michael",
+  "speed": 0.95,
+  "gap": 0.25
+ },
+ "mocker": {
+  "voice": "am_fenrir",
+  "speed": 1.08,
+  "gap": 0.22
+ },
+ "crew": [
+  "am_eric",
+  "am_liam"
+ ],
+ "speaker_change_gap": 0.1
+}
