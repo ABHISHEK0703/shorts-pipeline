@@ -1,0 +1,20 @@
+[
+ {"id": "hook", "speaker": "narrator", "text": "She told the parents their troublemaker son wasn't the problem. The rest of the family was."},
+ {"id": "yousee", "speaker": "narrator", "text": "You see, in the 1950s, families would drag one kid to therapy and say, fix him."},
+ {"id": "setup", "speaker": "narrator", "text": "This family has the perfect case. He fails school. He lies. He fights. Mom cries. Dad yells. And his sister? Never a problem."},
+ {"id": "therapist", "speaker": "narrator", "text": "But the therapist just looks around the room and goes,"},
+ {"id": "hero_line1", "speaker": "hero", "text": "Bring everyone. Next week."},
+ {"id": "mock1", "speaker": "mocker", "text": "Everyone? Lady, we're not the ones skipping school!"},
+ {"id": "laugh_room", "speaker": "narrator", "text": "And the whole family loses it."},
+ {"id": "more1", "speaker": "narrator", "text": "But they come back. Every week, the son blows up, and every week, she watches the parents, not him."},
+ {"id": "mock2", "speaker": "mocker", "text": "Sure, doc. Should I go to detention too?"},
+ {"id": "more2", "speaker": "narrator", "text": "Then the son actually gets better. Grades up. No fights."},
+ {"id": "twist", "speaker": "narrator", "text": "Two weeks later, the parents are screaming at each other. And the perfect sister starts skipping school."},
+ {"id": "sit", "speaker": "narrator", "text": "Now dad isn't laughing. He's sitting there, staring at the floor."},
+ {"id": "buthow", "speaker": "narrator", "text": "But how does fixing the bad kid break the whole family?"},
+ {"id": "well", "speaker": "narrator", "text": "Well, ever used a pressure cooker? When the whistle screams, nobody blames the whistle. It's just where the steam escapes."},
+ {"id": "cooker2", "speaker": "narrator", "text": "Plug the whistle, and the steam doesn't vanish. It blows somewhere else."},
+ {"id": "pressure", "speaker": "narrator", "text": "Every family has pressure. Money. Marriage. Old fights nobody mentions."},
+ {"id": "label", "speaker": "narrator", "text": "So one kid gets the label. The loud one. The different one. And now every problem has a name."},
+ {"id": "final", "speaker": "narrator", "text": "That's why every family has a black sheep. Not because one kid was born wrong. Because the family needed one."}
+]
