@@ -1,5 +1,7 @@
 # Shorts pipeline (Ricks-style true-story cartoons)
 
+**Home:** github.com/ABHISHEK0703/shorts-pipeline (private). Every session clones it, makes the video, runs `retro`, then commits and pushes so the knowledge base keeps growing.
+
 One command per stage, from script to an upload-ready 1080×1920 mp4. Every video also teaches the pipeline something: a
 retrospective after each one turns QA results and the creator's corrections into lessons, checks and rules that the next
 video starts from.

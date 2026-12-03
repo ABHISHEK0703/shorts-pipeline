@@ -6,7 +6,7 @@ description: Make a fact-checked ~60s vertical true-story cartoon Short in the R
 # Ricks-style animated Shorts
 
 ## Use the pipeline project and its knowledge base (always)
-The whole workflow lives in the `shorts-pipeline` project: from the creator's GitHub repo if one exists, otherwise ask them to attach `shorts-pipeline.zip`. Never start from scratch when it is available.
+The whole workflow lives in the `shorts-pipeline` project: in the creator's GitHub repo `ABHISHEK0703/shorts-pipeline` (attach it with add_repo, push access, and clone it); only if that fails, ask them to attach `shorts-pipeline.zip`. Never start from scratch when it is available.
 1. `python pipeline.py setup`, then `python pipeline.py new <slug> "<title>"`.
 2. Read `kb/PREFLIGHT.md` before writing anything. Its hard rules override the defaults below.
 3. Work through the stages: `lint`, `voice`, `mix`, `stills`, `render`, `qa`, then `check <slug> <id> pass|fail` for every eye check.
@@ -14,7 +14,7 @@ The whole workflow lives in the `shorts-pipeline` project: from the creator's Gi
 5. After delivery, run `python pipeline.py retro <slug>` and report the changes it lists.
 6. If `kb/SKILL_UPDATES.md` lists lessons, propose them as an edit to this skill, then set `in_skill: true` on those lessons.
 7. When the creator shares views or retention, run `perf` and then `retro` again. Use `kb/INSIGHTS.md` when pitching the next topics.
-8. Commit the kb changes back to the repo (or send the updated zip), so the next session starts from them.
+8. Commit the episode and kb changes and push them to `ABHISHEK0703/shorts-pipeline` main (or send the updated zip), so the next session starts from them.
 
 The sections below are the baseline. The knowledge base is newer and wins where they differ.
 
