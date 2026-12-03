@@ -22,10 +22,13 @@ def run(ep):
     V = json.load(open(f'{ROOT}/kb/voices.json'))
     k = Kokoro(f'{ROOT}/models/kokoro.onnx', f'{ROOT}/models/voices.bin')
     script = json.load(open(f'{ep}/script.json'))
+    try: cast = json.load(open(f'{ep}/meta.json')).get('voices', {})
+    except FileNotFoundError: cast = {}
+    voice_of = lambda spk: V[cast.get(spk, spk)]
     SR = 24000
     chunks, t, tl = [], 0.0, []
     for i, line in enumerate(script):
-        v = V[line['speaker']]
+        v = voice_of(line['speaker'])
         audio, SR = k.create(line['text'], voice=v['voice'], speed=v['speed'], lang='en-us')
         idx = np.where(np.abs(audio) > 0.01)[0]
         audio = audio[max(0, idx[0] - 240): idx[-1] + 480]

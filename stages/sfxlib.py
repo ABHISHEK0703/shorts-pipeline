@@ -84,7 +84,34 @@ def creak():
 def beep():
     return f32(np.sin(2 * np.pi * 1000 * T(0.12)) * 0.08)
 
-LIB = {k: v for k, v in globals().items() if callable(v) and not k.startswith('_') and k not in ('T', 'f32')}
+def _lp(x, a):
+    from scipy.signal import lfilter
+    return f32(lfilter([a], [1, a - 1], x))
+def hiss(d=1.0):
+    """steam hiss: high-passed noise with a soft swell"""
+    tt = T(d); n = rng.standard_normal(len(tt)).astype(np.float32); hp = n - _lp(n, 0.25)
+    return f32(hp * np.minimum(1, tt / 0.06) * np.minimum(1, (d - tt) / 0.15) * 0.22)
+def cooker_whistle(d=1.6):
+    """pressure-cooker whistle: shrill rising tone with flutter, riding on steam"""
+    tt = T(d); f = 2350 + 600 * np.minimum(1, tt / 0.35) + 60 * np.sin(2 * np.pi * 23 * tt)
+    tone = np.sin(2 * np.pi * np.cumsum(f) / SR) + 0.3 * np.sin(2 * np.pi * np.cumsum(2 * f) / SR)
+    env = np.minimum(1, tt / 0.12) * np.minimum(1, (d - tt) / 0.2)
+    return f32(tone * env * 0.16 + hiss(d) * 0.8)
+def rattle(d=0.7):
+    """lid rattling on a pressurised pot"""
+    out = np.zeros(int(d * SR), np.float32); k = 0
+    while k * 0.055 < d - 0.06:
+        i = int(k * 0.055 * SR); c = clank()[: int(0.06 * SR)] * (0.6 + 0.4 * rng.random()); out[i:i + len(c)] += c[: len(out) - i]; k += 1
+    return out * 0.8
+def burst():
+    """steam blowing out sideways: boom + loud hiss"""
+    h = hiss(1.1) * 2.2; b = boom(0.6); h[: len(b)] += b * 0.6; return f32(h)
+def slap():
+    """sticker slapped on"""
+    tt = T(0.12); return f32(rng.standard_normal(len(tt)) * np.exp(-tt * 60) * 0.7 + np.sin(2 * np.pi * 180 * tt) * np.exp(-tt * 40) * 0.5)
+
+
+LIB = {k: v for k, v in globals().items() if callable(v) and not k.startswith('_') and k not in ('T', 'f32', '_lp')}
 
 
 def music_bed(total, bpm=118):

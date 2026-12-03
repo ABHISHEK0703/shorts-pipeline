@@ -1,5 +1,10 @@
 {
  "title": "Why every family has a black sheep",
  "hook_style": "",
- "dramatized": []
+ "dramatized": [
+  "The family is a composite of the identified-patient pattern family therapists documented in the 1950s, not one real case."
+ ],
+ "voices": {
+  "hero": "hero_f"
+ }
 }

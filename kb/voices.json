@@ -18,5 +18,18 @@
   "am_eric",
   "am_liam"
  ],
- "speaker_change_gap": 0.1
+ "speaker_change_gap": 0.1,
+ "hero_f": {
+  "voice": "af_heart",
+  "speed": 0.95,
+  "gap": 0.25,
+  "note": "calm, knowing female lead (doctor, scientist, therapist)"
+ },
+ "mocker_f": {
+  "voice": "af_bella",
+  "speed": 1.08,
+  "gap": 0.22,
+  "note": "sarcastic female doubter"
+ },
+ "_how": "An episode picks a voice per speaker in meta.json, e.g. \"voices\": {\"hero\": \"hero_f\"}. Speaker names in script.json stay narrator/hero/mocker."
 }

@@ -12,8 +12,11 @@ export const line = (id: string) => {
   if (!l) throw new Error('no line ' + id);
   return l;
 };
+/** start of the first (or n-th, "word#2") word in line `id` that starts with `starts` */
 export const wordT = (id: string, starts: string) => {
-  const w = line(id).words.find((x) => x.w.toLowerCase().startsWith(starts.toLowerCase()));
+  const [pre, nth] = starts.split('#');
+  const hits = line(id).words.filter((x) => x.w.toLowerCase().startsWith(pre.toLowerCase()));
+  const w = hits[Number(nth ?? 1) - 1];
   if (!w) throw new Error('no word ' + starts + ' in ' + id);
   return w.s;
 };

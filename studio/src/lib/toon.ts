@@ -495,16 +495,18 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     // chair sit, front view: thighs angle OUT and slightly down over the seat edge (knees spread wide),
     // a clear bend at the knee, shins straight down, feet planted pointing outward. Thighs are thicker than shins.
     for (const side of [-1, 1]) {
-      const h: P2 = [300 + side * 15 * u, hipY + 0.06 * HH];
-      const k: P2 = [300 + side * 33 * u, torsoBot + 0.09 * HH];
-      const f: P2 = [300 + side * 35 * u, sole - 9 * u];
-      // thigh: a thick trouser shape, foreshortened toward camera; knee cap; shin straight down
-      p.stroke([h, k], legW * 2.3 + 2 * LO, INK);
-      p.stroke([k, f], legW * 1.15 + 2 * LO, INK);
-      p.stroke([h, k], legW * 2.3, legCol);
-      p.ell(k[0], k[1], legW * 1.2, legW * 1.1, legCol, 0);
-      p.stroke([k, f], legW * 1.15, legCol);
-      footStroke(p, [f[0] - side * 3 * u, f[1]], [f[0] + side * 11 * u, f[1] - 2 * u], footW, footCol);
+      // natural front-view sit: thighs come toward camera (short, wide trouser), knees about hip width apart,
+      // shins hang straight down in trouser cloth, shoes forward. Drawn on the card in front of the seat.
+      const h: P2 = [300 + side * 16 * u, hipY + 0.04 * HH];
+      const k: P2 = [300 + side * 21 * u, torsoBot + 0.1 * HH];
+      const f: P2 = [300 + side * 22 * u, sole - 10 * u];
+      p.stroke([h, k], legW * 2.9 + 2 * LO, INK);
+      p.stroke([k, f], legW * 1.75 + 2 * LO, INK);
+      p.stroke([h, k], legW * 2.9, legCol);
+      p.ell(k[0], k[1], legW * 1.45, legW * 1.25, legCol, 0);
+      p.stroke([k, f], legW * 1.75, legCol);
+      p.stroke([[k[0] - side * legW * 0.35, k[1] + legW * 0.9], [f[0] - side * legW * 0.3, f[1] - 4 * u]], 1.6 * u, shade(legCol, 0.8));   // trouser crease
+      footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 7 * u, f[1] + 1 * u], footW * 1.1, footCol);
     }
     } else if (mode === "sit") {
     for (const side of [-1, 1]) {

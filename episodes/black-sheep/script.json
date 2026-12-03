@@ -1,7 +1,7 @@
 [
  {"id": "hook", "speaker": "narrator", "text": "She told the parents their troublemaker son wasn't the problem. The rest of the family was."},
  {"id": "yousee", "speaker": "narrator", "text": "You see, in the 1950s, families would drag one kid to therapy and say, fix him."},
- {"id": "setup", "speaker": "narrator", "text": "This family has the perfect case. He fails school. He lies. He fights. Mom cries. Dad yells. And his sister? Never a problem."},
+ {"id": "setup", "speaker": "narrator", "text": "He fails school. He lies. He fights. Mom cries. Dad yells. And his sister? Never a problem."},
  {"id": "therapist", "speaker": "narrator", "text": "But the therapist just looks around the room and goes,"},
  {"id": "hero_line1", "speaker": "hero", "text": "Bring everyone. Next week."},
  {"id": "mock1", "speaker": "mocker", "text": "Everyone? Lady, we're not the ones skipping school!"},
@@ -10,7 +10,7 @@
  {"id": "mock2", "speaker": "mocker", "text": "Sure, doc. Should I go to detention too?"},
  {"id": "more2", "speaker": "narrator", "text": "Then the son actually gets better. Grades up. No fights."},
  {"id": "twist", "speaker": "narrator", "text": "Two weeks later, the parents are screaming at each other. And the perfect sister starts skipping school."},
- {"id": "sit", "speaker": "narrator", "text": "Now dad isn't laughing. He's sitting there, staring at the floor."},
+ {"id": "sit", "speaker": "narrator", "text": "Now dad isn't laughing. He's staring at the floor."},
  {"id": "buthow", "speaker": "narrator", "text": "But how does fixing the bad kid break the whole family?"},
  {"id": "well", "speaker": "narrator", "text": "Well, ever used a pressure cooker? When the whistle screams, nobody blames the whistle. It's just where the steam escapes."},
  {"id": "cooker2", "speaker": "narrator", "text": "Plug the whistle, and the steam doesn't vanish. It blows somewhere else."},
