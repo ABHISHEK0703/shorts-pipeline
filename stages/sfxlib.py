@@ -110,6 +110,17 @@ def slap():
     """sticker slapped on"""
     tt = T(0.12); return f32(rng.standard_normal(len(tt)) * np.exp(-tt * 60) * 0.7 + np.sin(2 * np.pi * 180 * tt) * np.exp(-tt * 40) * 0.5)
 
+def ffwd(d=3.0):
+    """tape fast-forward: warbling high whirr with chipmunk chatter blips"""
+    tt = T(d); f = 900 + 260 * np.sin(2 * np.pi * 7 * tt) + 120 * np.sin(2 * np.pi * 31 * tt)
+    w = np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.08 + rng.standard_normal(len(tt)).astype(np.float32) * 0.03
+    blip = np.zeros(len(tt), np.float32)
+    for k in range(int(d * 9)):
+        i = int((k / 9 + 0.03 * rng.random()) * SR); n = int(0.05 * SR); seg = T(0.05)
+        blip[i:i + n] += (np.sin(2 * np.pi * (1500 + 900 * rng.random()) * seg) * np.exp(-seg * 50) * 0.12)[: len(blip) - i]
+    env = np.minimum(1, tt / 0.15) * np.minimum(1, (d - tt) / 0.2)
+    return f32((w + blip) * env)
+
 
 LIB = {k: v for k, v in globals().items() if callable(v) and not k.startswith('_') and k not in ('T', 'f32', '_lp')}
 

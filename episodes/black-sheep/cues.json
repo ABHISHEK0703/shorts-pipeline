@@ -6,7 +6,7 @@
  },
  {
   "sfx": "stab",
-  "at": "hook:rest",
+  "at": "hook:They",
   "args": {
    "d": 0.45
   },
@@ -23,12 +23,12 @@
  },
  {
   "sfx": "knock",
-  "at": "yousee:drag",
+  "at": "yousee:bring",
   "gain": 0.9
  },
  {
   "sfx": "knock",
-  "at": "yousee:drag",
+  "at": "yousee:bring",
   "offset": 0.17,
   "gain": 0.8
  },
@@ -48,7 +48,7 @@
  },
  {
   "sfx": "stamp",
-  "at": "setup:fails",
+  "at": "setup:Bad",
   "offset": 0.05,
   "gain": 0.9
  },
@@ -79,7 +79,7 @@
  },
  {
   "sfx": "sparkle",
-  "at": "setup:Never",
+  "at": "setup:Perfect",
   "gain": 1.0
  },
  {
@@ -117,7 +117,7 @@
  },
  {
   "sfx": "boom",
-  "at": "mock1:skipping",
+  "at": "mock1:failing",
   "args": {
    "d": 0.5
   },
@@ -201,20 +201,15 @@
  },
  {
   "sfx": "boom",
-  "at": "mock2:detention",
+  "at": "mock2:grounded",
   "args": {
    "d": 0.5
   },
   "gain": 0.3
  },
  {
-  "sfx": "sparkle",
-  "at": "more2:better",
-  "gain": 0.9
- },
- {
   "sfx": "ding",
-  "at": "more2:Grades",
+  "at": "more2:Good",
   "gain": 0.8
  },
  {
@@ -236,7 +231,7 @@
  },
  {
   "sfx": "boom",
-  "at": "twist:screaming",
+  "at": "twist:fighting",
   "args": {
    "d": 0.6
   },
@@ -257,7 +252,7 @@
  },
  {
   "sfx": "whistle_down",
-  "at": "sit:staring",
+  "at": "sit:anymore",
   "offset": -0.9,
   "args": {
    "d": 0.9
@@ -266,13 +261,13 @@
  },
  {
   "sfx": "thud",
-  "at": "sit:staring",
+  "at": "sit:anymore",
   "offset": -0.05,
   "gain": 1.0
  },
  {
   "sfx": "creak",
-  "at": "sit:staring",
+  "at": "sit:anymore",
   "gain": 0.8
  },
  {
@@ -316,7 +311,7 @@
  },
  {
   "sfx": "pop",
-  "at": "cooker2:Plug",
+  "at": "cooker2:Block",
   "gain": 0.9
  },
  {
@@ -329,7 +324,7 @@
  },
  {
   "sfx": "burst",
-  "at": "cooker2:blows",
+  "at": "cooker2:bursts",
   "gain": 0.8
  },
  {
@@ -348,22 +343,22 @@
  },
  {
   "sfx": "pop",
-  "at": "pressure:Marriage",
+  "at": "pressure:Fights",
   "gain": 0.8
  },
  {
   "sfx": "pop",
-  "at": "pressure:Old",
+  "at": "pressure:Stuff",
   "gain": 0.8
  },
  {
   "sfx": "slap",
-  "at": "label:label",
+  "at": "label:blame",
   "gain": 1.0
  },
  {
   "sfx": "thud",
-  "at": "label:label",
+  "at": "label:blame",
   "gain": 0.5
  },
  {
@@ -378,7 +373,7 @@
  },
  {
   "sfx": "stab",
-  "at": "label:name",
+  "at": "label:face",
   "args": {
    "d": 0.45
   },
@@ -387,7 +382,7 @@
  {
   "music_cut": [
    "final:Not",
-   "final:Because"
+   "final:But"
   ]
  },
  {
@@ -401,7 +396,7 @@
  },
  {
   "sfx": "riser",
-  "at": "final:Because",
+  "at": "final:But",
   "offset": -0.9,
   "args": {
    "d": 0.9
@@ -418,8 +413,40 @@
  },
  {
   "sfx": "ding",
-  "at": "final:one",
+  "at": "final:one#2",
   "offset": 0.3,
   "gain": 0.9
+ },
+ {
+  "sfx": "ffwd",
+  "at": "more2",
+  "offset": -0.15,
+  "args": {
+   "d": 3.45
+  },
+  "gain": 0.55
+ },
+ {
+  "sfx": "clocktick",
+  "spread": {
+   "from": "more2",
+   "to": "more2:Good",
+   "n": 18
+  },
+  "gain": 0.45
+ },
+ {
+  "sfx": "pfft",
+  "spread": {
+   "from": "more2:week",
+   "to": "more2:better",
+   "n": 7
+  },
+  "gain": 0.35
+ },
+ {
+  "sfx": "sparkle",
+  "at": "more2:better",
+  "gain": 0.8
  }
 ]
