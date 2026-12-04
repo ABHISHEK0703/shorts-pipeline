@@ -1,34 +1,34 @@
 {
  "video": "/home/claude/shorts-pipeline/episodes/black-sheep/black-sheep.mp4",
  "metrics": {
-  "duration_s": 66.31,
-  "wpm": 212,
-  "words": 232,
-  "mocker_first_s": 19.08,
+  "duration_s": 65.32,
+  "wpm": 217,
+  "words": 234,
+  "mocker_first_s": 17.22,
   "first_word_s": 0.0,
   "glitch_frames": 0,
   "black_white_frames": 0,
   "frozen_runs": 0,
-  "last_frame_luma": 131.7,
-  "lufs": -15.0,
-  "frames": 1989
+  "last_frame_luma": 139.0,
+  "lufs": -15.1,
+  "frames": 1957
  },
  "auto": [
   {
    "id": "duration",
-   "value": 66.31,
+   "value": 65.32,
    "ok": true,
    "why": "Reference Shorts run 56-78 s; ours target about 60-66"
   },
   {
    "id": "wpm",
-   "value": 212,
+   "value": 217,
    "ok": true,
    "why": "Reference narration pace 210-230 wpm"
   },
   {
    "id": "mocker_by",
-   "value": 19.08,
+   "value": 17.22,
    "ok": true,
    "why": "Mocker should arrive by about 25 s"
   },
@@ -58,13 +58,13 @@
   },
   {
    "id": "last_frame",
-   "value": 131.7,
+   "value": 139.0,
    "ok": true,
    "why": "Last frame must not be blank"
   },
   {
    "id": "loudness",
-   "value": -15.0,
+   "value": -15.1,
    "ok": true,
    "why": "Shorts loudness around -14 to -16 LUFS"
   }
@@ -118,6 +118,36 @@
   {
    "id": "smooth-impact-shakes",
    "text": "Impact shakes look smooth, no single-frame jumps",
+   "ok": null
+  },
+  {
+   "id": "seated-legs-show-fully-in-trouser-colour",
+   "text": "Seated legs show fully in trouser colour in front of the seat; no furniture edge crosses a leg",
+   "ok": null
+  },
+  {
+   "id": "everyone-in-a-group-shot-is-whole-from-h",
+   "text": "Everyone in a group shot is whole from head to feet for the whole move",
+   "ok": null
+  },
+  {
+   "id": "each-speaker-s-voice-matches-the-charact",
+   "text": "Each speaker's voice matches the character's gender",
+   "ok": null
+  },
+  {
+   "id": "heads-never-touch-the-top-edge-after-a-p",
+   "text": "Heads never touch the top edge after a punch-in",
+   "ok": null
+  },
+  {
+   "id": "no-12-frame-frozen-holds",
+   "text": "No 12+ frame frozen holds",
+   "ok": null
+  },
+  {
+   "id": "loudness-between-17-5-and-13-5-lufs",
+   "text": "Loudness between -17.5 and -13.5 LUFS",
    "ok": null
   }
  ]

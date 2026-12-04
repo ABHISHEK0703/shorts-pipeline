@@ -297,12 +297,12 @@ export const SHOTS: Shot[] = [
   {name: 'setup_sis', set: 'office', s: W('setup', 'And#2') - 0.05, e: st('therapist'), a: C([0.67, 1.0, 0.1], SH, 40, 0.0), b: C([0.62, 1.0, -0.2], SH, 36, 0.0), focus: () => SH, blur: 15},
   {name: 'therapist', set: 'office', s: st('therapist'), e: st('hero_line1'), a: C([-0.7, 1.2, 3.0], THH, 46, 0.02), b: C([-1.0, 1.2, 2.6], THH, 44, 0.02), focus: () => THH, blur: 12, xfade: true},
   {name: 'hero_line1', set: 'office', s: st('hero_line1'), e: st('mock1') - 0.4, a: C([-1.2, 1.2, 2.55], THH, 42, 0.02), b: C([-1.25, 1.2, 2.4], THH, 40, 0.02), focus: () => THH, blur: 15},
-  {name: 'mock1', set: 'office', s: st('mock1') - 0.4, e: st('laugh_room'), a: C([-0.75, 1.08, -0.15], headOf(DADP, true), 40, -0.06), b: C([-0.80, 1.1, -0.4], headOf(DADP, true), 38, -0.07), focus: () => headOf(DADP, true), blur: 15, push: [W('mock1', 'Lady'), W('mock1', 'failing')]},
+  {name: 'mock1', set: 'office', s: st('mock1') - 0.4, e: st('laugh_room'), a: C([-0.75, 1.08, -0.15], headOf(DADP, true), 40, -0.06), b: C([-0.80, 1.1, -0.4], headOf(DADP, true), 38, -0.07), focus: () => headOf(DADP, true), blur: 15, push: [W('mock1', 'failing')], pushK: 0.07},
   {name: 'laugh_room', set: 'office', s: st('laugh_room'), e: st('more1'), a: C([0.2, 1.38, 4.4], [0.2, 0.78, -1.6], 60, 0.05), b: C([0.2, 1.36, 4.15], [0.2, 0.78, -1.6], 58, 0.03), focus: () => FAM, blur: 6, exact: true},
   {name: 'more1', set: 'office', s: st('more1'), e: T_UP - 0.05, a: C([1.6, 1.6, -0.4], CALP, 44, 0.02), b: C([1.9, 1.75, -1.0], CALP, 40, 0.02), focus: () => CALP, blur: 10, exact: true},
   {name: 'more1b', set: 'office', s: T_UP - 0.05, e: W('more1', 'she') - 0.1, a: C([0.40, 1.25, 1.3], [1.6, 1.25, -1.0], 46, -0.05), b: C([0.50, 1.25, 1.0], [1.6, 1.25, -1.0], 44, -0.05), focus: () => [1.6, 1.2, -1.0], blur: 12},
   {name: 'more1c', set: 'office', s: W('more1', 'she') - 0.1, e: st('mock2'), a: C([-1.05, 1.3, 3.0], THH, 46, 0.03), b: C([-1.2, 1.3, 2.75], THH, 44, 0.03), focus: () => THH, blur: 12},
-  {name: 'mock2', set: 'office', s: st('mock2'), e: st('more2'), a: C([-1.50, 1.1, -0.2], headOf(DADP, true), 40, 0.06), b: C([-1.50, 1.12, -0.45], headOf(DADP, true), 38, 0.07), focus: () => headOf(DADP, true), blur: 15, push: [W('mock2', 'grounded')]},
+  {name: 'mock2', set: 'office', s: st('mock2'), e: st('more2'), a: C([-1.50, 1.1, -0.2], headOf(DADP, true), 40, 0.06), b: C([-1.50, 1.12, -0.45], headOf(DADP, true), 38, 0.07), focus: () => headOf(DADP, true), blur: 15, push: [W('mock2', 'grounded')], pushK: 0.07},
   {name: 'montage', set: 'study', s: st('more2'), e: T_GRADE - 0.12, a: C([-0.3, 1.45, 1.45], [-0.15, 1.0, -1.0], 54, 0.02), b: C([-0.22, 1.42, 1.1], [-0.12, 0.98, -1.0], 50, -0.02), focus: () => [0, 1.1, -0.95], blur: 7, xfade: true, exact: true},
   {name: 'more2b', set: 'office', s: T_GRADE - 0.12, e: st('twist'), a: C([CARD[0] + 0.05, 1.25, CARD[2] + 0.55], CARD, 40), b: C([CARD[0] + 0.05, 1.1, CARD[2] + 0.42], CARD, 38), focus: () => CARD, blur: 14, exact: true},
   {name: 'twist', set: 'office', s: st('twist'), e: W('twist', 'And#3') - 0.08, a: C([-0.68, 1.4, 1.4], [-0.68, 1.5, -1.2], 46, 0.05), b: C([-0.68, 1.45, 0.95], [-0.68, 1.5, -1.2], 42, -0.04), focus: () => [-0.68, 1.55, -1.2], blur: 11, xfade: true},
@@ -315,7 +315,7 @@ export const SHOTS: Shot[] = [
   {name: 'label', set: 'office', s: st('label'), e: T_NAME - 0.05, a: C([1.05, 1.05, 0.45], [SONP[0], 0.95, SONP[2]], 40, -0.03), b: C([1.25, 1.03, -0.05], [SONP[0], 0.95, SONP[2]], 36, -0.03), focus: () => OH, blur: 14, push: [W('label', 'different')], pushK: 0.07},
   {name: 'label_b', set: 'office', s: T_NAME - 0.05, e: st('final'), a: C([0.2, 1.38, 4.4], [0.2, 0.78, -1.6], 60, -0.02), b: C([0.2, 1.36, 4.2], [0.2, 0.78, -1.6], 59, -0.02), focus: () => FAM, blur: 6, exact: true},
   {name: 'final', set: 'office', s: st('final'), e: W('final', 'But') - 0.1, a: C([1.25, 1.1, 0.75], OH, 42, 0.02), b: C([1.3, 1.08, 0.4], OH, 40, 0.02), focus: () => OH, blur: 14, xfade: true},
-  {name: 'final_b', set: 'office', s: W('final', 'But') - 0.1, e: TOTAL, a: C([0.95, 1.15, 1.6], [1.15, 0.8, -1.4], 50, -0.02), b: C([0.2, 1.4, 4.4], [0.2, 0.78, -1.6], 61, -0.03), focus: (t) => (t < T_NEED ? OH : FAM), blur: 6, exact: true},
+  {name: 'final_b', set: 'office', s: W('final', 'But') - 0.1, e: TOTAL, a: C([0.95, 1.15, 1.6], [1.15, 0.8, -1.4], 50, -0.02), b: C([0.2, 1.4, 4.4], [0.2, 0.78, -1.6], 66, -0.03), focus: (t) => (t < T_NEED ? OH : FAM), blur: 6, exact: true},
 ];
 
 export const KICKS: {t: number; amp: number}[] = [
@@ -350,7 +350,7 @@ const camAt = (shot: Shot, t: number, frame: number): Cam => {
   }
   const roll = lerp(shot.a.roll ?? 0, shot.b.roll ?? 0, e);
   if (shot.name === 'hook' && t < T_REST - 1.0) f *= 1 - 0.0012 * t * FPS;          // slow creep from frame 0, no static hold
-  if (shot.name === 'final_b' && t > T_NEED + 0.3) f *= 1 - 0.0011 * (t - T_NEED - 0.3) * FPS;
+  if (shot.name === 'final_b' && t > T_NEED + 0.3) f *= 1 + 0.0009 * (t - T_NEED - 0.3) * FPS;   // slow pull-out: the whole family stays in
   if (shot.name === 'sit') { f *= 1 - 0.0012 * (t - shot.s) * FPS; p[0] += 0.004 * (t - shot.s) * FPS; }   // never a frozen hold around the sit
   for (const pt of shot.push ?? []) {
     const k = clamp((t - pt + 0.05) / (5 / FPS));

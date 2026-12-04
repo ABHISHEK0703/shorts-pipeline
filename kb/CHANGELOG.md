@@ -26,3 +26,11 @@
 - new eye check "No 12+ frame frozen holds"
 - new lesson "mix-came-out-at-18-7-lufs" (sound)
 - new eye check "Loudness between -17.5 and -13.5 LUFS"
+
+## 2026-12-04 · retro black-sheep
+- new lesson "words-were-too-heavy-for-everyone" (script)
+- new eye check "Every word in the script is one a 12-year-old uses"
+- new lesson "every-object-and-character-cast-a" (look)
+- new eye check "No character silhouette shadow on walls or furniture"
+- new lesson "a-change-over-time-getting-better" (story)
+- new eye check "Any 'over weeks/months' beat is shown as a fast-forward montage"
