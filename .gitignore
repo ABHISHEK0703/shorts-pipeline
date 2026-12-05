@@ -11,3 +11,6 @@ episodes/*/partframes/
 episodes/*/qa_sheets/
 episodes/*/redo.json
 __pycache__/
+
+studio/public/tex/
+episodes/*/part.mp4

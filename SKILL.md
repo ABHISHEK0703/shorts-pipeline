@@ -113,3 +113,15 @@ Synthesize everything with numpy and place it by word time.
 
 ## 7. Deliver
 Send the mp4 with one line of context. State which scenes are dramatized. Offer one concrete next tweak.
+
+## World 2.0 — the production look (use for every new set)
+His worlds are game-engine renders, not toon: realistic light, textured surfaces, dense props, low wide cameras.
+- Environments: `studio/src/world.tsx` (HDRI sky light, RailwayPBR, Gravel, BallastBed, Terrain, CanyonWall, Mesa, Tufts, SmokePlume)
+  + `scenery.tsx` (SkyDome, Clouds wispy/cumulus, TelegraphLine, Scatter) + `assets.tsx` (Model: CC0 Kenney/Quaternius GLBs in public/models).
+- Environments are NOT toonified and NOT inked; EffectComposer = N8AO -> lens blur -> bloom -> ACES. Only the 2D character cards keep outlines.
+- Textures are baked once: `python3 stages/bake_textures.py` (public/tex). Never generate noise textures in the browser.
+- Outdoor sun: behind/left of camera so cards cast ground shadows; HDRI 'sky' ~0.9; fog pale blue far (90-520 m).
+- Camera grammar: one rail/floor-level wide shot per location (0.6-0.8 m, fov 55-62), subject mid-ground, focus on the subject.
+- Motion: `motion.tsx` (makePath with fast table + dist, Track, Shot with flash/tracer/rings/impact, SpeedLines, DirArrow, Dust).
+- Render with `render/media.mjs` (API, long timeouts). Lab reel `episodes/lab` is the test bed: change -> stills -> compare to his frame.
+- Delivery: render 1080p, then `python3 pipeline.py upscale <slug>` -> 2160x3840.

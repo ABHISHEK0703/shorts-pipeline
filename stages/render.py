@@ -27,8 +27,7 @@ def stills(ep, frames):
 
 
 def render_range(ep, out, frames=None):
-    cmd = ['npx', 'remotion', 'render', 'src/index.ts', 'Video', out, '--props={"noAudio":true}', *CHROME, '--concurrency=2', '--crf=17', '--x264-preset=veryfast', '--log=error']
-    if frames: cmd.append(f'--frames={frames[0]}-{frames[1]}')
+    cmd = ['node', 'render/media.mjs', out] + ([f'{frames[0]}-{frames[1]}'] if frames else [])
     subprocess.run(cmd, cwd=STUDIO, check=True)
 
 

@@ -91,6 +91,8 @@ def main(a):
         if len(rest) > 1:
             a0, b0 = map(int, rest[1].split('-')); return say(render.run(ep, frames=(a0, b0), base=f'{ep}/silent.mp4'))
         return say(render.run(ep))
+    if cmd == 'upscale':
+        import upscale; return say({'4k': upscale.upscale(f'{ep}/{slug}.mp4', f'{ep}/{slug}_4k.mp4')})
     if cmd == 'qa':
         import qa; return say(qa.run(ep, f'{ep}/{slug}.mp4'))
     if cmd == 'check': return check(slug, rest[1], rest[2], rest[3] if len(rest) > 3 else '')

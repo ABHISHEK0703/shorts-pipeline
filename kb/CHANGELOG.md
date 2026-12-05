@@ -34,3 +34,16 @@
 - new eye check "No character silhouette shadow on walls or furniture"
 - new lesson "a-change-over-time-getting-better" (story)
 - new eye check "Any 'over weeks/months' beat is shown as a fast-forward montage"
+
+## 2026-12-05 · retro lab
+- lesson "empty-sets" recurred (now 2 episodes)
+- lesson "empty-sets": added fix
+- new eye check "Side-by-side with a frame of his: same light quality, texture density and colour richness"
+- new lesson "smoke-from-the-train-looked-like" (look)
+- new eye check "Smoke reads as a rolling column"
+- new lesson "his-railroad-shots-sit-at-rail" (camera)
+- new eye check "Every location has at least one ground-level wide shot"
+- new lesson "full-renders-timed-out-and-models-textur" (render)
+- new eye check "Every model and texture visible in every frame of a full render"
+- new lesson "wanted-4k-highest-quality-output" (delivery)
+- new eye check "Final file is 2160x3840"

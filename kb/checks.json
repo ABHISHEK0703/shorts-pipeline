@@ -211,6 +211,41 @@
    "from": [
     "a-change-over-time-getting-better"
    ]
+  },
+  {
+   "id": "side-by-side-with-a-frame-of-his-same-li",
+   "text": "Side-by-side with a frame of his: same light quality, texture density and colour richness",
+   "from": [
+    "empty-sets"
+   ]
+  },
+  {
+   "id": "smoke-reads-as-a-rolling-column",
+   "text": "Smoke reads as a rolling column",
+   "from": [
+    "smoke-from-the-train-looked-like"
+   ]
+  },
+  {
+   "id": "every-location-has-at-least-one-ground-l",
+   "text": "Every location has at least one ground-level wide shot",
+   "from": [
+    "his-railroad-shots-sit-at-rail"
+   ]
+  },
+  {
+   "id": "every-model-and-texture-visible-in-every",
+   "text": "Every model and texture visible in every frame of a full render",
+   "from": [
+    "full-renders-timed-out-and-models-textur"
+   ]
+  },
+  {
+   "id": "final-file-is-2160x3840",
+   "text": "Final file is 2160x3840",
+   "from": [
+    "wanted-4k-highest-quality-output"
+   ]
   }
  ]
 }
