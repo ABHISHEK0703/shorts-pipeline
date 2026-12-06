@@ -4,7 +4,43 @@ import {Box, Cyl, useCanvasTexture} from './three-parts';
 // Son's study corner for the fast-forward montage. Back wall z -1.6, desk front panel at z DESK.z + 0.35 (closed:
 // it hides the legs of whoever sits behind it). `ff` 0..1 is montage progress: it drives day/night, the clock,
 // the calendar, the book pile and the star chart.
-export const DESK = {x: 0, z: -0.55, top: 0.76};
+export const DESK = {x: 0, z: -0.55, top: 0.7};
+// open notebook at the back edge of the desk, right under the boy's hands (desk-local z -0.24)
+export const BOOK = {x: 0.02, z: -0.24, w: 0.5, d: 0.22};
+const PAGE_LINES = 7, PAGES = 3;
+/** handwriting progress over the fast-forward: which page, which line, how far along it (0..1) */
+export const writeState = (ff: number) => {
+  const k = Math.min(0.9999, Math.max(0, ff)) * PAGES, page = Math.floor(k), f = (k - page) * PAGE_LINES;
+  return {page, line: Math.floor(f), q: f - Math.floor(f)};
+};
+/** world x of the pencil tip on the right-hand page */
+export const writeX = (ff: number) => { const w = writeState(ff); return DESK.x + BOOK.x - BOOK.w / 2 + BOOK.w * (590 + w.q * 410) / 1024; };
+const NotebookPages: React.FC<{ff: number}> = ({ff}) => {
+  const w = writeState(ff), key = `${w.page}:${w.line}:${Math.round(w.q * 40)}`;
+  const tex = useCanvasTexture(1024, 448, (g) => {
+    g.fillStyle = '#fbf7ee'; g.fillRect(0, 0, 1024, 448);
+    g.strokeStyle = '#a9c4e6'; g.lineWidth = 2;
+    for (let i = 0; i < PAGE_LINES; i++) for (const x0 of [24, 536]) { g.beginPath(); g.moveTo(x0, 70 + i * 52); g.lineTo(x0 + 464, 70 + i * 52); g.stroke(); }
+    g.strokeStyle = '#e58a8a'; g.beginPath(); g.moveTo(576, 30); g.lineTo(576, 430); g.stroke();
+    g.fillStyle = '#c8c0b0'; g.fillRect(508, 0, 8, 448);
+    // scribbled handwriting: loops along each line; left page full (previous page), right page grows with the pencil
+    const scrib = (x0: number, y: number, len: number, seed: number) => {
+      g.strokeStyle = '#1f2440'; g.lineWidth = 6.5; g.lineCap = 'round'; g.beginPath();
+      let x = x0, n = 0; g.moveTo(x, y - 6);
+      while (x < x0 + len) {
+        const wl = 30 + rnd(seed + n) * 50;                                   // one "word"
+        for (let a = 0; a < wl; a += 4) g.lineTo(x + a, y - 8 + Math.sin((a + seed * 7) * 0.55) * 9 * (0.6 + 0.4 * rnd(seed + n + a)));
+        x += wl + 12; n++; g.moveTo(x, y - 6);
+      }
+      g.stroke();
+    };
+    if (w.page > 0) for (let i = 0; i < PAGE_LINES; i++) scrib(44, 70 + i * 52, 420 - (i === PAGE_LINES - 1 ? 180 : 0), (w.page - 1) * 13 + i);
+    for (let i = 0; i <= w.line && i < PAGE_LINES; i++) scrib(590, 70 + i * 52, (i < w.line ? 1 : w.q) * 410, w.page * 13 + i);
+  }, [key]);
+  return <mesh position={[BOOK.x, DESK.top + 0.027, BOOK.z]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[BOOK.w, BOOK.d]} /><meshStandardMaterial map={tex} color="#cfc6b4" roughness={0.95} /></mesh>;
+};
+const rnd = (n: number) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+
 export const STUDY_SEAT: [number, number, number] = [0, 0, -0.95];
 const BW = -1.6, H = 3.0;
 
@@ -83,7 +119,7 @@ export const StudySet: React.FC<{t: number; ff: number}> = ({t, ff}) => {
       <Box p={[-1.9, 1.35, BW + 0.12]} s={[0.9, 0.04, 0.24]} c="#8a5a3a" />
       {['#e8b93a', '#3f6fd1', '#d9483b'].map((c, i) => <Box key={c} p={[-2.2 + i * 0.3, 1.47, BW + 0.12]} s={[0.12, 0.2, 0.12]} c={c} />)}
       {/* chair back behind the son, desk in front (closed front panel) */}
-      <Box p={[STUDY_SEAT[0], 0.75, STUDY_SEAT[2] - 0.28]} s={[0.55, 0.7, 0.05]} c="#3f7f74" />
+      <Box p={[STUDY_SEAT[0], 0.95, STUDY_SEAT[2] - 0.28]} s={[0.55, 0.7, 0.05]} c="#3f7f74" />
       <group position={[DESK.x, 0, DESK.z]}>
         <Box p={[0, DESK.top - 0.03, 0]} s={[1.6, 0.06, 0.75]} c="#c48f5b" />
         <Box p={[0, (DESK.top - 0.06) / 2, 0.34]} s={[1.6, DESK.top - 0.06, 0.04]} c="#a86b3f" />
@@ -99,9 +135,9 @@ export const StudySet: React.FC<{t: number; ff: number}> = ({t, ff}) => {
         {Array.from({length: books}, (_, i) => (
           <Box key={i} p={[-0.6 + (i % 2) * 0.02, DESK.top + 0.03 + i * 0.05, -0.12]} s={[0.3, 0.045, 0.22]} c={['#d9483b', '#3f6fd1', '#4f9a6a', '#e8b93a', '#8a5ac9'][i % 5]} r={[0, (i * 0.37) % 0.3 - 0.15, 0]} shadow={false} />
         ))}
-        {/* open book */}
-        <Box p={[-0.05, DESK.top + 0.015, 0.1]} s={[0.46, 0.02, 0.3]} c="#fbf7ee" shadow={false} />
-        <Box p={[-0.05, DESK.top + 0.03, 0.1]} s={[0.005, 0.012, 0.28]} c="#c8c0b0" shadow={false} />
+        {/* open notebook: handwriting fills the pages as he writes */}
+        <Box p={[BOOK.x, DESK.top + 0.013, BOOK.z]} s={[BOOK.w + 0.02, 0.022, BOOK.d + 0.02]} c="#3f6fd1" shadow={false} />
+        <NotebookPages ff={ff} />
         <Cyl p={[0.28, DESK.top + 0.06, 0.15]} r1={0.04} h={0.12} c="#5d86c9" />
       </group>
     </group>

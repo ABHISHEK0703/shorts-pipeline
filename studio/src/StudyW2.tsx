@@ -86,8 +86,8 @@ export const StudySet: React.FC<{t: number; ff: number}> = ({t, ff}) => {
   return (
     <group>
       {/* Ricks Clips interior: bare bulb over the desk + the desk lamp pool */}
-      <hemisphereLight args={['#c9b8a0', '#2a1c14', 0.18 - 0.06 * night]} />
-      <HangingBulb p={[0, 2.25, -0.35]} ceil={H} power={1.35 - 0.3 * night} />
+      <hemisphereLight args={['#c9c0d8', '#3a2c24', 0.32 - 0.06 * night]} />
+      <HangingBulb p={[0, 2.25, -0.35]} ceil={H} power={1.9 - 0.3 * night} />
       <pointLight position={[0.55, 1.15, -0.5]} intensity={3.5 * lamp} distance={3} color="#ffd27a" />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0.8]} receiveShadow><planeGeometry args={[7, 5]} /><meshStandardMaterial map={T.planks.map} normalMap={T.planks.normal} roughness={0.55} /></mesh>
       <mesh position={[0, H / 2, BW]} receiveShadow><planeGeometry args={[7, H]} /><meshStandardMaterial map={T.plaster.map} normalMap={T.plaster.normal} color="#34405a" roughness={0.9} /></mesh>

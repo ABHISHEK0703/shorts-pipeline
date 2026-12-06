@@ -5,7 +5,7 @@ import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remoti
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {EffectComposer} from '@react-three/postprocessing';
-import {BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect} from 'postprocessing';
+import {BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect, HueSaturationEffect, BrightnessContrastEffect} from 'postprocessing';
 import {InkPass, NOINK, noInkFallback} from '../../lib/ink';
 import {LensBlur} from '../../lib/lensblur';
 import {GradeEffect, GRADES, GRADE_STRENGTH} from '../../lib/grade';
@@ -167,7 +167,7 @@ const drawIcon = (g: CanvasRenderingContext2D, k: Icon) => {
   } else {
     g.fillStyle = '#fbf3df'; g.beginPath(); g.moveTo(40, 120); g.lineTo(330, 120); g.lineTo(380, 200); g.lineTo(330, 280); g.lineTo(40, 280); g.closePath(); g.fill(); g.stroke();
     g.beginPath(); g.arc(320, 200, 16, 0, 7); g.stroke();
-    g.fillStyle = '#d9302b'; g.font = 'bold 62px Poppins, sans-serif'; g.textAlign = 'center'; g.fillText('PROBLEM', 180, 222);
+    g.fillStyle = '#d9302b'; g.font = 'bold 54px Poppins, sans-serif'; g.textAlign = 'center'; g.fillText('PROBLEM', 168, 220, 250);   // clear of the string hole
   }
 };
 const Sprite: React.FC<{k: Icon; p: V3; s: number; a: number; cam: number[]; rot?: number}> = ({k, p, s, a, cam, rot = 0}) => {
@@ -293,33 +293,33 @@ const CALP: V3 = [CAL.x, CAL.y, CAL.z];
 const CARD: V3 = [TABLE.x + 0.35, 0.45, TABLE.z + 0.05];
 
 export const SHOTS: Shot[] = [
-  {name: 'hook', set: 'office', s: 0, e: st('yousee'), a: C([-1.15, 0.92, 4.9], [-1.1, 1.38, -1.2], 62, 0.03), b: C([-1.0, 1.3, 1.0], PARENTS, 44, 0.02), focus: (t) => (t < T_REST - 0.3 ? FAM : PARENTS), blur: 9},
+  {name: 'hook', set: 'office', s: 0, e: st('yousee'), a: C([-1.0, 0.72, 3.7], [-1.0, 1.28, -1.2], 58, 0.03), b: C([-0.95, 0.85, 1.5], PARENTS, 44, 0.02), focus: (t) => (t < T_REST - 0.3 ? FAM : PARENTS), blur: 9},
   {name: 'yousee', set: 'office', s: st('yousee'), e: st('setup'), a: C([-0.5, 1.25, 0.9], [SONP[0], 1.0, SONP[2]], 54, -0.04), b: C([-0.1, 1.2, 0.6], [SONP[0], 1.0, SONP[2]], 50, -0.03), focus: () => OH, blur: 12, xfade: true, push: [W('yousee', 'fix')]},
   {name: 'setup_son', set: 'office', s: st('setup'), e: W('setup', 'Mom') - 0.1, a: C([1.20, 1.02, 0.4], OH, 40, 0.03), b: C([1.25, 1.03, 0.1], OH, 38, 0.03), focus: () => OH, blur: 14, push: [W('setup', 'fights')], pushK: 0.07},
   {name: 'setup_mom', set: 'office', s: W('setup', 'Mom') - 0.1, e: W('setup', 'Dad') - 0.1, a: C([-0.18, 1.17, -0.2], MH, 38, -0.04), b: C([-0.23, 1.18, -0.4], MH, 36, -0.04), focus: () => MH, blur: 15},
   {name: 'setup_dad', set: 'office', s: W('setup', 'Dad') - 0.1, e: W('setup', 'And#2') - 0.05, a: C([-0.95, 1.17, -0.2], headOf(DADP, true), 38, 0.05), b: C([-1.00, 1.18, -0.45], headOf(DADP, true), 36, 0.06), focus: () => headOf(DADP, true), blur: 15},
   {name: 'setup_sis', set: 'office', s: W('setup', 'And#2') - 0.05, e: st('therapist'), a: C([0.67, 1.0, 0.1], SH, 40, 0.0), b: C([0.62, 1.0, -0.2], SH, 36, 0.0), focus: () => SH, blur: 15},
   {name: 'therapist', set: 'office', s: st('therapist'), e: st('hero_line1'), a: C([-0.7, 1.2, 3.0], THH, 46, 0.02), b: C([-1.0, 1.2, 2.6], THH, 44, 0.02), focus: () => THH, blur: 12, xfade: true},
-  {name: 'hero_line1', set: 'office', s: st('hero_line1'), e: st('mock1') - 0.4, a: C([-1.2, 1.2, 2.55], THH, 42, 0.02), b: C([-1.25, 1.2, 2.4], THH, 40, 0.02), focus: () => THH, blur: 15},
-  {name: 'mock1', set: 'office', s: st('mock1') - 0.4, e: st('laugh_room'), a: C([-0.75, 1.08, -0.15], headOf(DADP, true), 40, -0.06), b: C([-0.80, 1.1, -0.4], headOf(DADP, true), 38, -0.07), focus: () => headOf(DADP, true), blur: 15, push: [W('mock1', 'failing')], pushK: 0.07},
-  {name: 'laugh_room', set: 'office', s: st('laugh_room'), e: st('more1'), a: C([0.2, 0.9, 4.4], [0.2, 1.3, -1.6], 60, 0.05), b: C([0.2, 0.9, 4.15], [0.2, 1.3, -1.6], 58, 0.03), focus: () => FAM, blur: 6, exact: true},
+  {name: 'hero_line1', set: 'office', s: st('hero_line1'), e: st('mock1') - 0.4, a: C([-1.15, 0.8, 2.7], THH, 42, 0.02), b: C([-1.2, 0.82, 2.45], THH, 40, 0.02), focus: () => THH, blur: 15},
+  {name: 'mock1', set: 'office', s: st('mock1') - 0.4, e: st('laugh_room'), a: C([-0.7, 0.78, -0.25], headOf(DADP, true), 44, -0.1), b: C([-0.78, 0.8, -0.5], headOf(DADP, true), 40, -0.12), focus: () => headOf(DADP, true), blur: 15, push: [W('mock1', 'failing')], pushK: 0.07},
+  {name: 'laugh_room', set: 'office', s: st('laugh_room'), e: st('more1'), a: C([0.25, 0.82, 3.1], [0.2, 1.1, -1.6], 72, 0.05), b: C([0.25, 0.84, 2.85], [0.2, 1.1, -1.6], 70, 0.03), focus: () => FAM, blur: 6, exact: true},
   {name: 'more1', set: 'office', s: st('more1'), e: T_UP - 0.05, a: C([1.6, 1.6, -0.4], CALP, 44, 0.02), b: C([1.9, 1.75, -1.0], CALP, 40, 0.02), focus: () => CALP, blur: 10, exact: true},
   {name: 'more1b', set: 'office', s: T_UP - 0.05, e: W('more1', 'she') - 0.1, a: C([0.40, 1.25, 1.3], [1.6, 1.25, -1.0], 46, -0.05), b: C([0.50, 1.25, 1.0], [1.6, 1.25, -1.0], 44, -0.05), focus: () => [1.6, 1.2, -1.0], blur: 12},
-  {name: 'more1c', set: 'office', s: W('more1', 'she') - 0.1, e: st('mock2'), a: C([-1.05, 1.3, 3.0], THH, 46, 0.03), b: C([-1.2, 1.3, 2.75], THH, 44, 0.03), focus: () => THH, blur: 12},
-  {name: 'mock2', set: 'office', s: st('mock2'), e: st('more2'), a: C([-1.50, 1.1, -0.2], headOf(DADP, true), 40, 0.06), b: C([-1.50, 1.12, -0.45], headOf(DADP, true), 38, 0.07), focus: () => headOf(DADP, true), blur: 15, push: [W('mock2', 'grounded')], pushK: 0.07},
+  {name: 'more1c', set: 'office', s: W('more1', 'she') - 0.1, e: st('mock2'), a: C([-0.7, 0.8, 3.0], THH, 44, 0.03), b: C([-0.9, 0.82, 2.7], THH, 40, 0.03), focus: () => THH, blur: 12},
+  {name: 'mock2', set: 'office', s: st('mock2'), e: st('more2'), a: C([-1.55, 0.78, -0.25], headOf(DADP, true), 44, 0.1), b: C([-1.52, 0.8, -0.5], headOf(DADP, true), 40, 0.12), focus: () => headOf(DADP, true), blur: 15, push: [W('mock2', 'grounded')], pushK: 0.07},
   {name: 'montage', set: 'study', s: st('more2'), e: T_GRADE - 0.12, a: C([-0.3, 1.72, 1.2], [-0.08, 0.9, -0.9], 52, 0.02), b: C([-0.22, 1.68, 0.92], [-0.05, 0.9, -0.9], 48, -0.02), focus: () => [0, 1.0, -0.9], blur: 7, xfade: true, exact: true},
-  {name: 'more2b', set: 'office', s: T_GRADE - 0.12, e: st('twist'), a: C([CARD[0] + 0.05, 1.25, CARD[2] + 0.55], CARD, 40), b: C([CARD[0] + 0.05, 1.1, CARD[2] + 0.42], CARD, 38), focus: () => CARD, blur: 14, exact: true},
+  {name: 'more2b', set: 'office', s: T_GRADE - 0.12, e: st('twist'), a: C([CARD[0], CARD[1] + 0.75, CARD[2] + 0.06], CARD, 44, 0.25), b: C([CARD[0], CARD[1] + 0.55, CARD[2] + 0.05], CARD, 40, 0.1), focus: () => CARD, blur: 14, exact: true},
   {name: 'twist', set: 'office', s: st('twist'), e: W('twist', 'And#3') - 0.08, a: C([-0.68, 1.4, 1.4], [-0.68, 1.5, -1.2], 46, 0.05), b: C([-0.68, 1.45, 0.95], [-0.68, 1.5, -1.2], 42, -0.04), focus: () => [-0.68, 1.55, -1.2], blur: 11, xfade: true},
-  {name: 'twist_b', set: 'office', s: W('twist', 'And#3') - 0.08, e: st('sit'), a: C([0.6, 1.2, 0.6], [0.55, 1.15, -1.3], 42, -0.03), b: C([0.58, 1.18, 0.2], [0.55, 1.16, -1.3], 38, -0.03), focus: () => headOf(SIS_UP, false, true), blur: 14, push: [W('twist', 'skipping')]},
+  {name: 'twist_b', set: 'office', s: W('twist', 'And#3') - 0.08, e: st('sit'), a: C([0.6, 0.85, 0.5], [0.55, 1.25, -1.3], 44, -0.14), b: C([0.58, 0.9, 0.1], [0.55, 1.22, -1.3], 40, -0.1), focus: () => headOf(SIS_UP, false, true), blur: 14, push: [W('twist', 'skipping')]},
   {name: 'sit', set: 'office', s: st('sit'), e: st('buthow'), a: C([-1.08, 1.45, 1.6], [-1.1, 1.45, -1.2], 44, 0.04), b: C([-1.18, 1.05, 0.5], [-1.2, 1.15, SZ], 42, 0.03), focus: (t) => DH(t), blur: 12},
   {name: 'buthow', set: 'office', s: st('buthow'), e: st('well'), a: C([-0.8, 1.2, 2.9], THH, 44), b: C([-1.1, 1.2, 2.5], THH, 40), focus: () => THH, blur: 13},
-  {name: 'well', set: 'kitchen', s: st('well'), e: st('cooker2'), a: C([1.4, 1.6, 2.9], [0.45, 1.15, -0.95], 50), b: C([1.3, 1.6, 2.65], [0.45, 1.17, -0.95], 49), focus: () => COOKER_TOP, blur: 8, xfade: true, exact: true},
-  {name: 'cooker2', set: 'kitchen', s: st('cooker2'), e: st('pressure'), a: C([0.3, 1.85, 1.2], [0.15, 1.35, -0.95], 46, -0.03), b: C([0.7, 1.7, 3.1], [0.55, 1.1, -0.95], 56, 0.04), focus: () => COOKER, blur: 7, exact: true},
+  {name: 'well', set: 'kitchen', s: st('well'), e: st('cooker2'), a: C([1.15, 1.0, 2.7], [0.6, 1.25, -0.95], 52), b: C([1.05, 1.02, 2.45], [0.6, 1.25, -0.95], 50), focus: () => COOKER_TOP, blur: 8, xfade: true, exact: true},
+  {name: 'cooker2', set: 'kitchen', s: st('cooker2'), e: st('pressure'), a: C([0.12, 3.15, -0.55], [0.0, 1.2, -0.95], 52, 0.2), b: C([0.7, 1.0, 3.0], [0.55, 1.2, -0.95], 58, 0.05), focus: () => COOKER, blur: 7, exact: true},
   {name: 'pressure', set: 'office', s: st('pressure'), e: st('label'), a: C([-0.5, 1.45, 2.9], [-0.55, 1.35, -1.9], 54), b: C([-0.55, 1.45, 2.3], [-0.55, 1.4, -1.9], 52), focus: () => [-0.55, 1.3, SZ], blur: 8, xfade: true},
   {name: 'label', set: 'office', s: st('label'), e: T_NAME - 0.05, a: C([1.05, 1.05, 0.45], [SONP[0], 0.95, SONP[2]], 40, -0.03), b: C([1.25, 1.03, -0.05], [SONP[0], 0.95, SONP[2]], 36, -0.03), focus: () => OH, blur: 14, push: [W('label', 'different')], pushK: 0.07},
-  {name: 'label_b', set: 'office', s: T_NAME - 0.05, e: st('final'), a: C([0.2, 0.9, 4.4], [0.2, 1.3, -1.6], 60, -0.02), b: C([0.2, 0.9, 4.2], [0.2, 1.3, -1.6], 59, -0.02), focus: () => FAM, blur: 6, exact: true},
+  {name: 'label_b', set: 'office', s: T_NAME - 0.05, e: st('final'), a: C([0.25, 0.82, 3.1], [0.2, 1.1, -1.6], 72, -0.02), b: C([0.25, 0.84, 2.9], [0.2, 1.1, -1.6], 71, -0.02), focus: () => FAM, blur: 6, exact: true},
   {name: 'final', set: 'office', s: st('final'), e: W('final', 'But') - 0.1, a: C([1.25, 1.1, 0.75], OH, 42, 0.02), b: C([1.3, 1.08, 0.4], OH, 40, 0.02), focus: () => OH, blur: 14, xfade: true},
-  {name: 'final_b', set: 'office', s: W('final', 'But') - 0.1, e: TOTAL, a: C([0.95, 1.15, 1.6], [1.15, 0.8, -1.4], 50, -0.02), b: C([0.2, 0.92, 4.4], [0.2, 1.3, -1.6], 64, -0.03), focus: (t) => (t < T_NEED ? OH : FAM), blur: 6, exact: true},
+  {name: 'final_b', set: 'office', s: W('final', 'But') - 0.1, e: TOTAL, a: C([0.95, 1.15, 1.6], [1.15, 0.8, -1.4], 50, -0.02), b: C([0.2, 1.4, 4.4], [0.2, 0.78, -1.6], 66, -0.03), focus: (t) => (t < T_NEED ? OH : FAM), blur: 6, exact: true},
 ];
 
 export const KICKS: {t: number; amp: number}[] = [
@@ -376,7 +376,9 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
   const fx = useMemo(() => ({
     ao: (() => { const a = new N8AOPostPass(scene, cam, 1080, 1920); a.configuration.aoRadius = 0.45; a.configuration.distanceFalloff = 0.35; a.configuration.intensity = 1.6; a.configuration.halfRes = true; a.configuration.aoSamples = 16; a.configuration.denoiseSamples = 8; return a; })(),
     aces: new ToneMappingEffect({mode: ToneMappingMode.ACES_FILMIC}),
-    vig: new VignetteEffect({offset: 0.28, darkness: 0.62}),   // his interiors fall off hard into the corners
+    vig: new VignetteEffect({offset: 0.28, darkness: 0.62}),
+    sat: new HueSaturationEffect({saturation: 0.22}),            // his frames are vivid, never washed out
+    con: new BrightnessContrastEffect({brightness: 0.02, contrast: 0.14}),   // his interiors fall off hard into the corners
     ink: new InkPass(scene, cam),
     lens: new LensBlur({maxCoC: 24, nearScale: 1.2}),
     bloom: new BloomEffect({blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6}),
@@ -445,8 +447,8 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
   cam.getWorldDirection(fwd);
   const fp = new THREE.Vector3(...shot.focus(t));
   fx.lens.focus = Math.max(0.3, fp.sub(cam.position).dot(fwd));
-  fx.lens.cInf = PBR(shot.set) ? shot.blur * 0.45 : shot.blur;
-  fx.vig.darkness = shot.set === 'office' ? 0.32 : 0.62;
+  fx.lens.cInf = PBR(shot.set) ? shot.blur * 0.25 : shot.blur;
+  fx.vig.darkness = shot.set === 'office' ? 0.22 : 0.5;
   const camV = new THREE.Vector3(...c.p);
   const camA = c.p as unknown as number[];
   let actors: Actor[] = [];
@@ -500,11 +502,14 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
       {PBR(shot.set) ? <HDRI name="apartment" intensity={shot.set === 'office' ? 0.5 : 0.12} /> : null}
       {PBR(shot.set) ? (
         <EffectComposer multisampling={4}>
+          <primitive object={fx.ink} dispose={null} />
           <primitive object={fx.ao} dispose={null} />
           <primitive object={fx.lens.pre} dispose={null} />
           <primitive object={fx.lens.main} dispose={null} />
           <primitive object={fx.bloom} dispose={null} />
-          <primitive object={fx.aces} dispose={null} />
+          <primitive object={fx.tone} dispose={null} />
+          <primitive object={fx.sat} dispose={null} />
+          <primitive object={fx.con} dispose={null} />
           <primitive object={fx.vig} dispose={null} />
         </EffectComposer>
       ) : (
@@ -560,7 +565,7 @@ const Captions: React.FC = () => {
   return (
     <AbsoluteFill>
       <div style={{position: 'absolute', top: 1920 * 0.695, width: '100%', textAlign: 'center', transform: `translateY(-50%) scale(${sc})`,
-        fontFamily: 'PoppinsB', fontSize: 66, color: '#ffffff', WebkitTextStroke: '11px #141019', paintOrder: 'stroke fill',
+        fontFamily: 'MontX', fontWeight: 800, fontSize: 76, color: '#ffffff', WebkitTextStroke: '15px #0d0a10', paintOrder: 'stroke fill',
         textShadow: '0 4px 10px rgba(10,6,20,0.45)', letterSpacing: -0.5, whiteSpace: 'nowrap'}}>
         {c.text}
       </div>
@@ -573,7 +578,7 @@ export const Video: React.FC<{only?: string; noAudio?: boolean}> = ({only, noAud
   const flash = f >= FLASH_AT && f < FLASH_AT + 4 ? [0.7, 0.5, 0.3, 0.1][f - FLASH_AT] : 0;
   return (
     <AbsoluteFill style={{background: '#1d1830'}}>
-      <style>{`@font-face { font-family: 'PoppinsB'; src: url('${staticFile('Poppins-Bold.ttf')}'); }`}</style>
+      <style>{`@font-face { font-family: 'PoppinsB'; src: url('${staticFile('Poppins-Bold.ttf')}'); } @font-face { font-family: 'MontX'; src: url('${staticFile('Montserrat.ttf')}'); font-weight: 100 900; }`}</style>
       {SHOTS.filter((s) => !only || s.name === only).map((s) => {
         const from = Math.max(0, Math.round(s.s * FPS) - (s.xfade ? XF : 0));
         const to = Math.round(s.e * FPS);

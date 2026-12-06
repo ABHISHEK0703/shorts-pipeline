@@ -725,10 +725,18 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
         p.poly([[xc - 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc - 3.5 * u], [xc + 3.5 * u, yc + 3.5 * u], [xc - 3.5 * u, yc + 3.5 * u]], "#d9dde0", 1.5 * u);
       }
       if (o.sash) p.band([[tcx - 1.3 * T.a, torsoBot - 0.32 * HH], [tcx + 1.3 * T.a, torsoBot - 0.32 * HH]], o.sash, 0.13 * HH, 1.8 * u);
+      { // satin sheen on the light side of the costume (the glossy look of the reference cards)
+        const g = p.g, [hx, hy] = p.P(tcx - 0.42 * T.a, chin + 0.2 * HH), r = 0.62 * T.a;
+        const hexL = (h: string) => { const n = parseInt(h.slice(1, 7), 16); return (0.3 * (n >> 16) + 0.59 * ((n >> 8) & 255) + 0.11 * (n & 255)) / 255; };
+        const k = Math.max(0.25, Math.min(1, (hexL(topCol) - 0.12) * 2.2));   // dark cloth: faint sheen, not a smudge
+        const gr = g.createRadialGradient(hx, hy, 0, hx, hy, r); gr.addColorStop(0, `rgba(255,255,255,${0.34 * k})`); gr.addColorStop(0.55, `rgba(255,255,255,${0.1 * k})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
+        g.save(); g.fillStyle = gr; g.beginPath(); g.ellipse(hx, hy, r * 0.75, r * 1.25, -0.25, 0, 7); g.fill(); g.restore();
+      }
       for (let i = 0; i < (o.tie || o.coat ? 0 : 4); i++) {
         const y = chin + 0.12 * HH + i * 0.2 * HH;
         if (o.sash && Math.abs(y - (torsoBot - 0.32 * HH)) < 0.08 * HH) continue;
         p.dot(tcx + 2 * u * facing, y, 2.2 * u + 0.8 * u, INK); p.dot(tcx + 2 * u * facing, y, 2.2 * u, o.buttons ?? shade(o.jacket, 0.7));
+        p.dot(tcx + 2 * u * facing - 0.8 * u, y - 0.8 * u, 0.75 * u, 'rgba(255,255,255,0.9)');   // button glint
       }
     });
     if (o.sash) { const s = facing || 1; p.poly([[tcx + s * 0.55 * T.a, torsoBot - 0.3 * HH], [tcx + s * 0.75 * T.a, torsoBot + 0.05 * HH], [tcx + s * 0.45 * T.a, torsoBot + 0.02 * HH]], o.sash, 1.6 * u); }

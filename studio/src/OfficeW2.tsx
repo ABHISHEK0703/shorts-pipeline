@@ -176,7 +176,7 @@ const SunShafts: React.FC = () => {
     g.fillStyle = gr; g.fillRect(0, 0, 256, 4); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
     return new THREE.MeshBasicMaterial({map: tx, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false});
   }, []);
-  return <group position={[-3.4, 2.0, BW + 0.1]} rotation={[0.62, 0.55, 0]}>{[-0.45, 0, 0.45].map((x) => <mesh key={x} position={[x, -1.4, 0]} material={mat}><planeGeometry args={[0.42, 3.4]} /></mesh>)}</group>;
+  return <group position={[-3.4, 2.0, BW + 0.1]} rotation={[0.62, 0.55, 0]}>{[-0.45, 0, 0.45].map((x) => <mesh key={x} position={[x, -1.4, 0]} material={mat} onUpdate={(m) => m.layers.set(3)}><planeGeometry args={[0.42, 3.4]} /></mesh>)}</group>;
 };
 // ceiling fan, slowly turning (every Indian school office has one)
 const CeilingFan: React.FC<{t: number}> = ({t}) => (

@@ -372,7 +372,7 @@ export const HangingBulb: React.FC<{p: [number, number, number]; ceil: number; p
       <primitive object={tgt} />
       <spotLight position={p} target={tgt} angle={angle} penumbra={0.75} decay={1.6} distance={9} intensity={14 * power} color={color} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-radius={6} />
       <pointLight position={[p[0], p[1] - 0.12, p[2]]} intensity={1.1 * power} distance={4.5} decay={1.6} color={color} />
-      {cone ? <mesh position={[p[0], p[1] - coneH / 2, p[2]]} material={coneMat} renderOrder={5}><cylinderGeometry args={[0.04, Math.tan(angle) * coneH * 0.82, coneH, 48, 1, true]} /></mesh> : null}
+      {cone ? <mesh position={[p[0], p[1] - coneH / 2, p[2]]} material={coneMat} renderOrder={5} onUpdate={(m) => m.layers.set(3)}><cylinderGeometry args={[0.04, Math.tan(angle) * coneH * 0.82, coneH, 48, 1, true]} /></mesh> : null}
     </group>
   );
 };
