@@ -166,8 +166,10 @@ const drawIcon = (g: CanvasRenderingContext2D, k: Icon) => {
     g.fillStyle = '#f2c84b'; g.beginPath(); g.moveTo(220, 240); g.lineTo(170, 330); g.lineTo(210, 330); g.lineTo(180, 395); g.lineTo(265, 300); g.lineTo(225, 300); g.lineTo(255, 240); g.closePath(); g.fill(); g.stroke();
   } else {
     g.fillStyle = '#fbf3df'; g.beginPath(); g.moveTo(40, 120); g.lineTo(330, 120); g.lineTo(380, 200); g.lineTo(330, 280); g.lineTo(40, 280); g.closePath(); g.fill(); g.stroke();
-    g.beginPath(); g.arc(320, 200, 16, 0, 7); g.stroke();
-    g.fillStyle = '#d9302b'; g.font = 'bold 54px Poppins, sans-serif'; g.textAlign = 'center'; g.fillText('PROBLEM', 168, 220, 250);   // clear of the string hole
+    // small eyelet at the very tip with the string through it (a big ring right after the word read as "PROBLEMO")
+    g.fillStyle = '#c9b98f'; g.beginPath(); g.arc(352, 200, 7, 0, 7); g.fill(); g.lineWidth = 3; g.stroke();
+    g.strokeStyle = '#8a6a3a'; g.lineWidth = 4; g.beginPath(); g.moveTo(352, 200); g.quadraticCurveTo(370, 150, 360, 100); g.stroke();
+    g.fillStyle = '#d9302b'; g.font = 'bold 58px Poppins, sans-serif'; g.textAlign = 'center'; g.fillText('PROBLEM', 188, 221, 232);
   }
 };
 const Sprite: React.FC<{k: Icon; p: V3; s: number; a: number; cam: number[]; rot?: number}> = ({k, p, s, a, cam, rot = 0}) => {
