@@ -547,6 +547,7 @@ const footStroke = (p: Pen, a: P2, b: P2, w: number, col: string) => {
   p.stroke([a, b], w, col);
 };
 
+const LIMB = "#2a201d";
 export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const { phase = 0, expr = "neutral", mode = "march", look = 0, blink = false, lift = 60, prop = null, tilt = 0, headTilt = 0, wave,
     light = DEF_LIGHT, facing = 0, seed = 1, seat } = opts;
@@ -558,8 +559,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   const torsoBot = mode === "sit" ? sole - (seat ?? 0.2 * HH) : sole - Bd.legs * HH + bob;
   const chin = torsoBot - Bd.torso * HH, hc = chin - H.b, crown = hc - H.b, hipY = torsoBot - 0.12 * HH;
   const thick = thickAngle(light), ow = 5 * u;
-  const legCol = mix(o.pants, INK, 0.18), armCol = mix(o.coat ?? o.jacket, INK, 0.12), footCol = o.boots;
-  const legW = 5.8 * u, footW = 7.5 * u, LO = 1.7 * u;
+  // limbs as thin dark sticks with tiny round hands and small dark feet (the Ricks Clips limb language)
+  const legCol = LIMB, armCol = LIMB, footCol = LIMB;
+  const legW = 3.1 * u, footW = 6.2 * u, LO = 0.9 * u;
   /** outlined limb: ink stroke under a fabric stroke, so arms and legs carry the same plum outline as the body */
   const limb = (pts: P2[], w: number, col: string) => { p.stroke(pts, w + 2 * LO, INK); p.stroke(pts, w, col); };
   // ---- legs + feet (not rotated) ----
@@ -573,12 +575,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       const h: P2 = [300 + side * 16 * u, hipY + 0.04 * HH];
       const k: P2 = [300 + side * 21 * u, torsoBot + 0.1 * HH];
       const f: P2 = [300 + side * 22 * u, sole - 10 * u];
-      p.stroke([h, k], legW * 2.9 + 2 * LO, INK);
-      p.stroke([k, f], legW * 1.75 + 2 * LO, INK);
-      p.stroke([h, k], legW * 2.9, legCol);
-      p.ell(k[0], k[1], legW * 1.45, legW * 1.25, legCol, 0);
-      p.stroke([k, f], legW * 1.75, legCol);
-      p.stroke([[k[0] - side * legW * 0.35, k[1] + legW * 0.9], [f[0] - side * legW * 0.3, f[1] - 4 * u]], 1.6 * u, shade(legCol, 0.8));   // trouser crease
+      limb([h, k], legW * 1.15, legCol);                       // thigh toward camera, clear knee bend, thin shin down
+      p.ell(k[0], k[1], legW * 0.7, legW * 0.7, legCol, 0);
+      limb([k, f], legW, legCol);
       footStroke(p, [f[0] - side * 2 * u, f[1]], [f[0] + side * 7 * u, f[1] + 1 * u], footW * 1.1, footCol);
     }
     } else if (mode === "sit") {
@@ -684,8 +683,8 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else arms.push({ pts: hang(1, sw), front: false });
   }
   const drawArm = (a: Arm) => {
-    limb(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol);
-    p.ell(a.pts[2][0], a.pts[2][1], 6 * u, 6 * u, skin, LO);           // round white hand, outlined like the head
+    limb(curve(a.pts[0], a.pts[1], a.pts[2]), 2.9 * u, armCol);
+    p.ell(a.pts[2][0], a.pts[2][1], 5 * u, 5 * u, skin, 1.4 * u);           // round white hand, outlined like the head
   };
   // behind the body: rifle, sword, arms
   if (rifle) {
@@ -755,7 +754,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       p.band([lerp2(tip, top, 0.16), lerp2(top, tip, 0.12)], "#f2c230", 4.2 * u, 1.4 * u, "butt");
       p.band([top, lerp2(top, tip, 0.12)], "#ef8fa6", 4.2 * u, 1.4 * u, "butt");
       p.poly([tip, lerp2(tip, top, 0.16).map((v, i) => v + (i ? 0 : -2.6 * u)) as P2, lerp2(tip, top, 0.16).map((v, i) => v + (i ? 0 : 2.6 * u)) as P2], "#f3dcb0", 1.2 * u);
-      p.ell(hx, hy, 6 * u, 6 * u, skin, LO);                // fingers over the pencil
+      p.ell(hx, hy, 5 * u, 5 * u, skin, 1.4 * u);           // fingers over the pencil
     }
     if (prop === "icecream") {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);

@@ -5,7 +5,7 @@ import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {useCanvasTexture} from './three-parts';
-import {baked, rand, HangingBulb} from './world';
+import {baked, rand} from './world';
 import {Model} from './assets';
 
 export const COUCH = {x: -0.35, z: -2.2, w: 2.7, seat: 0.45, d: 0.9};
@@ -19,12 +19,12 @@ const F = (n: string) => `models/furniture/${n}.glb`;
 
 // ---------------------------------------------------------------- material helpers
 const useMats = () => useMemo(() => {
-  const pl = baked('planks', [3.2, 3.2]), wl = baked('plaster', [3, 1.2]), wd = baked('wood', [1, 1]), fb = baked('fabric', [3, 2]), fb2 = baked('fabric', [1.5, 1.5]);
+  const pl = baked('planks', [5.5, 5.5]), wl = baked('plaster', [3, 1.2]), wd = baked('wood', [1, 1]), fb = baked('fabric', [3, 2]), fb2 = baked('fabric', [1.5, 1.5]);
   return {
     floor: new THREE.MeshStandardMaterial({map: pl.map, normalMap: pl.normal, roughness: 0.55, metalness: 0}),
-    wall: new THREE.MeshStandardMaterial({map: wl.map, normalMap: wl.normal, roughness: 0.92, color: '#4a5a4a'}),
-    panel: new THREE.MeshStandardMaterial({map: wd.map, normalMap: wd.normal, roughness: 0.5, color: '#6e4a32'}),
-    trim: new THREE.MeshStandardMaterial({color: '#3a2a20', roughness: 0.45}),
+    wall: new THREE.MeshStandardMaterial({map: wl.map, normalMap: wl.normal, roughness: 0.92, color: '#f1e4c6'}),
+    panel: new THREE.MeshStandardMaterial({map: wd.map, normalMap: wd.normal, roughness: 0.5, color: '#3f7480'}),
+    trim: new THREE.MeshStandardMaterial({color: '#f7f1e6', roughness: 0.45}),
     darkwood: new THREE.MeshStandardMaterial({map: wd.map, normalMap: wd.normal, roughness: 0.45, color: '#8a6a52'}),
     couch: new THREE.MeshStandardMaterial({map: fb.map, normalMap: fb.normal, roughness: 0.95, color: '#3f8a7c'}),
     cushion: new THREE.MeshStandardMaterial({map: fb2.map, normalMap: fb2.normal, roughness: 0.95, color: '#4f9c8c'}),
@@ -119,10 +119,10 @@ const Bookshelf: React.FC<{p: V3; mt: ReturnType<typeof useMats>}> = ({p, mt}) =
 
 const WindowWithLight: React.FC<{mt: ReturnType<typeof useMats>}> = ({mt}) => {
   const view = useCanvasTexture(512, 512, (g) => {
-    const sky = g.createLinearGradient(0, 0, 0, 512); sky.addColorStop(0, '#141a33'); sky.addColorStop(0.65, '#2b2f55'); sky.addColorStop(1, '#4a3d5c');
+    const sky = g.createLinearGradient(0, 0, 0, 512); sky.addColorStop(0, '#5aa8ec'); sky.addColorStop(0.6, '#bfe0f6'); sky.addColorStop(1, '#e6f2dc');
     g.fillStyle = sky; g.fillRect(0, 0, 512, 512);
-    for (let k = 0; k < 14; k++) { const x = rand(k, 1) * 512, r = 40 + rand(k, 2) * 70; g.fillStyle = k % 2 ? '#111a18' : '#16211e'; g.beginPath(); g.arc(x, 430 + rand(k, 3) * 40, r, 0, 7); g.fill(); }
-    g.fillStyle = '#ffffff'; g.globalAlpha = 0.0; g.beginPath(); g.ellipse(150, 120, 90, 26, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(360, 80, 70, 20, 0, 0, 7); g.fill();
+    for (let k = 0; k < 14; k++) { const x = rand(k, 1) * 512, r = 40 + rand(k, 2) * 70; g.fillStyle = k % 2 ? '#5f9e52' : '#79b664'; g.beginPath(); g.arc(x, 430 + rand(k, 3) * 40, r, 0, 7); g.fill(); }
+    g.fillStyle = '#ffffff'; g.globalAlpha = 0.85; g.beginPath(); g.ellipse(150, 120, 90, 26, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(360, 80, 70, 20, 0, 0, 7); g.fill();
   }, []);
   const curtain = useMemo(() => {
     const g = new THREE.PlaneGeometry(0.6, 2.2, 24, 1); const p = g.attributes.position;
@@ -168,6 +168,50 @@ export const ReportCard: React.FC<{grade: string}> = ({grade}) => {
   return <mesh position={[TABLE.x + 0.35, 0.475, TABLE.z + 0.05]} rotation={[-Math.PI / 2, 0, -0.25]} receiveShadow><planeGeometry args={[0.3, 0.4]} /><meshStandardMaterial map={tex} roughness={0.8} /></mesh>;
 };
 
+// soft daylight beams slanting in from the window (additive haze slabs, fade at their edges)
+const SunShafts: React.FC = () => {
+  const mat = useMemo(() => {
+    const c = document.createElement('canvas'); c.width = 256; c.height = 4; const g = c.getContext('2d')!;
+    const gr = g.createLinearGradient(0, 0, 256, 0); gr.addColorStop(0, 'rgba(255,244,214,0)'); gr.addColorStop(0.5, 'rgba(255,244,214,0.10)'); gr.addColorStop(1, 'rgba(255,244,214,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 4); const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+    return new THREE.MeshBasicMaterial({map: tx, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false});
+  }, []);
+  return <group position={[-3.4, 2.0, BW + 0.1]} rotation={[0.62, 0.55, 0]}>{[-0.45, 0, 0.45].map((x) => <mesh key={x} position={[x, -1.4, 0]} material={mat}><planeGeometry args={[0.42, 3.4]} /></mesh>)}</group>;
+};
+// ceiling fan, slowly turning (every Indian school office has one)
+const CeilingFan: React.FC<{t: number}> = ({t}) => (
+  <group position={[-0.6, H, -0.4]}>
+    <mesh position={[0, -0.18, 0]}><cylinderGeometry args={[0.015, 0.015, 0.36, 8]} /><meshStandardMaterial color="#d8d4cc" /></mesh>
+    <group position={[0, -0.4, 0]} rotation={[0, t * 5.5, 0]}>
+      <mesh castShadow><cylinderGeometry args={[0.1, 0.12, 0.1, 24]} /><meshStandardMaterial color="#e9e5dc" roughness={0.4} metalness={0.3} /></mesh>
+      {[0, 1, 2].map((k) => <mesh key={k} rotation={[0, (k * 2 * Math.PI) / 3, 0.06]} position={[Math.cos((k * 2 * Math.PI) / 3) * 0.45, 0, -Math.sin((k * 2 * Math.PI) / 3) * 0.45]} castShadow><boxGeometry args={[0.7, 0.012, 0.13]} /><meshStandardMaterial color="#efe9dd" roughness={0.5} /></mesh>)}
+    </group>
+  </group>
+);
+// principal's office cues: notice board with pinned sheets, globe, desk nameplate
+const SchoolDetails: React.FC<{mt: ReturnType<typeof useMats>}> = ({mt}) => {
+  const board = useCanvasTexture(512, 360, (g) => {
+    g.fillStyle = '#b98a5a'; g.fillRect(0, 0, 512, 360); g.fillStyle = 'rgba(80,50,20,0.25)'; for (let i = 0; i < 2500; i++) g.fillRect(rand(i, 7) * 512, rand(i, 8) * 360, 2, 2);
+    const sheets: [number, number, string, string][] = [[30, 30, '#fbf7ee', 'TIMETABLE'], [200, 50, '#fff3a8', 'SPORTS DAY'], [350, 30, '#d9ecff', 'EXAMS'], [60, 190, '#ffd9d9', 'PTM'], [240, 200, '#fbf7ee', 'NOTICE']];
+    for (const [x, y, c, txt] of sheets) { g.fillStyle = c; g.fillRect(x, y, 130, 140); g.fillStyle = '#2f2a4a'; g.font = 'bold 18px sans-serif'; g.fillText(txt, x + 10, y + 30); g.fillStyle = '#b9b2a2'; for (let r = 0; r < 4; r++) g.fillRect(x + 10, y + 50 + r * 18, 100 - r * 12, 6); g.fillStyle = '#d9483b'; g.beginPath(); g.arc(x + 65, y + 8, 7, 0, 7); g.fill(); }
+  }, []);
+  const plate = useCanvasTexture(256, 64, (g) => { g.fillStyle = '#2b2620'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#e8c25a'; g.font = 'bold 30px serif'; g.textAlign = 'center'; g.fillText('PRINCIPAL', 128, 44); }, []);
+  const globe = useCanvasTexture(256, 128, (g) => { g.fillStyle = '#3f86c9'; g.fillRect(0, 0, 256, 128); g.fillStyle = '#6fb35a'; for (let k = 0; k < 9; k++) { g.beginPath(); g.ellipse(rand(k, 3) * 256, 20 + rand(k, 4) * 88, 14 + rand(k, 5) * 26, 10 + rand(k, 6) * 18, 0, 0, 7); g.fill(); } }, []);
+  return (
+    <group>
+      <group position={[4.97, 1.6, -1.6]} rotation={[0, -Math.PI / 2, 0]}>
+        <mesh material={mt.darkwood}><boxGeometry args={[1.5, 1.05, 0.04]} /></mesh>
+        <mesh position={[0, 0, 0.022]}><planeGeometry args={[1.4, 0.96]} /><meshStandardMaterial map={board} roughness={0.95} /></mesh>
+      </group>
+      <group position={[-3.22, 0.53, -0.1]}>
+        <mesh position={[0, 0, 0]} rotation={[0, 0.4, 0.35]} castShadow><sphereGeometry args={[0.13, 32, 20]} /><meshStandardMaterial map={globe} roughness={0.4} /></mesh>
+        <mesh position={[0, -0.16, 0]}><cylinderGeometry args={[0.02, 0.07, 0.09, 16]} /><meshStandardMaterial color="#d9a94a" metalness={1} roughness={0.3} /></mesh>
+      </group>
+      <mesh position={[-2.98, 0.37, 0.1]} rotation={[-0.25, 0.7, 0]}><boxGeometry args={[0.3, 0.075, 0.02]} /><meshStandardMaterial map={plate} roughness={0.35} /></mesh>
+    </group>
+  );
+};
+
 export const OfficeSet: React.FC<{t: number; week: number; grade: string}> = ({t, week, grade}) => {
   const mt = useMats();
   const cal = useCanvasTexture(300, 360, (g) => {
@@ -188,17 +232,19 @@ export const OfficeSet: React.FC<{t: number; week: number; grade: string}> = ({t
     <group>
       {/* light: warm sun through the window + a soft interior fill + warm lamp practicals */}
       {/* Ricks Clips interior: bare bulbs on cords over each character group, dark walls, warm pools on the floor */}
-      <hemisphereLight args={['#c9b8a0', '#2a1c14', 0.16]} />
-      <HangingBulb p={[-0.35, 2.45, -1.75]} ceil={H} power={1.0} />
-      <HangingBulb p={[1.6, 2.35, -1.25]} ceil={H} power={0.55} cone={false} />
-      <HangingBulb p={[-2.35, 2.4, 0.35]} ceil={H} power={0.75} />
-      <pointLight position={[1.95, 1.35, -2.2]} intensity={1.0} distance={3} color="#ffb060" />
+      {/* late-morning school day: sun pouring through the big window, bright sky bounce, warm floor bounce */}
+      <directionalLight position={[-9, 6.5, -6]} intensity={3.0} color="#fff0d6" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-bias={-0.0004} />
+      <hemisphereLight args={['#dfefff', '#a07a58', 0.5]} />
+      <pointLight position={[0.5, 1.7, 1.6]} intensity={1.1} distance={6} color="#fff6e8" />
+      <SunShafts />
+      <CeilingFan t={t} />
+      <SchoolDetails mt={mt} />
       {/* shell */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 1]} material={mt.floor} receiveShadow><planeGeometry args={[10, 9]} /></mesh>
       <mesh position={[0, H / 2, BW]} material={mt.wall} receiveShadow><planeGeometry args={[10, H]} /></mesh>
       <mesh position={[5, H / 2, 1]} rotation={[0, -Math.PI / 2, 0]} material={mt.wall} receiveShadow><planeGeometry args={[9, H]} /></mesh>
       <mesh position={[-5, H / 2, 1]} rotation={[0, Math.PI / 2, 0]} material={mt.wall} receiveShadow><planeGeometry args={[9, H]} /></mesh>
-      <mesh position={[0, H, 1]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[10, 9]} /><meshStandardMaterial color="#1e1915" side={THREE.DoubleSide} /></mesh>
+      <mesh position={[0, H, 1]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[10, 9]} /><meshStandardMaterial color="#fbf6ec" side={THREE.DoubleSide} /></mesh>
       {/* wainscot panelling, chair rail, baseboard, crown */}
       <mesh geometry={room.wain} material={mt.panel} position={[0, 0.5, BW + 0.02]} receiveShadow />
       {Array.from({length: 10}, (_, i) => <mesh key={i} geometry={room.panelInset} material={mt.panel} position={[-4.5 + i, 0.52, BW + 0.05]} castShadow />)}
@@ -209,7 +255,7 @@ export const OfficeSet: React.FC<{t: number; week: number; grade: string}> = ({t
       <Bookshelf p={[3.95, 0, BW + 0.22]} mt={mt} />
       {/* diplomas, art, clock, calendar */}
       <Framed mt={mt} gold k="d1" p={[-1.3, 1.95, BW + 0.03]} w={0.6} h={0.45} draw={(g) => { g.fillStyle = '#fbf3df'; g.fillRect(0, 0, 240, 180); g.fillStyle = '#2f2a4a'; g.font = 'bold 26px serif'; g.textAlign = 'center'; g.fillText('DIPLOMA', 120, 50); g.fillStyle = '#b9a98a'; g.fillRect(40, 80, 160, 8); g.fillRect(60, 104, 120, 8); g.fillStyle = '#d9483b'; g.beginPath(); g.arc(190, 145, 18, 0, 7); g.fill(); }} />
-      <Framed mt={mt} k="d2" p={[-0.35, 2.0, BW + 0.03]} w={0.6} h={0.6} draw={(g) => { const gr = g.createLinearGradient(0, 0, 0, 240); gr.addColorStop(0, '#f2b26a'); gr.addColorStop(1, '#e8735a'); g.fillStyle = gr; g.fillRect(0, 0, 240, 240); g.fillStyle = '#5a3a6a'; g.beginPath(); g.moveTo(0, 240); g.lineTo(80, 110); g.lineTo(150, 170); g.lineTo(240, 80); g.lineTo(240, 240); g.fill(); g.fillStyle = '#fff3c0'; g.beginPath(); g.arc(170, 70, 24, 0, 7); g.fill(); }} />
+      <Framed mt={mt} k="d2" p={[-0.35, 2.0, BW + 0.03]} w={0.6} h={0.6} draw={(g) => { g.fillStyle = '#123b5a'; g.fillRect(0, 0, 240, 240); g.fillStyle = '#f2c230'; g.beginPath(); g.moveTo(120, 30); g.lineTo(200, 60); g.lineTo(190, 150); g.lineTo(120, 210); g.lineTo(50, 150); g.lineTo(40, 60); g.closePath(); g.fill(); g.fillStyle = '#123b5a'; g.beginPath(); g.arc(120, 110, 34, Math.PI, 0); g.fill(); for (let k = 0; k < 7; k++) { const a = Math.PI + (k + 0.5) * Math.PI / 7; g.fillRect(120 + Math.cos(a) * 44 - 3, 110 + Math.sin(a) * 44 - 3, 6, 6); } g.font = 'bold 20px sans-serif'; g.textAlign = 'center'; g.fillText('SUNRISE', 120, 160); g.font = 'bold 12px sans-serif'; g.fillText('PUBLIC SCHOOL', 120, 180); }} />
       <Framed mt={mt} gold k="d3" p={[0.6, 1.95, BW + 0.03]} w={0.6} h={0.45} draw={(g) => { g.fillStyle = '#fbf3df'; g.fillRect(0, 0, 240, 180); g.fillStyle = '#2f2a4a'; g.font = 'bold 22px serif'; g.textAlign = 'center'; g.fillText('CERTIFICATE', 120, 50); g.fillStyle = '#b9a98a'; g.fillRect(40, 80, 160, 8); g.fillRect(60, 104, 120, 8); g.fillStyle = '#e8b93a'; g.beginPath(); g.arc(190, 145, 18, 0, 7); g.fill(); }} />
       <group position={[-0.35, 2.75, BW + 0.04]}>
         <mesh rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.2, 0.2, 0.05, 40]} /><primitive object={mt.brass} attach="material" /></mesh>

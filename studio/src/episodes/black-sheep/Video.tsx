@@ -293,7 +293,7 @@ const CALP: V3 = [CAL.x, CAL.y, CAL.z];
 const CARD: V3 = [TABLE.x + 0.35, 0.45, TABLE.z + 0.05];
 
 export const SHOTS: Shot[] = [
-  {name: 'hook', set: 'office', s: 0, e: st('yousee'), a: C([-1.15, 1.08, 4.9], [-1.1, 1.0, -1.2], 62, 0.03), b: C([-1.0, 1.3, 1.0], PARENTS, 44, 0.02), focus: (t) => (t < T_REST - 0.3 ? FAM : PARENTS), blur: 9},
+  {name: 'hook', set: 'office', s: 0, e: st('yousee'), a: C([-1.15, 0.92, 4.9], [-1.1, 1.38, -1.2], 62, 0.03), b: C([-1.0, 1.3, 1.0], PARENTS, 44, 0.02), focus: (t) => (t < T_REST - 0.3 ? FAM : PARENTS), blur: 9},
   {name: 'yousee', set: 'office', s: st('yousee'), e: st('setup'), a: C([-0.5, 1.25, 0.9], [SONP[0], 1.0, SONP[2]], 54, -0.04), b: C([-0.1, 1.2, 0.6], [SONP[0], 1.0, SONP[2]], 50, -0.03), focus: () => OH, blur: 12, xfade: true, push: [W('yousee', 'fix')]},
   {name: 'setup_son', set: 'office', s: st('setup'), e: W('setup', 'Mom') - 0.1, a: C([1.20, 1.02, 0.4], OH, 40, 0.03), b: C([1.25, 1.03, 0.1], OH, 38, 0.03), focus: () => OH, blur: 14, push: [W('setup', 'fights')], pushK: 0.07},
   {name: 'setup_mom', set: 'office', s: W('setup', 'Mom') - 0.1, e: W('setup', 'Dad') - 0.1, a: C([-0.18, 1.17, -0.2], MH, 38, -0.04), b: C([-0.23, 1.18, -0.4], MH, 36, -0.04), focus: () => MH, blur: 15},
@@ -302,7 +302,7 @@ export const SHOTS: Shot[] = [
   {name: 'therapist', set: 'office', s: st('therapist'), e: st('hero_line1'), a: C([-0.7, 1.2, 3.0], THH, 46, 0.02), b: C([-1.0, 1.2, 2.6], THH, 44, 0.02), focus: () => THH, blur: 12, xfade: true},
   {name: 'hero_line1', set: 'office', s: st('hero_line1'), e: st('mock1') - 0.4, a: C([-1.2, 1.2, 2.55], THH, 42, 0.02), b: C([-1.25, 1.2, 2.4], THH, 40, 0.02), focus: () => THH, blur: 15},
   {name: 'mock1', set: 'office', s: st('mock1') - 0.4, e: st('laugh_room'), a: C([-0.75, 1.08, -0.15], headOf(DADP, true), 40, -0.06), b: C([-0.80, 1.1, -0.4], headOf(DADP, true), 38, -0.07), focus: () => headOf(DADP, true), blur: 15, push: [W('mock1', 'failing')], pushK: 0.07},
-  {name: 'laugh_room', set: 'office', s: st('laugh_room'), e: st('more1'), a: C([0.2, 1.02, 4.4], [0.2, 0.95, -1.6], 60, 0.05), b: C([0.2, 1.0, 4.15], [0.2, 0.95, -1.6], 58, 0.03), focus: () => FAM, blur: 6, exact: true},
+  {name: 'laugh_room', set: 'office', s: st('laugh_room'), e: st('more1'), a: C([0.2, 0.9, 4.4], [0.2, 1.3, -1.6], 60, 0.05), b: C([0.2, 0.9, 4.15], [0.2, 1.3, -1.6], 58, 0.03), focus: () => FAM, blur: 6, exact: true},
   {name: 'more1', set: 'office', s: st('more1'), e: T_UP - 0.05, a: C([1.6, 1.6, -0.4], CALP, 44, 0.02), b: C([1.9, 1.75, -1.0], CALP, 40, 0.02), focus: () => CALP, blur: 10, exact: true},
   {name: 'more1b', set: 'office', s: T_UP - 0.05, e: W('more1', 'she') - 0.1, a: C([0.40, 1.25, 1.3], [1.6, 1.25, -1.0], 46, -0.05), b: C([0.50, 1.25, 1.0], [1.6, 1.25, -1.0], 44, -0.05), focus: () => [1.6, 1.2, -1.0], blur: 12},
   {name: 'more1c', set: 'office', s: W('more1', 'she') - 0.1, e: st('mock2'), a: C([-1.05, 1.3, 3.0], THH, 46, 0.03), b: C([-1.2, 1.3, 2.75], THH, 44, 0.03), focus: () => THH, blur: 12},
@@ -317,9 +317,9 @@ export const SHOTS: Shot[] = [
   {name: 'cooker2', set: 'kitchen', s: st('cooker2'), e: st('pressure'), a: C([0.3, 1.85, 1.2], [0.15, 1.35, -0.95], 46, -0.03), b: C([0.7, 1.7, 3.1], [0.55, 1.1, -0.95], 56, 0.04), focus: () => COOKER, blur: 7, exact: true},
   {name: 'pressure', set: 'office', s: st('pressure'), e: st('label'), a: C([-0.5, 1.45, 2.9], [-0.55, 1.35, -1.9], 54), b: C([-0.55, 1.45, 2.3], [-0.55, 1.4, -1.9], 52), focus: () => [-0.55, 1.3, SZ], blur: 8, xfade: true},
   {name: 'label', set: 'office', s: st('label'), e: T_NAME - 0.05, a: C([1.05, 1.05, 0.45], [SONP[0], 0.95, SONP[2]], 40, -0.03), b: C([1.25, 1.03, -0.05], [SONP[0], 0.95, SONP[2]], 36, -0.03), focus: () => OH, blur: 14, push: [W('label', 'different')], pushK: 0.07},
-  {name: 'label_b', set: 'office', s: T_NAME - 0.05, e: st('final'), a: C([0.2, 1.02, 4.4], [0.2, 0.95, -1.6], 60, -0.02), b: C([0.2, 1.0, 4.2], [0.2, 0.95, -1.6], 59, -0.02), focus: () => FAM, blur: 6, exact: true},
+  {name: 'label_b', set: 'office', s: T_NAME - 0.05, e: st('final'), a: C([0.2, 0.9, 4.4], [0.2, 1.3, -1.6], 60, -0.02), b: C([0.2, 0.9, 4.2], [0.2, 1.3, -1.6], 59, -0.02), focus: () => FAM, blur: 6, exact: true},
   {name: 'final', set: 'office', s: st('final'), e: W('final', 'But') - 0.1, a: C([1.25, 1.1, 0.75], OH, 42, 0.02), b: C([1.3, 1.08, 0.4], OH, 40, 0.02), focus: () => OH, blur: 14, xfade: true},
-  {name: 'final_b', set: 'office', s: W('final', 'But') - 0.1, e: TOTAL, a: C([0.95, 1.15, 1.6], [1.15, 0.8, -1.4], 50, -0.02), b: C([0.2, 1.05, 4.4], [0.2, 0.95, -1.6], 64, -0.03), focus: (t) => (t < T_NEED ? OH : FAM), blur: 6, exact: true},
+  {name: 'final_b', set: 'office', s: W('final', 'But') - 0.1, e: TOTAL, a: C([0.95, 1.15, 1.6], [1.15, 0.8, -1.4], 50, -0.02), b: C([0.2, 0.92, 4.4], [0.2, 1.3, -1.6], 64, -0.03), focus: (t) => (t < T_NEED ? OH : FAM), blur: 6, exact: true},
 ];
 
 export const KICKS: {t: number; amp: number}[] = [
@@ -446,6 +446,7 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
   const fp = new THREE.Vector3(...shot.focus(t));
   fx.lens.focus = Math.max(0.3, fp.sub(cam.position).dot(fwd));
   fx.lens.cInf = PBR(shot.set) ? shot.blur * 0.45 : shot.blur;
+  fx.vig.darkness = shot.set === 'office' ? 0.32 : 0.62;
   const camV = new THREE.Vector3(...c.p);
   const camA = c.p as unknown as number[];
   let actors: Actor[] = [];
@@ -496,7 +497,7 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
           <Sprite k="storm" p={[0.4, 2.05, SZ - 0.05]} s={0.6} a={pop(W('pressure', 'Stuff'))} cam={camA} />
         </>
       ) : null}
-      {PBR(shot.set) ? <HDRI name="apartment" intensity={0.12} /> : null}
+      {PBR(shot.set) ? <HDRI name="apartment" intensity={shot.set === 'office' ? 0.5 : 0.12} /> : null}
       {PBR(shot.set) ? (
         <EffectComposer multisampling={4}>
           <primitive object={fx.ao} dispose={null} />

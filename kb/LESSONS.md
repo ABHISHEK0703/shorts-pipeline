@@ -35,3 +35,6 @@
 - Whisper word-ends land early; real inter-line silences were already 0.1–0.25 s — do not "tighten" gaps by word times.
 - USER RULE: never invent a look. Every set/shot/effect is checked against frames from his videos. His interiors = one bare bulb on a cord with a visible soft cone, warm pool on the floor, dark walls (deep green/brown/navy), heavy corner vignette, characters always tack-sharp in the pool, background softly blurred. Never bright evenly lit daylight rooms.
 - USER RULE: characters are never blurred (sharp zone spans all visible characters).
+- USER RULE (14:29): inspiration only, never reuse his sets/backgrounds/characters/costumes — build our own. Time of day must fit the story: school/teacher/principal meetings = DAYTIME (sunlit principal's room: window to school grounds, ceiling fan, crest, notice board); homework at night and evening kitchen keep the bulb-lit moody look.
+- USER RULE (14:32): limbs like his — thin dark stick arms/legs (#2a201d, ~3u), tiny round white hands, small dark feet; seated legs as thin sticks with a visible knee bend.
+- Desk scenes: hands on the desk, pencil in the writing hand, handwriting appears on the page as time passes (toon arms 'write' + faceFx.reach).
