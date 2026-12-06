@@ -5,7 +5,7 @@ import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame} from 'remoti
 import {ThreeCanvas} from '@remotion/three';
 import {useThree} from '@react-three/fiber';
 import {EffectComposer} from '@react-three/postprocessing';
-import {BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode} from 'postprocessing';
+import {BlendFunction, BloomEffect, ToneMappingEffect, ToneMappingMode, VignetteEffect} from 'postprocessing';
 import {InkPass, NOINK, noInkFallback} from '../../lib/ink';
 import {LensBlur} from '../../lib/lensblur';
 import {GradeEffect, GRADES, GRADE_STRENGTH} from '../../lib/grade';
@@ -13,13 +13,17 @@ import {TONE, CHAR, twoTone, untone} from '../../lib/shade';
 import {LIGHTS, LOOK} from '../../lib/lights';
 import {cardShade} from '../../lib/cardshade';
 import {Pen, bodyFront, Outfit, Expr, INK, faceFx, MouthK} from '../../lib/toon';
-import {OfficeSet, COUCH, SON_CHAIR, T_CHAIR, TABLE, CAL} from '../../Office';
-import {KitchenSet, COOKER, COOKER_TOP} from '../../Kitchen';
-import {StudySet, STUDY_SEAT, DESK} from '../../Study';
+import {OfficeSet, COUCH, SON_CHAIR, T_CHAIR, TABLE, CAL} from '../../OfficeW2';
+import {HDRI} from '../../world';
+import {N8AOPostPass} from 'n8ao';
+import {KitchenSet, COOKER, COOKER_TOP} from '../../KitchenW2';
+import {StudySet, STUDY_SEAT, DESK, writeX, writeState} from '../../StudyW2';
 import {useCanvasTexture} from '../../three-parts';
 import {CAPS, FPS, LINES, TOTAL, line, wordT, mouthAt, blinkAt, clamp, ease, easeIO, lerp} from '../../data';
 
 type V3 = [number, number, number];
+/** sets rendered with World 2.0 (PBR, no toon, no ink on the environment) */
+const PBR = (set: string) => set === 'office' || set === 'kitchen' || set === 'study';
 const SU = 0.00216;
 const K = 1.6;
 const st = (id: string) => line(id).start;
@@ -95,14 +99,14 @@ const Card: React.FC<{spec: CardSpec; pos: V3; cam: THREE.Vector3}> = ({spec, po
   g.setTransform(K, 0, 0, K, 0, 0);
   const p = new Pen(g);
   const fx = spec.fx ?? {};
-  faceFx.mouth = fx.mouth ?? null; faceFx.sweat = !!fx.sweat; faceFx.tears = !!fx.tears; faceFx.vein = !!fx.vein; faceFx.lines = !!fx.lines; faceFx.arms = fx.arms ?? null; faceFx.shake = fx.shake ?? 0;
+  faceFx.mouth = fx.mouth ?? null; faceFx.sweat = !!fx.sweat; faceFx.tears = !!fx.tears; faceFx.vein = !!fx.vein; faceFx.lines = !!fx.lines; faceFx.arms = fx.arms ?? null; faceFx.shake = fx.shake ?? 0; faceFx.reach = fx.reach ?? null;
   faceFx.head = (pp, cx, hc, u, f) => {
     if (spec.who === 'therapist') { bun(pp, cx, hc, THERAPIST.hair!, f); glasses(pp, cx, hc, u, f); }
     if (spec.who === 'mom') bun(pp, cx, hc, MOM.hair!, f);
     if (spec.who === 'sis') { pigtails(pp, cx, hc, SIS.hair!, f); if (spec.shades) shades(pp, cx, hc, u, f); }
   };
   bodyFront(p, spec.o, {seat: spec.seat, mode: spec.mode ?? 'stand', expr: spec.expr, seed: spec.seed, facing: spec.facing ?? 0, look: spec.look ?? 0, light: Math.PI, tilt: spec.tilt ?? 0, headTilt: spec.headTilt ?? 0, blink: spec.blink ?? false});
-  faceFx.mouth = null; faceFx.sweat = faceFx.tears = faceFx.vein = faceFx.lines = false; faceFx.arms = null; faceFx.shake = 0; faceFx.head = null;
+  faceFx.mouth = null; faceFx.sweat = faceFx.tears = faceFx.vein = faceFx.lines = false; faceFx.arms = null; faceFx.shake = 0; faceFx.head = null; faceFx.reach = null;
   tex.needsUpdate = true;
   mesh.position.set(...pos);
   mesh.rotation.y = Math.atan2(cam.x - pos[0], cam.z - pos[2]);
@@ -289,7 +293,7 @@ const CALP: V3 = [CAL.x, CAL.y, CAL.z];
 const CARD: V3 = [TABLE.x + 0.35, 0.45, TABLE.z + 0.05];
 
 export const SHOTS: Shot[] = [
-  {name: 'hook', set: 'office', s: 0, e: st('yousee'), a: C([-1.15, 1.55, 4.9], [-1.1, 1.0, -1.2], 64, 0.03), b: C([-1.0, 1.3, 1.0], PARENTS, 44, 0.02), focus: (t) => (t < T_REST - 0.3 ? FAM : PARENTS), blur: 9},
+  {name: 'hook', set: 'office', s: 0, e: st('yousee'), a: C([-1.15, 1.08, 4.9], [-1.1, 1.0, -1.2], 62, 0.03), b: C([-1.0, 1.3, 1.0], PARENTS, 44, 0.02), focus: (t) => (t < T_REST - 0.3 ? FAM : PARENTS), blur: 9},
   {name: 'yousee', set: 'office', s: st('yousee'), e: st('setup'), a: C([-0.5, 1.25, 0.9], [SONP[0], 1.0, SONP[2]], 54, -0.04), b: C([-0.1, 1.2, 0.6], [SONP[0], 1.0, SONP[2]], 50, -0.03), focus: () => OH, blur: 12, xfade: true, push: [W('yousee', 'fix')]},
   {name: 'setup_son', set: 'office', s: st('setup'), e: W('setup', 'Mom') - 0.1, a: C([1.20, 1.02, 0.4], OH, 40, 0.03), b: C([1.25, 1.03, 0.1], OH, 38, 0.03), focus: () => OH, blur: 14, push: [W('setup', 'fights')], pushK: 0.07},
   {name: 'setup_mom', set: 'office', s: W('setup', 'Mom') - 0.1, e: W('setup', 'Dad') - 0.1, a: C([-0.18, 1.17, -0.2], MH, 38, -0.04), b: C([-0.23, 1.18, -0.4], MH, 36, -0.04), focus: () => MH, blur: 15},
@@ -298,12 +302,12 @@ export const SHOTS: Shot[] = [
   {name: 'therapist', set: 'office', s: st('therapist'), e: st('hero_line1'), a: C([-0.7, 1.2, 3.0], THH, 46, 0.02), b: C([-1.0, 1.2, 2.6], THH, 44, 0.02), focus: () => THH, blur: 12, xfade: true},
   {name: 'hero_line1', set: 'office', s: st('hero_line1'), e: st('mock1') - 0.4, a: C([-1.2, 1.2, 2.55], THH, 42, 0.02), b: C([-1.25, 1.2, 2.4], THH, 40, 0.02), focus: () => THH, blur: 15},
   {name: 'mock1', set: 'office', s: st('mock1') - 0.4, e: st('laugh_room'), a: C([-0.75, 1.08, -0.15], headOf(DADP, true), 40, -0.06), b: C([-0.80, 1.1, -0.4], headOf(DADP, true), 38, -0.07), focus: () => headOf(DADP, true), blur: 15, push: [W('mock1', 'failing')], pushK: 0.07},
-  {name: 'laugh_room', set: 'office', s: st('laugh_room'), e: st('more1'), a: C([0.2, 1.38, 4.4], [0.2, 0.78, -1.6], 60, 0.05), b: C([0.2, 1.36, 4.15], [0.2, 0.78, -1.6], 58, 0.03), focus: () => FAM, blur: 6, exact: true},
+  {name: 'laugh_room', set: 'office', s: st('laugh_room'), e: st('more1'), a: C([0.2, 1.02, 4.4], [0.2, 0.95, -1.6], 60, 0.05), b: C([0.2, 1.0, 4.15], [0.2, 0.95, -1.6], 58, 0.03), focus: () => FAM, blur: 6, exact: true},
   {name: 'more1', set: 'office', s: st('more1'), e: T_UP - 0.05, a: C([1.6, 1.6, -0.4], CALP, 44, 0.02), b: C([1.9, 1.75, -1.0], CALP, 40, 0.02), focus: () => CALP, blur: 10, exact: true},
   {name: 'more1b', set: 'office', s: T_UP - 0.05, e: W('more1', 'she') - 0.1, a: C([0.40, 1.25, 1.3], [1.6, 1.25, -1.0], 46, -0.05), b: C([0.50, 1.25, 1.0], [1.6, 1.25, -1.0], 44, -0.05), focus: () => [1.6, 1.2, -1.0], blur: 12},
   {name: 'more1c', set: 'office', s: W('more1', 'she') - 0.1, e: st('mock2'), a: C([-1.05, 1.3, 3.0], THH, 46, 0.03), b: C([-1.2, 1.3, 2.75], THH, 44, 0.03), focus: () => THH, blur: 12},
   {name: 'mock2', set: 'office', s: st('mock2'), e: st('more2'), a: C([-1.50, 1.1, -0.2], headOf(DADP, true), 40, 0.06), b: C([-1.50, 1.12, -0.45], headOf(DADP, true), 38, 0.07), focus: () => headOf(DADP, true), blur: 15, push: [W('mock2', 'grounded')], pushK: 0.07},
-  {name: 'montage', set: 'study', s: st('more2'), e: T_GRADE - 0.12, a: C([-0.3, 1.45, 1.45], [-0.15, 1.0, -1.0], 54, 0.02), b: C([-0.22, 1.42, 1.1], [-0.12, 0.98, -1.0], 50, -0.02), focus: () => [0, 1.1, -0.95], blur: 7, xfade: true, exact: true},
+  {name: 'montage', set: 'study', s: st('more2'), e: T_GRADE - 0.12, a: C([-0.3, 1.72, 1.2], [-0.08, 0.9, -0.9], 52, 0.02), b: C([-0.22, 1.68, 0.92], [-0.05, 0.9, -0.9], 48, -0.02), focus: () => [0, 1.0, -0.9], blur: 7, xfade: true, exact: true},
   {name: 'more2b', set: 'office', s: T_GRADE - 0.12, e: st('twist'), a: C([CARD[0] + 0.05, 1.25, CARD[2] + 0.55], CARD, 40), b: C([CARD[0] + 0.05, 1.1, CARD[2] + 0.42], CARD, 38), focus: () => CARD, blur: 14, exact: true},
   {name: 'twist', set: 'office', s: st('twist'), e: W('twist', 'And#3') - 0.08, a: C([-0.68, 1.4, 1.4], [-0.68, 1.5, -1.2], 46, 0.05), b: C([-0.68, 1.45, 0.95], [-0.68, 1.5, -1.2], 42, -0.04), focus: () => [-0.68, 1.55, -1.2], blur: 11, xfade: true},
   {name: 'twist_b', set: 'office', s: W('twist', 'And#3') - 0.08, e: st('sit'), a: C([0.6, 1.2, 0.6], [0.55, 1.15, -1.3], 42, -0.03), b: C([0.58, 1.18, 0.2], [0.55, 1.16, -1.3], 38, -0.03), focus: () => headOf(SIS_UP, false, true), blur: 14, push: [W('twist', 'skipping')]},
@@ -313,9 +317,9 @@ export const SHOTS: Shot[] = [
   {name: 'cooker2', set: 'kitchen', s: st('cooker2'), e: st('pressure'), a: C([0.3, 1.85, 1.2], [0.15, 1.35, -0.95], 46, -0.03), b: C([0.7, 1.7, 3.1], [0.55, 1.1, -0.95], 56, 0.04), focus: () => COOKER, blur: 7, exact: true},
   {name: 'pressure', set: 'office', s: st('pressure'), e: st('label'), a: C([-0.5, 1.45, 2.9], [-0.55, 1.35, -1.9], 54), b: C([-0.55, 1.45, 2.3], [-0.55, 1.4, -1.9], 52), focus: () => [-0.55, 1.3, SZ], blur: 8, xfade: true},
   {name: 'label', set: 'office', s: st('label'), e: T_NAME - 0.05, a: C([1.05, 1.05, 0.45], [SONP[0], 0.95, SONP[2]], 40, -0.03), b: C([1.25, 1.03, -0.05], [SONP[0], 0.95, SONP[2]], 36, -0.03), focus: () => OH, blur: 14, push: [W('label', 'different')], pushK: 0.07},
-  {name: 'label_b', set: 'office', s: T_NAME - 0.05, e: st('final'), a: C([0.2, 1.38, 4.4], [0.2, 0.78, -1.6], 60, -0.02), b: C([0.2, 1.36, 4.2], [0.2, 0.78, -1.6], 59, -0.02), focus: () => FAM, blur: 6, exact: true},
+  {name: 'label_b', set: 'office', s: T_NAME - 0.05, e: st('final'), a: C([0.2, 1.02, 4.4], [0.2, 0.95, -1.6], 60, -0.02), b: C([0.2, 1.0, 4.2], [0.2, 0.95, -1.6], 59, -0.02), focus: () => FAM, blur: 6, exact: true},
   {name: 'final', set: 'office', s: st('final'), e: W('final', 'But') - 0.1, a: C([1.25, 1.1, 0.75], OH, 42, 0.02), b: C([1.3, 1.08, 0.4], OH, 40, 0.02), focus: () => OH, blur: 14, xfade: true},
-  {name: 'final_b', set: 'office', s: W('final', 'But') - 0.1, e: TOTAL, a: C([0.95, 1.15, 1.6], [1.15, 0.8, -1.4], 50, -0.02), b: C([0.2, 1.4, 4.4], [0.2, 0.78, -1.6], 66, -0.03), focus: (t) => (t < T_NEED ? OH : FAM), blur: 6, exact: true},
+  {name: 'final_b', set: 'office', s: W('final', 'But') - 0.1, e: TOTAL, a: C([0.95, 1.15, 1.6], [1.15, 0.8, -1.4], 50, -0.02), b: C([0.2, 1.05, 4.4], [0.2, 0.95, -1.6], 64, -0.03), focus: (t) => (t < T_NEED ? OH : FAM), blur: 6, exact: true},
 ];
 
 export const KICKS: {t: number; amp: number}[] = [
@@ -370,6 +374,9 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
   const t = frame / FPS;
   const L = LIGHTS.golden;
   const fx = useMemo(() => ({
+    ao: (() => { const a = new N8AOPostPass(scene, cam, 1080, 1920); a.configuration.aoRadius = 0.45; a.configuration.distanceFalloff = 0.35; a.configuration.intensity = 1.6; a.configuration.halfRes = true; a.configuration.aoSamples = 16; a.configuration.denoiseSamples = 8; return a; })(),
+    aces: new ToneMappingEffect({mode: ToneMappingMode.ACES_FILMIC}),
+    vig: new VignetteEffect({offset: 0.28, darkness: 0.62}),   // his interiors fall off hard into the corners
     ink: new InkPass(scene, cam),
     lens: new LensBlur({maxCoC: 24, nearScale: 1.2}),
     bloom: new BloomEffect({blendFunction: BlendFunction.ADD, intensity: 0.5, luminanceThreshold: 1.0, luminanceSmoothing: 0.2, mipmapBlur: true, levels: 6, radius: 0.6}),
@@ -405,8 +412,8 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
   CHAR.uBodyGrad.value = L.bodyGrad;
   CHAR.uSideTint.value.set(...L.sideTint);
   useLayoutEffect(() => {
-    toonify(scene);
-    noInkFallback(scene);
+    if (!PBR(shot.set)) { toonify(scene); noInkFallback(scene); }
+    if (PBR(shot.set)) { gl.shadowMap.type = THREE.PCFSoftShadowMap; scene.fog = null; return; }
     scene.fog = new THREE.Fog(untone(shot.set === 'kitchen' ? '#f2d9a8' : shot.set === 'study' ? '#bcd6e8' : '#ecd9bd'), 20, 80);
     gl.shadowMap.type = THREE.PCFShadowMap;
     // only big furniture and walls cast shadows; small props stay clean
@@ -438,7 +445,7 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
   cam.getWorldDirection(fwd);
   const fp = new THREE.Vector3(...shot.focus(t));
   fx.lens.focus = Math.max(0.3, fp.sub(cam.position).dot(fwd));
-  fx.lens.cInf = shot.blur;
+  fx.lens.cInf = PBR(shot.set) ? shot.blur * 0.45 : shot.blur;
   const camV = new THREE.Vector3(...c.p);
   const camA = c.p as unknown as number[];
   let actors: Actor[] = [];
@@ -447,13 +454,25 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
   if (shot.set === 'study') {
     const ff = clamp((t - FF.s) / (FF.e - FF.s));
     const done = ff > 0.86;
-    actors = [{spec: {who: 'son', o: SON, expr: done ? 'smile' : Math.floor(t * 5) % 3 === 0 ? 'worried' : 'stern', seed: 17, facing: 0, look: done ? 0 : -0.2, mode: 'sit', seat: (0.47 - 0.02) / SU, blink: blinkAt(t, 6),
-      fx: {sweat: !done && ff > 0.3, arms: done ? 'shrug' : 'belly'}, headTilt: done ? 0 : 10 + Math.sin(t * 38) * 5, tilt: done ? 0 : Math.sin(t * 19) * 2}, pos: STUDY_SEAT}];
+    actors = [{spec: {who: 'son', o: SON, expr: done ? 'smile' : Math.floor(t * 5) % 3 === 0 ? 'worried' : 'stern', seed: 17, facing: 0, look: done ? 0 : -0.2, mode: 'sit', seat: (0.6 - 0.02) / SU, blink: blinkAt(t, 6),
+      // writing: right hand + pencil travel along the notebook line (design units on the card), left hand holds the page
+      fx: {sweat: !done && ff > 0.3, arms: done ? 'shrug' : 'write',
+        reach: [300 + (writeX(ff) - STUDY_SEAT[0]) / SU + Math.sin(t * 55) * 2.5, 975 - (DESK.top + 0.03) / SU + writeState(ff).line * 2.5 + Math.abs(Math.sin(t * 38)) * 3]}, headTilt: done ? 0 : 10 + Math.sin(t * 38) * 5, tilt: done ? 0 : Math.sin(t * 19) * 2}, pos: STUDY_SEAT}];
   }
   if (shot.set === 'kitchen') {
     const shocked = t >= T_BURST - 0.1;
     actors = [{spec: {who: 'mom', o: MOM, expr: shocked ? 'shock' : t >= W('well', 'don') ? 'unbothered' : 'neutral', seed: 9, facing: -1, look: -0.7, blink: blinkAt(t, 3),
       fx: {arms: shocked ? 'shrug' : 'hips', sweat: shocked}, tilt: shocked ? 4 : 0}, pos: [1.2, 0, -0.45]}];
+  }
+  // characters are NEVER blurred: the sharp zone spans every visible character (+ margin); only what lies
+  // beyond them (or in front of the nearest one) gets lens blur
+  {
+    const dep: number[] = [];
+    for (const a of actors) for (const hy of [0.3, 1.0, 1.6]) {
+      const v = new THREE.Vector3(a.pos[0], hy, a.pos[2]).sub(cam.position);
+      const d = v.dot(fwd); if (d > 0.2) dep.push(d);
+    }
+    if (dep.length) fx.lens.setSharp(Math.max(0.3, Math.min(...dep) - 0.5), Math.max(...dep) + 0.6);
   }
   const pop = (t0: number) => clamp((t - t0) / 0.2);
   const tagA = pop(T_LABEL);
@@ -477,14 +496,26 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
           <Sprite k="storm" p={[0.4, 2.05, SZ - 0.05]} s={0.6} a={pop(W('pressure', 'Stuff'))} cam={camA} />
         </>
       ) : null}
-      <EffectComposer multisampling={4}>
-        <primitive object={fx.ink} dispose={null} />
-        <primitive object={fx.lens.pre} dispose={null} />
-        <primitive object={fx.lens.main} dispose={null} />
-        <primitive object={fx.bloom} dispose={null} />
-        <primitive object={fx.tone} dispose={null} />
-        <primitive object={fx.grade} dispose={null} />
-      </EffectComposer>
+      {PBR(shot.set) ? <HDRI name="apartment" intensity={0.12} /> : null}
+      {PBR(shot.set) ? (
+        <EffectComposer multisampling={4}>
+          <primitive object={fx.ao} dispose={null} />
+          <primitive object={fx.lens.pre} dispose={null} />
+          <primitive object={fx.lens.main} dispose={null} />
+          <primitive object={fx.bloom} dispose={null} />
+          <primitive object={fx.aces} dispose={null} />
+          <primitive object={fx.vig} dispose={null} />
+        </EffectComposer>
+      ) : (
+        <EffectComposer multisampling={4}>
+          <primitive object={fx.ink} dispose={null} />
+          <primitive object={fx.lens.pre} dispose={null} />
+          <primitive object={fx.lens.main} dispose={null} />
+          <primitive object={fx.bloom} dispose={null} />
+          <primitive object={fx.tone} dispose={null} />
+          <primitive object={fx.grade} dispose={null} />
+        </EffectComposer>
+      )}
     </>
   );
 };
@@ -496,7 +527,7 @@ const ShotView: React.FC<{shot: Shot; from: number}> = ({shot, from}) => {
   const alpha = shot.xfade && start > 0 ? clamp((frame - start + XF) / XF) : 1;
   return (
     <AbsoluteFill style={{opacity: alpha}}>
-      <ThreeCanvas width={1080} height={1920} shadows gl={{antialias: false, stencil: false, toneMappingExposure: 1.0}}>
+      <ThreeCanvas width={1080} height={1920} shadows="soft" gl={{antialias: false, stencil: false, toneMappingExposure: 1.0}}>
         <Inner shot={shot} frame={frame} />
       </ThreeCanvas>
     </AbsoluteFill>

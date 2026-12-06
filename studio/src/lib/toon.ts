@@ -242,7 +242,7 @@ type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "s
 export type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
 /** per-draw extras (set before bodyFront, cleared after): lip-sync mouth override, sweat, laugh tears, anger vein */
-export const faceFx: { mouth: MouthK | null; sweat: boolean; tears: boolean; vein: boolean; lines: boolean; arms: null | "belly" | "hips" | "cross" | "shrug" | "point"; shake: number; head: null | ((p: Pen, cx: number, hc: number, u: number, facing: number) => void) } = { mouth: null, sweat: false, tears: false, vein: false, lines: false, arms: null, shake: 0, head: null };
+export const faceFx: { mouth: MouthK | null; sweat: boolean; tears: boolean; vein: boolean; lines: boolean; arms: null | "belly" | "hips" | "cross" | "shrug" | "point" | "write"; shake: number; reach?: [number, number] | null; head: null | ((p: Pen, cx: number, hc: number, u: number, facing: number) => void) } = { mouth: null, sweat: false, tears: false, vein: false, lines: false, arms: null, shake: 0, head: null };
 const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; brow2?: [number, number]; mouth: MouthK }> = {
   smug: { eye: ["lid", "lid"], brow: [-5, -9], brow2: [2, 0], mouth: "smirk" },
   scoff: { eye: ["slit", "lid"], brow: [-6, -11], brow2: [3, 1], mouth: "smirk" },
@@ -643,7 +643,7 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   // rifle at the order: butt by the right hip, held by the hanging right hand, muzzle past the crown
   const R0: P2 = [300 + 47 * u, torsoBot + 0.12 * HH], R1: P2 = [300 + 64 * u, crown - 0.32 * HH];
   const rifle = !!o.rifle && (mode === "march" || mode === "stand" || mode === "stroll");
-  type Arm = { pts: [P2, P2, P2]; front: boolean };
+  type Arm = { pts: [P2, P2, P2]; front: boolean; pencil?: boolean };
   const arms: Arm[] = [];
   if (mode === "sit" && seat && !faceFx.arms) for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.15 * T.a + 8 * u), sh(side)[1] + 0.42 * HH], [300 + side * 38 * u, torsoBot + 0.02 * HH]], front: true });
   else if (mode === "sit" && !seat) for (const side of [-1, 1]) arms.push({ pts: [sh(side), [tcx + side * (1.1 * T.a + 6 * u), sh(side)[1] + 0.4 * HH], [tcx + side * (1.2 * T.a + 10 * u), torsoBot + 0.04 * HH]], front: false });
@@ -652,6 +652,13 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     const k = faceFx.arms, shake = faceFx.shake;
     for (const side of [-1, 1]) {
       const S = sh(side);
+      if (k === "write") {
+        // at a desk, both forearms on the table: right hand writing at faceFx.reach (design units), left hand holding the page
+        const R = faceFx.reach ?? [tcx + 0.4 * T.a, torsoBot - 0.3 * HH];
+        const Hd: P2 = side > 0 ? R : [tcx - 0.62 * T.a, R[1] + 2 * u];
+        arms.push({ pts: [S, [tcx + side * (1.25 * T.a + 8 * u), (S[1] + Hd[1]) / 2 + 0.06 * HH], Hd], front: true, pencil: side > 0 });
+        continue;
+      }
       if (k === "belly") arms.push({ pts: [S, [tcx + side * (1.2 * T.a + 6 * u), S[1] + 0.42 * HH + shake * u], [tcx + side * 0.38 * T.a, torsoBot - 0.42 * HH + shake * u]], front: true });
       else if (k === "hips") arms.push({ pts: [S, [tcx + side * (1.45 * T.a + 12 * u), S[1] + 0.3 * HH], [tcx + side * 0.98 * T.a, torsoBot - 0.5 * HH]], front: false });
       else if (k === "cross") arms.push({ pts: [S, [tcx + side * (1.05 * T.a), S[1] + 0.42 * HH], [tcx - side * 0.62 * T.a, S[1] + 0.36 * HH + side * 3 * u]], front: true });
@@ -743,6 +750,13 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   for (const a of arms) if (a.front) {
     drawArm(a);
     const [hx, hy] = a.pts[2];
+    if (a.pencil) {         // yellow pencil held in the round hand, tip down on the page
+      const tip: P2 = [hx - 3 * u, hy + 9 * u], top: P2 = [hx + 15 * u, hy - 34 * u];
+      p.band([lerp2(tip, top, 0.16), lerp2(top, tip, 0.12)], "#f2c230", 4.2 * u, 1.4 * u, "butt");
+      p.band([top, lerp2(top, tip, 0.12)], "#ef8fa6", 4.2 * u, 1.4 * u, "butt");
+      p.poly([tip, lerp2(tip, top, 0.16).map((v, i) => v + (i ? 0 : -2.6 * u)) as P2, lerp2(tip, top, 0.16).map((v, i) => v + (i ? 0 : 2.6 * u)) as P2], "#f3dcb0", 1.2 * u);
+      p.ell(hx, hy, 6 * u, 6 * u, skin, LO);                // fingers over the pencil
+    }
     if (prop === "icecream") {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
       p.ell(hx, hy - 19 * u, 11 * u, 10 * u, "#f7c6d9", 2.2 * u);

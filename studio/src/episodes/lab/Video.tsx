@@ -258,6 +258,9 @@ const Inner: React.FC<{name: string; frame: number}> = ({name, frame}) => {
     // the worker stands on the sleepers between the rails, mid-ground, looking back at camera (his "single rail" shot)
     const w = RPATH.at(15.5);
     actors = [{spec: {o: COSTUMES.rail_worker, expr: 'smug', seed: 21, facing: 1, look: 0.5, fx: {arms: 'hips'}}, pos: [w.p[0] - 0.45, 0.27, w.p[2]]}];
+    // never blur a character: keep the worker inside the sharp zone
+    const dw = Math.hypot(w.p[0] - 0.45 - c.p[0], w.p[2] - c.p[2]);
+    fx.lens.setSharp(Math.max(0.3, dw - 0.6), dw + 0.6);
   }
   if (name === 'stand' || name === 'sit' || name === 'turn') {
     const sit = name === 'sit';

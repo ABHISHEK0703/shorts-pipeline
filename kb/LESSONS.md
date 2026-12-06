@@ -29,3 +29,9 @@
 | a-change-over-time-getting-better | story | 1 | A change over time (getting better) was only said, not shown | Show time passing as a fast-forward montage: clock spinning, calendar flipping, day/night in the window, a play-speed badge, then the payoff |
 | action-on-word | timing | 1 | Colonel sat a second before the word "sit" | Tie every action and its SFX to wordT(line, word) |
 | story-needed-a-female-lead-but | voices | 1 | Story needed a female lead but the pipeline only had male voices | Added hero_f and mocker_f in kb/voices.json; episodes cast them in meta.json voices |
+
+## 2026-12-06 — black-sheep v3 (emotional voices + Ricks reference pass)
+- Chatterbox emotive takes: pitch sd 36→45 Hz, loudness cv 0.53→0.64 vs Kokoro. They run slow (182 wpm, 77 s); voice stage now atempo's to ~195 wpm (his pace), pitch kept.
+- Whisper word-ends land early; real inter-line silences were already 0.1–0.25 s — do not "tighten" gaps by word times.
+- USER RULE: never invent a look. Every set/shot/effect is checked against frames from his videos. His interiors = one bare bulb on a cord with a visible soft cone, warm pool on the floor, dark walls (deep green/brown/navy), heavy corner vignette, characters always tack-sharp in the pool, background softly blurred. Never bright evenly lit daylight rooms.
+- USER RULE: characters are never blurred (sharp zone spans all visible characters).

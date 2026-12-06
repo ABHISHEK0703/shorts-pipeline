@@ -14,14 +14,16 @@ import { Effect, EffectAttribute, BlendFunction } from "postprocessing";
 import { Uniform } from "three";
 
 const frag = /* glsl */ `
-uniform float focus;      // focus distance along the view axis (m)
+uniform float focus;      // near edge of the sharp zone along the view axis (m)
+uniform float focusFar;   // far edge of the sharp zone: everything between focus and focusFar is perfectly sharp
 uniform float cInf;       // blur-disc radius (px at 1080x1920) of things at infinity; 0 = off
 uniform float nearScale;  // extra blur for things in front of the focus plane
 uniform float maxCoC;     // px at 1080x1920
 #define GOLDEN 2.39996323
 
 float cocAt(float d, float s) {               // signed CoC radius in output px
-  float c = cInf * s * (1.0 - focus / max(d, 1e-3));
+  float dd = max(d, 1e-3);
+  float c = dd < focus ? cInf * s * (1.0 - focus / dd) : (dd > focusFar ? cInf * s * (1.0 - focusFar / dd) : 0.0);
   if (c < 0.0) c *= nearScale;
   return clamp(c, -maxCoC * s, maxCoC * s);
 }
@@ -80,11 +82,12 @@ export class LensBlurEffect extends Effect {
         ["TAPS", String(stage.taps)], ["SPREAD", stage.spread.toFixed(4)], ["NEAR_TAPS", String(stage.nearTaps)], ["ROT", stage.rot.toFixed(4)],
       ]),
       uniforms: new Map<string, Uniform>([
-        ["focus", new Uniform(10)], ["cInf", new Uniform(0)], ["nearScale", new Uniform(nearScale)], ["maxCoC", new Uniform(maxCoC)],
+        ["focus", new Uniform(10)], ["focusFar", new Uniform(10)], ["cInf", new Uniform(0)], ["nearScale", new Uniform(nearScale)], ["maxCoC", new Uniform(maxCoC)],
       ]),
     });
   }
-  set focus(v: number) { this.uniforms.get("focus")!.value = v; }
+  set focus(v: number) { this.uniforms.get("focus")!.value = v; this.uniforms.get("focusFar")!.value = v; }
+  set focusFar(v: number) { this.uniforms.get("focusFar")!.value = v; }
   get focus() { return this.uniforms.get("focus")!.value as number; }
   set cInf(v: number) { this.uniforms.get("cInf")!.value = v; }
   get cInf() { return this.uniforms.get("cInf")!.value as number; }
@@ -99,6 +102,8 @@ export class LensBlur {
     this.main = new LensBlurEffect({ maxCoC, nearScale, stage: MAIN });
   }
   set focus(v: number) { this.pre.focus = v; this.main.focus = v; }
+  /** sharp zone [near, far]: nothing inside it is ever blurred (used to keep every character crisp) */
+  setSharp(near: number, far: number) { for (const e of [this.pre, this.main]) { e.focus = near; e.focusFar = Math.max(near, far); } }
   set cInf(v: number) { this.pre.cInf = v; this.main.cInf = v; }
   dispose() { this.pre.dispose(); this.main.dispose(); }
 }

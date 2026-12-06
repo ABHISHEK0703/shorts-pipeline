@@ -1,0 +1,257 @@
+// World 2.0 therapist office (same layout constants as Office.tsx so staging carries over).
+// PBR: oak plank floor, plaster walls + wood wainscot, sunlit window with sheer curtains, full bookshelf,
+// rounded fabric couch, leather armchair, real lamps (warm practicals), plants, rug, framed diplomas.
+import React, {useMemo} from 'react';
+import * as THREE from 'three';
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {useCanvasTexture} from './three-parts';
+import {baked, rand, HangingBulb} from './world';
+import {Model} from './assets';
+
+export const COUCH = {x: -0.35, z: -2.2, w: 2.7, seat: 0.45, d: 0.9};
+export const SON_CHAIR = {x: 1.6, z: -1.55, seat: 0.47};
+export const T_CHAIR = {x: -2.35, z: 0.55, seat: 0.45};
+export const TABLE = {x: -0.35, z: -0.75};
+export const CAL = {x: 1.8, y: 2.05, z: -3.17};
+const BW = -3.2, H = 3.2;
+type V3 = [number, number, number];
+const F = (n: string) => `models/furniture/${n}.glb`;
+
+// ---------------------------------------------------------------- material helpers
+const useMats = () => useMemo(() => {
+  const pl = baked('planks', [3.2, 3.2]), wl = baked('plaster', [3, 1.2]), wd = baked('wood', [1, 1]), fb = baked('fabric', [3, 2]), fb2 = baked('fabric', [1.5, 1.5]);
+  return {
+    floor: new THREE.MeshStandardMaterial({map: pl.map, normalMap: pl.normal, roughness: 0.55, metalness: 0}),
+    wall: new THREE.MeshStandardMaterial({map: wl.map, normalMap: wl.normal, roughness: 0.92, color: '#4a5a4a'}),
+    panel: new THREE.MeshStandardMaterial({map: wd.map, normalMap: wd.normal, roughness: 0.5, color: '#6e4a32'}),
+    trim: new THREE.MeshStandardMaterial({color: '#3a2a20', roughness: 0.45}),
+    darkwood: new THREE.MeshStandardMaterial({map: wd.map, normalMap: wd.normal, roughness: 0.45, color: '#8a6a52'}),
+    couch: new THREE.MeshStandardMaterial({map: fb.map, normalMap: fb.normal, roughness: 0.95, color: '#3f8a7c'}),
+    cushion: new THREE.MeshStandardMaterial({map: fb2.map, normalMap: fb2.normal, roughness: 0.95, color: '#4f9c8c'}),
+    leather: new THREE.MeshStandardMaterial({color: '#8a3f2a', roughness: 0.38, metalness: 0.05}),
+    brass: new THREE.MeshStandardMaterial({color: '#d9a94a', roughness: 0.25, metalness: 1}),
+    black: new THREE.MeshStandardMaterial({color: '#221c20', roughness: 0.5}),
+    glass: new THREE.MeshStandardMaterial({color: '#dff0ff', roughness: 0.05, metalness: 0, transparent: true, opacity: 0.25}),
+  };
+}, []);
+const rbox = (w: number, h: number, d: number, r = 0.04) => new RoundedBoxGeometry(w, h, d, 4, r);
+
+const M: React.FC<{g: THREE.BufferGeometry; m: THREE.Material; p: V3; r?: V3}> = ({g, m, p, r = [0, 0, 0]}) => <mesh geometry={g} material={m} position={p} rotation={r} castShadow receiveShadow />;
+
+// ---------------------------------------------------------------- pieces
+const Couch: React.FC<{mt: ReturnType<typeof useMats>}> = ({mt}) => {
+  const C = COUCH;
+  const g = useMemo(() => ({base: rbox(C.w + 0.3, 0.34, C.d, 0.06), seat: rbox(C.w / 3 - 0.03, 0.16, C.d - 0.12, 0.07), back: rbox(C.w / 3 - 0.05, 0.5, 0.22, 0.09), arm: rbox(0.2, 0.62, C.d, 0.08), backbase: rbox(C.w + 0.3, 0.55, 0.22, 0.06), pillow: rbox(0.42, 0.4, 0.13, 0.08), leg: new THREE.CylinderGeometry(0.03, 0.02, 0.12, 10)}), []);
+  return (
+    <group position={[C.x, 0, C.z]}>
+      <M g={g.base} m={mt.couch} p={[0, 0.27, 0]} />
+      {[-1, 0, 1].map((i) => <M key={i} g={g.seat} m={mt.cushion} p={[i * (C.w / 3), C.seat - 0.06, 0.05]} r={[0.02, 0, 0]} />)}
+      <M g={g.backbase} m={mt.couch} p={[0, 0.62, -C.d / 2 + 0.11]} />
+      {[-1, 0, 1].map((i) => <M key={i} g={g.back} m={mt.cushion} p={[i * (C.w / 3), 0.78, -C.d / 2 + 0.28]} r={[-0.12, 0, 0]} />)}
+      {[-1, 1].map((s) => <M key={s} g={g.arm} m={mt.couch} p={[s * (C.w / 2 + 0.1), 0.46, 0]} />)}
+      <M g={g.pillow} m={new THREE.MeshStandardMaterial({color: '#e8b93a', roughness: 0.9})} p={[-C.w / 2 + 0.25, 0.72, -0.12]} r={[-0.3, 0.35, 0.2]} />
+      <M g={g.pillow} m={new THREE.MeshStandardMaterial({color: '#d9614a', roughness: 0.9})} p={[C.w / 2 - 0.25, 0.72, -0.12]} r={[-0.3, -0.3, -0.18]} />
+      {[-1, 1].map((s) => [-1, 1].map((q) => <M key={`${s}${q}`} g={g.leg} m={mt.darkwood} p={[s * (C.w / 2 + 0.12), 0.06, q * (C.d / 2 - 0.1)]} />))}
+    </group>
+  );
+};
+
+const Armchair: React.FC<{mt: ReturnType<typeof useMats>}> = ({mt}) => {
+  const g = useMemo(() => ({base: rbox(0.85, 0.32, 0.8, 0.06), seat: rbox(0.66, 0.14, 0.64, 0.06), back: rbox(0.85, 0.72, 0.18, 0.08), arm: rbox(0.14, 0.32, 0.8, 0.06), leg: new THREE.CylinderGeometry(0.025, 0.018, 0.14, 10)}), []);
+  return (
+    <group position={[T_CHAIR.x, 0, T_CHAIR.z]} rotation={[0, 0.5, 0]}>
+      <M g={g.base} m={mt.leather} p={[0, 0.3, -0.05]} />
+      <M g={g.seat} m={mt.leather} p={[0, T_CHAIR.seat - 0.04, -0.02]} />
+      <M g={g.back} m={mt.leather} p={[0, 0.8, -0.38]} r={[-0.1, 0, 0]} />
+      {[-1, 1].map((s) => <M key={s} g={g.arm} m={mt.leather} p={[s * 0.4, 0.58, -0.05]} />)}
+      {[-1, 1].map((s) => [-1, 1].map((q) => <M key={`${s}${q}`} g={g.leg} m={mt.brass} p={[s * 0.36, 0.07, q * 0.33 - 0.05]} />))}
+    </group>
+  );
+};
+
+const WoodChair: React.FC<{mt: ReturnType<typeof useMats>}> = ({mt}) => {
+  const g = useMemo(() => ({seat: rbox(0.5, 0.06, 0.48, 0.02), leg: new THREE.CylinderGeometry(0.025, 0.022, SON_CHAIR.seat - 0.06, 10), post: new THREE.CylinderGeometry(0.022, 0.022, 0.62, 10), rail: rbox(0.5, 0.07, 0.04, 0.015)}), []);
+  return (
+    <group position={[SON_CHAIR.x, 0, SON_CHAIR.z]}>
+      <M g={g.seat} m={mt.darkwood} p={[0, SON_CHAIR.seat - 0.03, 0]} />
+      {[-1, 1].map((s) => [-1, 1].map((q) => <M key={`${s}${q}`} g={g.leg} m={mt.darkwood} p={[s * 0.21, (SON_CHAIR.seat - 0.06) / 2, q * 0.2]} />))}
+      {[-1, 1].map((s) => <M key={s} g={g.post} m={mt.darkwood} p={[s * 0.21, SON_CHAIR.seat + 0.28, -0.21]} />)}
+      {[0.75, 0.95, 1.05].map((y) => <M key={y} g={g.rail} m={mt.darkwood} p={[0, y, -0.21]} />)}
+    </group>
+  );
+};
+
+const Bookshelf: React.FC<{p: V3; mt: ReturnType<typeof useMats>}> = ({p, mt}) => {
+  const W = 1.5, Hs = 2.4, D = 0.38, shelves = [0.12, 0.62, 1.12, 1.62, 2.12];
+  const books = useMemo(() => {
+    const geo = new THREE.BoxGeometry(1, 1, 1);
+    const cols = ['#b8413a', '#2f5d9a', '#d8a83a', '#3f7f5a', '#6a4a8a', '#c86a3a', '#2a2a3a', '#a83a5a', '#e8e0cc', '#4a8a9a'].map((c) => new THREE.Color(c));
+    const ms: THREE.Matrix4[] = [], cs: THREE.Color[] = [];
+    shelves.slice(0, 4).forEach((y, si) => {
+      let x = -W / 2 + 0.06; let i = 0;
+      while (x < W / 2 - 0.12) {
+        const k = si * 100 + i, gap = rand(k, 1) > 0.9;
+        if (gap && si === 2) { x += 0.3; i++; continue; }
+        const w = 0.035 + rand(k, 2) * 0.03, h = 0.26 + rand(k, 3) * 0.14, lean = rand(k, 4) > 0.93 ? 0.25 : 0;
+        ms.push(new THREE.Matrix4().compose(new THREE.Vector3(x + w / 2, y + 0.03 + h / 2, 0.02), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, -lean)), new THREE.Vector3(w, h, 0.24 + rand(k, 5) * 0.04)));
+        cs.push(cols[Math.floor(rand(k, 6) * cols.length)].clone().multiplyScalar(0.8 + rand(k, 7) * 0.3));
+        x += w + 0.004 + lean * 0.1; i++;
+      }
+    });
+    const im = new THREE.InstancedMesh(geo, new THREE.MeshStandardMaterial({roughness: 0.7}), ms.length);
+    ms.forEach((m, i) => { im.setMatrixAt(i, m); im.setColorAt(i, cs[i]); }); im.castShadow = true; im.receiveShadow = true;
+    return im;
+  }, []);
+  const g = useMemo(() => ({side: rbox(0.05, Hs, D, 0.01), shelf: rbox(W, 0.04, D, 0.01), back: new THREE.PlaneGeometry(W, Hs)}), []);
+  return (
+    <group position={p}>
+      {[-1, 1].map((s) => <M key={s} g={g.side} m={mt.darkwood} p={[s * W / 2, Hs / 2, 0]} />)}
+      {shelves.map((y) => <M key={y} g={g.shelf} m={mt.darkwood} p={[0, y, 0]} />)}
+      <mesh geometry={g.back} material={mt.panel} position={[0, Hs / 2, -D / 2 + 0.005]} receiveShadow />
+      <primitive object={books} />
+      <Model url={F('pottedPlant')} p={[0.45, 2.15, 0]} s={1.1} />
+      <Model url={F('radio')} p={[0.35, 1.15, 0.02]} s={1.2} />
+      <mesh position={[-0.4, 2.3, 0]} castShadow><sphereGeometry args={[0.13, 24, 16]} /><meshStandardMaterial color="#3f7fb8" roughness={0.4} /></mesh>
+      <mesh position={[-0.4, 2.16, 0]}><cylinderGeometry args={[0.03, 0.08, 0.05, 16]} /><primitive object={mt.brass} attach="material" /></mesh>
+    </group>
+  );
+};
+
+const WindowWithLight: React.FC<{mt: ReturnType<typeof useMats>}> = ({mt}) => {
+  const view = useCanvasTexture(512, 512, (g) => {
+    const sky = g.createLinearGradient(0, 0, 0, 512); sky.addColorStop(0, '#141a33'); sky.addColorStop(0.65, '#2b2f55'); sky.addColorStop(1, '#4a3d5c');
+    g.fillStyle = sky; g.fillRect(0, 0, 512, 512);
+    for (let k = 0; k < 14; k++) { const x = rand(k, 1) * 512, r = 40 + rand(k, 2) * 70; g.fillStyle = k % 2 ? '#111a18' : '#16211e'; g.beginPath(); g.arc(x, 430 + rand(k, 3) * 40, r, 0, 7); g.fill(); }
+    g.fillStyle = '#ffffff'; g.globalAlpha = 0.0; g.beginPath(); g.ellipse(150, 120, 90, 26, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(360, 80, 70, 20, 0, 0, 7); g.fill();
+  }, []);
+  const curtain = useMemo(() => {
+    const g = new THREE.PlaneGeometry(0.6, 2.2, 24, 1); const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 30) * 0.035);
+    g.computeVertexNormals(); return g;
+  }, []);
+  const cmat = useMemo(() => new THREE.MeshStandardMaterial({color: '#fbf3e4', roughness: 0.9, transparent: true, opacity: 0.85, side: THREE.DoubleSide}), []);
+  const g = useMemo(() => ({frameV: rbox(0.08, 1.75, 0.12, 0.01), frameH: rbox(1.6, 0.08, 0.12, 0.01), sill: rbox(1.85, 0.06, 0.26, 0.015), rod: new THREE.CylinderGeometry(0.018, 0.018, 2.4, 10)}), []);
+  return (
+    <group position={[-3.4, 0, BW + 0.02]}>
+      <mesh position={[0, 1.8, -0.02]}><planeGeometry args={[1.6, 1.75]} /><meshBasicMaterial map={view} toneMapped={false} /></mesh>
+      {[-0.8, 0, 0.8].map((x) => <M key={x} g={g.frameV} m={mt.trim} p={[x, 1.8, 0.03]} />)}
+      {[0.93, 1.8, 2.67].map((y) => <M key={y} g={g.frameH} m={mt.trim} p={[0, y, 0.03]} />)}
+      <M g={g.sill} m={mt.trim} p={[0, 0.9, 0.1]} />
+      <mesh geometry={g.rod} material={mt.brass} position={[0, 2.85, 0.16]} rotation={[0, 0, Math.PI / 2]} />
+      {[-1, 1].map((s) => <mesh key={s} geometry={curtain} material={cmat} position={[s * 0.98, 1.75, 0.16]} castShadow />)}
+      <Model url={F('plantSmall1')} p={[-0.5, 0.93, 0.1]} s={2.4} />
+      <Model url={F('plantSmall2')} p={[0.45, 0.93, 0.1]} s={2.4} />
+    </group>
+  );
+};
+
+const Framed: React.FC<{p: V3; w: number; h: number; k: string; draw: (g: CanvasRenderingContext2D) => void; mt: ReturnType<typeof useMats>; gold?: boolean}> = ({p, w, h, k, draw, mt, gold}) => {
+  const tex = useCanvasTexture(Math.round(w * 400), Math.round(h * 400), draw, [k]);
+  const fr = useMemo(() => rbox(w + 0.08, h + 0.08, 0.04, 0.01), [w, h]);
+  return (
+    <group position={p}>
+      <mesh geometry={fr} material={gold ? mt.brass : mt.black} castShadow />
+      <mesh position={[0, 0, 0.022]}><planeGeometry args={[w, h]} /><meshStandardMaterial map={tex} roughness={0.6} /></mesh>
+    </group>
+  );
+};
+
+// ---------------------------------------------------------------- the set
+export const ReportCard: React.FC<{grade: string}> = ({grade}) => {
+  const tex = useCanvasTexture(300, 400, (g) => {
+    g.fillStyle = '#fbf7ee'; g.fillRect(0, 0, 300, 400); g.fillStyle = '#3f6fd1'; g.fillRect(0, 0, 300, 60);
+    g.fillStyle = '#ffffff'; g.font = 'bold 34px Poppins, sans-serif'; g.textAlign = 'center'; g.fillText('REPORT', 150, 44);
+    g.fillStyle = '#b9b3a6'; for (let i = 0; i < 5; i++) g.fillRect(30, 90 + i * 34, 140, 10);
+    g.fillStyle = grade === 'F' ? '#d9302b' : '#2e9a4e'; g.font = 'bold 190px Poppins, sans-serif'; g.fillText(grade, 205, 330);
+    g.lineWidth = 10; g.strokeStyle = g.fillStyle; g.beginPath(); g.ellipse(205, 268, 92, 104, 0, 0, 7); g.stroke();
+  }, [grade]);
+  return <mesh position={[TABLE.x + 0.35, 0.475, TABLE.z + 0.05]} rotation={[-Math.PI / 2, 0, -0.25]} receiveShadow><planeGeometry args={[0.3, 0.4]} /><meshStandardMaterial map={tex} roughness={0.8} /></mesh>;
+};
+
+export const OfficeSet: React.FC<{t: number; week: number; grade: string}> = ({t, week, grade}) => {
+  const mt = useMats();
+  const cal = useCanvasTexture(300, 360, (g) => {
+    g.fillStyle = '#fbf7ee'; g.fillRect(0, 0, 300, 360); g.fillStyle = '#d9483b'; g.fillRect(0, 0, 300, 90);
+    g.fillStyle = '#fff'; g.font = 'bold 50px Poppins, sans-serif'; g.textAlign = 'center'; g.fillText('WEEK', 150, 66);
+    g.fillStyle = '#2f2a4a'; g.font = 'bold 190px Poppins, sans-serif'; g.fillText(String(week), 150, 300);
+  }, [week]);
+  const rug = useCanvasTexture(1024, 720, (g) => {
+    g.fillStyle = '#9a3a3e'; g.fillRect(0, 0, 1024, 720);
+    g.strokeStyle = '#e8c27a'; g.lineWidth = 26; g.strokeRect(40, 40, 944, 640); g.strokeStyle = '#2a3560'; g.lineWidth = 16; g.strokeRect(96, 96, 832, 528);
+    g.fillStyle = '#e8c27a'; for (const [x, y] of [[512, 360], [300, 360], [724, 360]]) { g.beginPath(); g.moveTo(x, y - 100); g.lineTo(x + 80, y); g.lineTo(x, y + 100); g.lineTo(x - 80, y); g.fill(); }
+    g.fillStyle = 'rgba(0,0,0,0.08)'; for (let i = 0; i < 4000; i++) g.fillRect(rand(i, 1) * 1024, rand(i, 2) * 720, 2, 2);
+  }, []);
+  const fbN = baked('fabric', [8, 6]).normal;
+  const tableG = useMemo(() => ({top: rbox(1.3, 0.06, 0.7, 0.02), leg: new THREE.CylinderGeometry(0.03, 0.025, 0.42, 10), tissue: rbox(0.24, 0.13, 0.13, 0.015), glassG: new THREE.CylinderGeometry(0.045, 0.04, 0.15, 20), mag: rbox(0.28, 0.012, 0.36, 0.004)}), []);
+  const room = useMemo(() => ({wain: rbox(10, 1.0, 0.04, 0.005), cap: rbox(10, 0.05, 0.07, 0.01), base: rbox(10, 0.12, 0.03, 0.005), crown: rbox(10, 0.1, 0.08, 0.02), panelInset: rbox(0.9, 0.7, 0.02, 0.01)}), []);
+  return (
+    <group>
+      {/* light: warm sun through the window + a soft interior fill + warm lamp practicals */}
+      {/* Ricks Clips interior: bare bulbs on cords over each character group, dark walls, warm pools on the floor */}
+      <hemisphereLight args={['#c9b8a0', '#2a1c14', 0.16]} />
+      <HangingBulb p={[-0.35, 2.45, -1.75]} ceil={H} power={1.0} />
+      <HangingBulb p={[1.6, 2.35, -1.25]} ceil={H} power={0.55} cone={false} />
+      <HangingBulb p={[-2.35, 2.4, 0.35]} ceil={H} power={0.75} />
+      <pointLight position={[1.95, 1.35, -2.2]} intensity={1.0} distance={3} color="#ffb060" />
+      {/* shell */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 1]} material={mt.floor} receiveShadow><planeGeometry args={[10, 9]} /></mesh>
+      <mesh position={[0, H / 2, BW]} material={mt.wall} receiveShadow><planeGeometry args={[10, H]} /></mesh>
+      <mesh position={[5, H / 2, 1]} rotation={[0, -Math.PI / 2, 0]} material={mt.wall} receiveShadow><planeGeometry args={[9, H]} /></mesh>
+      <mesh position={[-5, H / 2, 1]} rotation={[0, Math.PI / 2, 0]} material={mt.wall} receiveShadow><planeGeometry args={[9, H]} /></mesh>
+      <mesh position={[0, H, 1]} rotation={[Math.PI / 2, 0, 0]}><planeGeometry args={[10, 9]} /><meshStandardMaterial color="#1e1915" side={THREE.DoubleSide} /></mesh>
+      {/* wainscot panelling, chair rail, baseboard, crown */}
+      <mesh geometry={room.wain} material={mt.panel} position={[0, 0.5, BW + 0.02]} receiveShadow />
+      {Array.from({length: 10}, (_, i) => <mesh key={i} geometry={room.panelInset} material={mt.panel} position={[-4.5 + i, 0.52, BW + 0.05]} castShadow />)}
+      <mesh geometry={room.cap} material={mt.trim} position={[0, 1.02, BW + 0.04]} castShadow />
+      <mesh geometry={room.base} material={mt.trim} position={[0, 0.06, BW + 0.05]} />
+      <mesh geometry={room.crown} material={mt.trim} position={[0, H - 0.05, BW + 0.04]} />
+      <WindowWithLight mt={mt} />
+      <Bookshelf p={[3.95, 0, BW + 0.22]} mt={mt} />
+      {/* diplomas, art, clock, calendar */}
+      <Framed mt={mt} gold k="d1" p={[-1.3, 1.95, BW + 0.03]} w={0.6} h={0.45} draw={(g) => { g.fillStyle = '#fbf3df'; g.fillRect(0, 0, 240, 180); g.fillStyle = '#2f2a4a'; g.font = 'bold 26px serif'; g.textAlign = 'center'; g.fillText('DIPLOMA', 120, 50); g.fillStyle = '#b9a98a'; g.fillRect(40, 80, 160, 8); g.fillRect(60, 104, 120, 8); g.fillStyle = '#d9483b'; g.beginPath(); g.arc(190, 145, 18, 0, 7); g.fill(); }} />
+      <Framed mt={mt} k="d2" p={[-0.35, 2.0, BW + 0.03]} w={0.6} h={0.6} draw={(g) => { const gr = g.createLinearGradient(0, 0, 0, 240); gr.addColorStop(0, '#f2b26a'); gr.addColorStop(1, '#e8735a'); g.fillStyle = gr; g.fillRect(0, 0, 240, 240); g.fillStyle = '#5a3a6a'; g.beginPath(); g.moveTo(0, 240); g.lineTo(80, 110); g.lineTo(150, 170); g.lineTo(240, 80); g.lineTo(240, 240); g.fill(); g.fillStyle = '#fff3c0'; g.beginPath(); g.arc(170, 70, 24, 0, 7); g.fill(); }} />
+      <Framed mt={mt} gold k="d3" p={[0.6, 1.95, BW + 0.03]} w={0.6} h={0.45} draw={(g) => { g.fillStyle = '#fbf3df'; g.fillRect(0, 0, 240, 180); g.fillStyle = '#2f2a4a'; g.font = 'bold 22px serif'; g.textAlign = 'center'; g.fillText('CERTIFICATE', 120, 50); g.fillStyle = '#b9a98a'; g.fillRect(40, 80, 160, 8); g.fillRect(60, 104, 120, 8); g.fillStyle = '#e8b93a'; g.beginPath(); g.arc(190, 145, 18, 0, 7); g.fill(); }} />
+      <group position={[-0.35, 2.75, BW + 0.04]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]} castShadow><cylinderGeometry args={[0.2, 0.2, 0.05, 40]} /><primitive object={mt.brass} attach="material" /></mesh>
+        <mesh position={[0, 0, 0.027]}><circleGeometry args={[0.175, 40]} /><meshStandardMaterial color="#fbf7ee" /></mesh>
+        <mesh position={[0, 0.06, 0.03]}><boxGeometry args={[0.012, 0.12, 0.005]} /><meshStandardMaterial color="#221c20" /></mesh>
+        <mesh position={[0.04, 0, 0.032]} rotation={[0, 0, (t * 0.5) % 6.28]}><boxGeometry args={[0.1, 0.012, 0.005]} /><meshStandardMaterial color="#221c20" /></mesh>
+      </group>
+      <group position={[CAL.x, CAL.y, CAL.z]}>
+        <mesh castShadow><boxGeometry args={[0.62, 0.74, 0.02]} /><meshStandardMaterial color="#2f2a4a" /></mesh>
+        <mesh position={[0, 0, 0.012]}><planeGeometry args={[0.58, 0.7]} /><meshStandardMaterial map={cal} roughness={0.7} /></mesh>
+      </group>
+      <Couch mt={mt} />
+      <Armchair mt={mt} />
+      <WoodChair mt={mt} />
+      {/* side table + lamp at couch end, floor lamp by the window */}
+      <group position={[COUCH.x - COUCH.w / 2 - 0.55, 0, COUCH.z]}>
+        <mesh geometry={rbox(0.5, 0.56, 0.5, 0.02)} material={mt.darkwood} position={[0, 0.28, 0]} castShadow receiveShadow />
+        <Model url={F('lampRoundTable')} p={[0, 0.56, 0]} s={2.3} />
+        <Model url={F('books')} p={[0.12, 0.56, 0.1]} s={1.8} />
+      </group>
+      <Model url={F('lampRoundFloor')} p={[2.6, 0, -2.6]} s={2.2} />
+      <Model url={F('pottedPlant')} p={[-4.3, 0, -2.6]} s={2.6} />
+      <Model url={F('pottedPlant')} p={[2.75, 0, -2.3]} s={2.0} r={[0, 1.4, 0]} />
+      <Model url={F('pottedPlant')} p={[-4.3, 0, 2.2]} s={2.3} r={[0, 2.2, 0]} />
+      {/* rug + coffee table dressing */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[TABLE.x, 0.008, TABLE.z + 0.2]} receiveShadow><planeGeometry args={[3.4, 2.4]} /><meshStandardMaterial map={rug} normalMap={fbN} roughness={0.98} /></mesh>
+      <group position={[TABLE.x, 0, TABLE.z]}>
+        <mesh geometry={tableG.top} material={mt.darkwood} position={[0, 0.44, 0]} castShadow receiveShadow />
+        {[-1, 1].map((s) => [-1, 1].map((q) => <mesh key={`${s}${q}`} geometry={tableG.leg} material={mt.darkwood} position={[s * 0.56, 0.21, q * 0.27]} castShadow />))}
+        <mesh geometry={tableG.tissue} position={[-0.42, 0.535, -0.05]} castShadow><meshStandardMaterial color="#7fb5e0" roughness={0.6} /></mesh>
+        <mesh position={[-0.42, 0.62, -0.05]}><boxGeometry args={[0.08, 0.06, 0.03]} /><meshStandardMaterial color="#ffffff" roughness={0.9} /></mesh>
+        <mesh geometry={tableG.glassG} material={mt.glass} position={[-0.05, 0.55, 0.14]} />
+        <mesh geometry={tableG.mag} position={[0.05, 0.476, -0.18]} rotation={[0, 0.3, 0]} castShadow><meshStandardMaterial color="#d9614a" roughness={0.5} /></mesh>
+      </group>
+      <ReportCard grade={grade} />
+      {/* therapist's side table: mug + notepad */}
+      <group position={[T_CHAIR.x - 0.75, 0, T_CHAIR.z - 0.55]}>
+        <mesh position={[0, 0.3, 0]} castShadow receiveShadow><cylinderGeometry args={[0.26, 0.26, 0.04, 40]} /><primitive object={mt.darkwood} attach="material" /></mesh>
+        <mesh position={[0, 0.15, 0]} castShadow><cylinderGeometry args={[0.03, 0.05, 0.3, 12]} /><primitive object={mt.brass} attach="material" /></mesh>
+        <mesh position={[0.07, 0.37, 0]} castShadow><cylinderGeometry args={[0.045, 0.04, 0.1, 20]} /><meshStandardMaterial color="#f2efe8" roughness={0.35} /></mesh>
+        <mesh position={[-0.09, 0.326, 0.05]} rotation={[0, 0.4, 0]} castShadow><boxGeometry args={[0.18, 0.012, 0.24]} /><meshStandardMaterial color="#f6e7a0" roughness={0.8} /></mesh>
+      </group>
+    </group>
+  );
+};

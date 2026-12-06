@@ -345,3 +345,33 @@ export const SmokePlume: React.FC<{emit: (age: number) => V3; t: number; cam: V3
   }
   return <>{out}</>;
 };
+
+// ---------------------------------------------------------------- Ricks Clips interior key light
+// His interiors (Brain's Idea Zone, Thomas's study, elevator): one bare bulb on a cord, a visible soft cone of light,
+// a warm pool on the floor, dark walls falling into vignette. Characters stand inside the pool.
+export const HangingBulb: React.FC<{p: [number, number, number]; ceil: number; power?: number; cone?: boolean; angle?: number; color?: string}> = ({p, ceil, power = 1, cone = true, angle = 0.62, color = '#ffd08a'}) => {
+  const tgt = React.useMemo(() => { const o = new THREE.Object3D(); o.position.set(p[0], 0, p[2]); return o; }, [p[0], p[2]]);
+  const coneH = p[1] - 0.05;
+  // soft volumetric cone: opacity fades with height AND toward the silhouette edges (fresnel), so it never shows a
+  // hard wedge outline, even when the camera is close (his cones are a faint haze, not a shape)
+  const coneMat = React.useMemo(() => new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false,
+    uniforms: {col: {value: new THREE.Color('#ffd696')}, k: {value: 0.10}},
+    vertexShader: `varying float vy; varying vec3 vN; varying vec3 vV;
+      void main(){ vy = uv.y; vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }`,
+    fragmentShader: `uniform vec3 col; uniform float k; varying float vy; varying vec3 vN; varying vec3 vV;
+      void main(){ float f = clamp(abs(dot(normalize(vN + 1e-5), normalize(vV + 1e-5))), 1e-3, 1.0); float edge = pow(f, 2.2); float h = pow(clamp(vy, 1e-3, 1.0), 1.6);
+        vec3 c = col * k * edge * h; gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0); }`,
+  }), []);
+  return (
+    <group>
+      <mesh position={[p[0], (ceil + p[1] + 0.1) / 2, p[2]]}><cylinderGeometry args={[0.006, 0.006, ceil - p[1] - 0.1, 6]} /><meshStandardMaterial color="#1a1512" /></mesh>
+      <mesh position={[p[0], p[1] + 0.09, p[2]]}><cylinderGeometry args={[0.022, 0.026, 0.06, 16]} /><meshStandardMaterial color="#6b5a3e" metalness={0.8} roughness={0.35} /></mesh>
+      <mesh position={[p[0], p[1], p[2]]}><sphereGeometry args={[0.055, 24, 16]} /><meshStandardMaterial color="#fff1cf" emissive="#ffe2a8" emissiveIntensity={6} toneMapped={false} /></mesh>
+      <primitive object={tgt} />
+      <spotLight position={p} target={tgt} angle={angle} penumbra={0.75} decay={1.6} distance={9} intensity={14 * power} color={color} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-radius={6} />
+      <pointLight position={[p[0], p[1] - 0.12, p[2]]} intensity={1.1 * power} distance={4.5} decay={1.6} color={color} />
+      {cone ? <mesh position={[p[0], p[1] - coneH / 2, p[2]]} material={coneMat} renderOrder={5}><cylinderGeometry args={[0.04, Math.tan(angle) * coneH * 0.82, coneH, 48, 1, true]} /></mesh> : null}
+    </group>
+  );
+};

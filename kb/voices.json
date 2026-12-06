@@ -31,5 +31,119 @@
   "gap": 0.22,
   "note": "sarcastic female doubter"
  },
- "_how": "An episode picks a voice per speaker in meta.json, e.g. \"voices\": {\"hero\": \"hero_f\"}. Speaker names in script.json stay narrator/hero/mocker."
+ "_how": "An episode picks a voice per speaker in meta.json, e.g. \"voices\": {\"hero\": \"hero_f\"}. Speaker names in script.json stay narrator/hero/mocker.",
+ "engine": "chatterbox",
+ "emotions": {
+  "_how": "script lines may carry \"emotion\". exaggeration = intensity of delivery, cfg = pacing (lower = faster, more animated), stretch = final tempo, pause_after = extra beat after the line.",
+  "neutral": {
+   "ex": 0.5,
+   "cfg": 0.5,
+   "stretch": 1.0
+  },
+  "hook": {
+   "ex": 0.75,
+   "cfg": 0.35,
+   "stretch": 1.04
+  },
+  "curious": {
+   "ex": 0.55,
+   "cfg": 0.45,
+   "stretch": 1.0
+  },
+  "excited": {
+   "ex": 0.8,
+   "cfg": 0.3,
+   "stretch": 1.05
+  },
+  "storytell": {
+   "ex": 0.6,
+   "cfg": 0.4,
+   "stretch": 1.03
+  },
+  "calm": {
+   "ex": 0.35,
+   "cfg": 0.55,
+   "stretch": 0.97
+  },
+  "knowing": {
+   "ex": 0.45,
+   "cfg": 0.5,
+   "stretch": 0.95
+  },
+  "sarcastic": {
+   "ex": 0.85,
+   "cfg": 0.35,
+   "stretch": 1.0
+  },
+  "angry": {
+   "ex": 1.0,
+   "cfg": 0.3,
+   "stretch": 1.06
+  },
+  "laughing": {
+   "ex": 0.9,
+   "cfg": 0.35,
+   "stretch": 1.0
+  },
+  "shocked": {
+   "ex": 0.85,
+   "cfg": 0.35,
+   "stretch": 1.0
+  },
+  "worried": {
+   "ex": 0.6,
+   "cfg": 0.45,
+   "stretch": 0.98
+  },
+  "sad": {
+   "ex": 0.4,
+   "cfg": 0.6,
+   "stretch": 0.92
+  },
+  "dramatic": {
+   "ex": 0.7,
+   "cfg": 0.5,
+   "stretch": 0.95
+  },
+  "punchline": {
+   "ex": 0.7,
+   "cfg": 0.45,
+   "stretch": 0.96
+  }
+ },
+ "refs": {
+  "_how": "reference clips (regenerated if missing): a Kokoro read of `text`, then (bootstrap) re-voiced once by Chatterbox at bootstrap_ex so the timbre is lively",
+  "narrator": {
+   "kokoro": "am_puck",
+   "speed": 1.1,
+   "bootstrap_ex": 0.75,
+   "text": "You see, the thing nobody tells you is that this whole story started with one tiny mistake. And honestly? It changed everything."
+  },
+  "hero": {
+   "kokoro": "am_michael",
+   "speed": 0.95,
+   "bootstrap_ex": 0.5,
+   "text": "Listen to me carefully. I have seen this before, and I know exactly what is going on here."
+  },
+  "mocker": {
+   "kokoro": "am_fenrir",
+   "speed": 1.05,
+   "bootstrap_ex": 0.8,
+   "text": "Oh come on, are you kidding me right now? I work all day, and this is what I get. Unbelievable."
+  },
+  "hero_f": {
+   "kokoro": "af_heart",
+   "speed": 0.95,
+   "bootstrap_ex": 0.5,
+   "text": "Take a breath. Nobody here is in trouble. Let's just talk about what happens at home, okay?"
+  },
+  "mocker_f": {
+   "kokoro": "af_bella",
+   "speed": 1.05,
+   "bootstrap_ex": 0.8,
+   "text": "Oh please, you cannot be serious. That is the most ridiculous thing I have ever heard."
+  }
+ },
+ "target_wpm": 195,
+ "max_tempo": 1.12
 }
