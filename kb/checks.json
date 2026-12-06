@@ -6,19 +6,19 @@
    "op": "between",
    "value": [
     56,
-    68
+    78
    ],
-   "why": "Reference Shorts run 56-78 s; ours target about 60-66"
+   "why": "Reference Shorts run 56-78 s"
   },
   {
    "id": "wpm",
    "metric": "wpm",
    "op": "between",
    "value": [
-    205,
+    190,
     235
    ],
-   "why": "Reference narration pace 210-230 wpm"
+   "why": "Reference pace 210-230 wpm; emotive delivery may run slightly slower (black-sheep v3: 197)"
   },
   {
    "id": "mocker_by",

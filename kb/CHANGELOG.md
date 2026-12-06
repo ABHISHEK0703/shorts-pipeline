@@ -47,3 +47,9 @@
 - new eye check "Every model and texture visible in every frame of a full render"
 - new lesson "wanted-4k-highest-quality-output" (delivery)
 - new eye check "Final file is 2160x3840"
+
+## 2026-12-06 · retro black-sheep
+- auto check "glitch_frames" failed (1); counted against lesson "glitch-frames"
+- new lesson "auto-check-duration-failed-71-84-referen" (qa)
+- new lesson "auto-check-wpm-failed-197-reference" (qa)
+- render estimates updated from 2 episodes

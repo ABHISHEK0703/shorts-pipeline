@@ -1,10 +1,11 @@
 {
- "render_sec_per_frame": 2.85,
- "glitch_rate": 0.106,
- "fixpass_sec_per_frame": 4.4,
- "episodes": 1,
+ "render_sec_per_frame": 3.395,
+ "glitch_rate": 0.107,
+ "fixpass_sec_per_frame": 6.595,
+ "episodes": 2,
  "counted": [
-  "wald-armor"
+  "wald-armor",
+  "black-sheep"
  ],
  "_note": "running averages updated by retro"
 }
