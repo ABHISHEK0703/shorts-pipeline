@@ -317,8 +317,8 @@ export const Mesa: React.FC<{p: V3; r?: number; h?: number; seed?: number; ry?: 
 
 /** billowing locomotive smoke plume (his look): big soft self-shadowed puffs, dense near the stack, rising,
  *  spreading and trailing back along the route. `emit(age)` returns where a puff born `age` s ago left the chimney. */
-export const SmokePlume: React.FC<{emit: (age: number) => V3; t: number; cam: V3; n?: number; life?: number; rise?: number; grow?: number; dark?: boolean}> =
-  ({emit, t, cam, n = 56, life = 3.4, rise = 2.2, grow = 2.4, dark = true}) => {
+export const SmokePlume: React.FC<{emit: (age: number) => V3; t: number; cam: V3; n?: number; life?: number; rise?: number; grow?: number; dark?: boolean; size?: number}> =
+  ({emit, t, cam, n = 56, life = 3.4, rise = 2.2, grow = 2.4, dark = true, size = 1}) => {
   const tex = useMemo(() => {
     const c = mkCanvas(256, 256), g = c.getContext('2d')!;
     for (let k = 0; k < 26; k++) {
@@ -334,12 +334,13 @@ export const SmokePlume: React.FC<{emit: (age: number) => V3; t: number; cam: V3
   for (let i = 0; i < n; i++) {
     const age = ((t / life + i / n) % 1) * life;
     const e = emit(age), k = age / life;
-    const p: V3 = [e[0] + Math.sin(i * 2.3) * k * 1.6, e[1] + rise * age + Math.sin(i * 1.1) * k, e[2] + Math.cos(i * 1.7) * k * 1.2];
-    const sc = 0.8 + grow * age + rand(i, 9) * 0.6;
+    const sp = Math.min(1, size * 1.6);                      // small plumes (steam jets) spread proportionally less
+    const p: V3 = [e[0] + Math.sin(i * 2.3) * k * 1.6 * sp, e[1] + rise * age + Math.sin(i * 1.1) * k * sp, e[2] + Math.cos(i * 1.7) * k * 1.2 * sp];
+    const sc = size * (0.8 + grow * age + rand(i, 9) * 0.6);
     out.push(
       <mesh key={i} position={p} rotation={[0, Math.atan2(cam[0] - p[0], cam[2] - p[2]), rand(i, 4) * 6.28 + age * 0.4]} scale={sc} renderOrder={5 + i} onUpdate={(m) => m.layers.set(3)}>
         <planeGeometry args={[1, 1]} />
-        <meshBasicMaterial map={tex} transparent opacity={Math.min(1, (1 - k) * 1.3) * (age < 0.12 ? age / 0.12 : 1)} depthWrite={false} fog />
+        <meshBasicMaterial map={tex} transparent opacity={Math.min(1, (1 - k) * 1.3) * (age < 0.12 * Math.min(1, size * 3) ? age / (0.12 * Math.min(1, size * 3)) : 1) * (size < 0.5 ? 0.75 : 1)} depthWrite={false} fog />
       </mesh>,
     );
   }

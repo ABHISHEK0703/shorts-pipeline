@@ -136,8 +136,8 @@ export const KitchenSet: React.FC<{t: number; cam: number[]; whistle: number; bu
         <Box p={[-0.36, 1.2, 0.41]} s={[0.04, 0.5, 0.04]} c="#9aa3b5" />
         <Box p={[0, 1.55, 0.41]} s={[0.25, 0.18, 0.01]} c="#e8b93a" r={[0, 0, 0.1]} />
       </group>
-      {whistle > 0 && !plugged ? <SmokePlume dark={false} t={t} cam={cam as [number, number, number]} n={30} life={1.6} rise={0.9} grow={0.55} emit={() => [COOKER_TOP[0], COOKER_TOP[1] + 0.06, COOKER_TOP[2]]} /> : null}
-      {burst > 0 ? <SmokePlume dark={false} t={t} cam={cam as [number, number, number]} n={40} life={1.3} rise={0.45} grow={1.0} emit={(a) => [COOKER[0] + (Math.floor(a * 97) % 2 ? 1 : -1) * (0.4 + a * 1.4), COOKER[1] + 0.2, COOKER[2] + 0.1]} /> : null}
+      {whistle > 0 && !plugged ? <SmokePlume dark={false} t={t} cam={cam as [number, number, number]} n={24} life={0.9} rise={1.1} grow={2.2} size={0.14} emit={() => [COOKER_TOP[0], COOKER_TOP[1] + 0.06, COOKER_TOP[2]]} /> : null}
+      {burst > 0 ? <SmokePlume dark={false} t={t} cam={cam as [number, number, number]} n={34} life={1.1} rise={0.55} grow={1.6} size={0.32} emit={(a) => [COOKER[0] + (Math.floor(a * 97) % 2 ? 1 : -1) * (0.4 + a * 1.4), COOKER[1] + 0.2, COOKER[2] + 0.1]} /> : null}
       <Model url={F('kitchenCoffeeMachine')} p={[1.6, 0.9, -1.25]} s={2.2} />
       <Model url={F('pottedPlant')} p={[-3.3, 0.9, -1.25]} s={1.2} />
       <Model url={F('plantSmall2')} p={[0.5, 1.95, BW + 0.12]} s={2.2} />

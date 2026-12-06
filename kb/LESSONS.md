@@ -31,3 +31,4 @@
 | a-change-over-time-getting-better | story | 1 | A change over time (getting better) was only said, not shown | Show time passing as a fast-forward montage: clock spinning, calendar flipping, day/night in the window, a play-speed badge, then the payoff |
 | action-on-word | timing | 1 | Colonel sat a second before the word "sit" | Tie every action and its SFX to wordT(line, word) |
 | story-needed-a-female-lead-but | voices | 1 | Story needed a female lead but the pipeline only had male voices | Added hero_f and mocker_f in kb/voices.json; episodes cast them in meta.json voices |
+- SmokePlume has a `size` prop: puff base 0.8 m is for trains; steam jets need size ~0.14 (whistle) / ~0.3 (burst). Spread scales with size.
