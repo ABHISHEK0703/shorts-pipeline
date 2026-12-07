@@ -51,3 +51,5 @@
 - Light colour must not change a character's colours (black hair stays black under bulbs).
 - Camera moves must not pass through props; split into two shots instead.
 - Mind prop scale (CK=1.55 cooker) when aiming close-ups.
+- No white flash transitions: a flash placed before a cut washes out the outgoing frames (read as a glitch). Hard cuts.
+- SEATING RULE (user 2026-12-07, after I sank the therapist into the armchair): the card goes just IN FRONT of the furniture's frontmost face (base/arms), never inside it — legs and lower body must always be fully visible. Seated legs: knees forward and apart, shins angling back under them (visible bend). Check every seated character on a still BEFORE rendering.

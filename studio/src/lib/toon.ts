@@ -573,8 +573,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
       // natural front-view sit: thighs come toward camera (short, wide trouser), knees about hip width apart,
       // shins hang straight down in trouser cloth, shoes forward. Drawn on the card in front of the seat.
       const h: P2 = [300 + side * 16 * u, hipY + 0.04 * HH];
-      const k: P2 = [300 + side * 21 * u, torsoBot + 0.1 * HH];
-      const f: P2 = [300 + side * 22 * u, sole - 10 * u];
+      // knees forward and apart, shins angling back under them: a readable seated bend (not straight poles)
+      const k: P2 = [300 + side * 36 * u, torsoBot + 0.13 * HH];
+      const f: P2 = [300 + side * 25 * u, sole - 10 * u];
       limb([h, k], legW * 1.15, legCol);                       // thigh toward camera, clear knee bend, thin shin down
       p.ell(k[0], k[1], legW * 0.7, legW * 0.7, legCol, 0);
       limb([k, f], legW, legCol);

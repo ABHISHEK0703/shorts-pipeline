@@ -204,7 +204,7 @@ const SEAT = (COUCH.seat - 0.025) / SU;
 const SZ = COUCH.z + 0.05 + (COUCH.d - 0.12) / 2 + 0.03;   // card at the cushion's front edge: sits ON the couch, shins hang in front
 const DADP: V3 = [-1.2, 0, SZ], MOMP: V3 = [-0.38, 0, SZ], SISP: V3 = [0.42, 0, SZ];
 const SONP: V3 = [SON_CHAIR.x, 0, SON_CHAIR.z + 0.27];   // front edge of the 0.48 m seat
-const THP: V3 = [T_CHAIR.x + Math.sin(0.5) * 0.33, 0, T_CHAIR.z + Math.cos(0.5) * 0.33];   // centred on the rotated armchair's seat edge
+const THP: V3 = [T_CHAIR.x + Math.sin(0.5) * 0.43, 0, T_CHAIR.z + Math.cos(0.5) * 0.43];   // just in FRONT of the armchair's base and arms (front face at local z 0.35): seated on the edge, full bent legs visible
 const DAD_UP: V3 = [-1.1, 0, -1.2], MOM_UP: V3 = [-0.25, 0, -1.2], SIS_UP: V3 = [0.55, 0, -1.3], SON_UP: V3 = [1.6, 0, -1.0];
 const headOf = (pos: V3, sit: boolean, kid = false): V3 => [pos[0], sit ? (kid ? 1.02 : 1.2) : (kid ? 1.2 : 1.62), pos[2]];
 
@@ -595,7 +595,7 @@ const Captions: React.FC = () => {
 
 export const Video: React.FC<{only?: string; noAudio?: boolean}> = ({only, noAudio}) => {
   const f = useCurrentFrame();
-  const flash = f >= FLASH_AT && f < FLASH_AT + 4 ? [0.7, 0.5, 0.3, 0.1][f - FLASH_AT] : 0;
+  const flash = 0;   // no white flash: clean hard cut into the kitchen (the flash washed out the last office frames)
   return (
     <AbsoluteFill style={{background: '#1d1830'}}>
       <style>{`@font-face { font-family: 'PoppinsB'; src: url('${staticFile('Poppins-Bold.ttf')}'); } @font-face { font-family: 'MontX'; src: url('${staticFile('Montserrat.ttf')}'); font-weight: 100 900; }`}</style>
