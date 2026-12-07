@@ -71,12 +71,13 @@ const Armchair: React.FC<{mt: ReturnType<typeof useMats>}> = ({mt}) => {
 
 const WoodChair: React.FC<{mt: ReturnType<typeof useMats>}> = ({mt}) => {
   const g = useMemo(() => ({seat: rbox(0.5, 0.06, 0.48, 0.02), leg: new THREE.CylinderGeometry(0.025, 0.022, SON_CHAIR.seat - 0.06, 10), post: new THREE.CylinderGeometry(0.022, 0.022, 0.62, 10), rail: rbox(0.5, 0.07, 0.04, 0.015)}), []);
+  const oak = useMemo(() => new THREE.MeshStandardMaterial({color: '#c08a56', roughness: 0.55}), []);   // light oak: the kid's dark stick legs read clearly against it
   return (
     <group position={[SON_CHAIR.x, 0, SON_CHAIR.z]}>
-      <M g={g.seat} m={mt.darkwood} p={[0, SON_CHAIR.seat - 0.03, 0]} />
-      {[-1, 1].map((s) => [-1, 1].map((q) => <M key={`${s}${q}`} g={g.leg} m={mt.darkwood} p={[s * 0.21, (SON_CHAIR.seat - 0.06) / 2, q * 0.2]} />))}
-      {[-1, 1].map((s) => <M key={s} g={g.post} m={mt.darkwood} p={[s * 0.21, SON_CHAIR.seat + 0.28, -0.21]} />)}
-      {[0.75, 0.95, 1.05].map((y) => <M key={y} g={g.rail} m={mt.darkwood} p={[0, y, -0.21]} />)}
+      <M g={g.seat} m={oak} p={[0, SON_CHAIR.seat - 0.03, 0]} />
+      {[-1, 1].map((s) => [-1, 1].map((q) => <M key={`${s}${q}`} g={g.leg} m={oak} p={[s * 0.21, (SON_CHAIR.seat - 0.06) / 2, q * 0.2]} />))}
+      {[-1, 1].map((s) => <M key={s} g={g.post} m={oak} p={[s * 0.21, SON_CHAIR.seat + 0.28, -0.21]} />)}
+      {[0.75, 0.95, 1.05].map((y) => <M key={y} g={g.rail} m={oak} p={[0, y, -0.21]} />)}
     </group>
   );
 };
@@ -125,20 +126,20 @@ const WindowWithLight: React.FC<{mt: ReturnType<typeof useMats>}> = ({mt}) => {
     g.fillStyle = '#ffffff'; g.globalAlpha = 0.85; g.beginPath(); g.ellipse(150, 120, 90, 26, 0, 0, 7); g.fill(); g.beginPath(); g.ellipse(360, 80, 70, 20, 0, 0, 7); g.fill();
   }, []);
   const curtain = useMemo(() => {
-    const g = new THREE.PlaneGeometry(0.6, 2.2, 24, 1); const p = g.attributes.position;
+    const g = new THREE.PlaneGeometry(0.6, 2.2, 48, 1); const p = g.attributes.position;
     for (let i = 0; i < p.count; i++) p.setZ(i, Math.sin(p.getX(i) * 30) * 0.035);
     g.computeVertexNormals(); return g;
   }, []);
-  const cmat = useMemo(() => new THREE.MeshStandardMaterial({color: '#fbf3e4', roughness: 0.9, transparent: true, opacity: 0.85, side: THREE.DoubleSide}), []);
-  const g = useMemo(() => ({frameV: rbox(0.08, 1.75, 0.12, 0.01), frameH: rbox(1.6, 0.08, 0.12, 0.01), sill: rbox(1.85, 0.06, 0.26, 0.015), rod: new THREE.CylinderGeometry(0.018, 0.018, 2.4, 10)}), []);
+  const cmat = useMemo(() => new THREE.MeshStandardMaterial({color: '#fbf3e4', roughness: 0.9, side: THREE.DoubleSide}), []);   // opaque: a translucent sheer over the glass shimmered (fine fold stripes + self-shadow grid)
+  const g = useMemo(() => ({frameV: new THREE.BoxGeometry(0.08, 1.75, 0.12), frameH: new THREE.BoxGeometry(1.6, 0.08, 0.12), sill: new THREE.BoxGeometry(1.85, 0.06, 0.26), /* square edges: rounded bevels inked as dashes */ rod: new THREE.CylinderGeometry(0.018, 0.018, 2.4, 10)}), []);
   return (
-    <group position={[-3.4, 0, BW + 0.02]}>
-      <mesh position={[0, 1.8, -0.02]}><planeGeometry args={[1.6, 1.75]} /><meshBasicMaterial map={view} toneMapped={false} /></mesh>
-      {[-0.8, 0, 0.8].map((x) => <M key={x} g={g.frameV} m={mt.trim} p={[x, 1.8, 0.03]} />)}
-      {[0.93, 1.8, 2.67].map((y) => <M key={y} g={g.frameH} m={mt.trim} p={[0, y, 0.03]} />)}
+    <group position={[-3.4, 0.15, BW + 0.02]}>   {/* raised clear of the wainscot cap (it cut through the lower pane) */}
+      <mesh position={[0, 1.8, 0.0]}><planeGeometry args={[1.6, 1.75]} /><meshBasicMaterial map={view} toneMapped={false} /></mesh>   {/* 2 cm off the wall: at -0.02 it was coplanar with the wall -> z-fighting shimmer */}
+      {[-0.8, 0, 0.8].map((x) => <mesh key={x} geometry={g.frameV} material={mt.trim} position={[x, 1.8, 0.075]} />)}
+      {[0.93, 1.8, 2.67].map((y) => <mesh key={y} geometry={g.frameH} material={mt.trim} position={[0, y, 0.075]} />)}   {/* bars fully in front of the glass picture (intersection was jagged); no shadow on the bars: acne scalloped their undersides */}
       <M g={g.sill} m={mt.trim} p={[0, 0.9, 0.1]} />
       <mesh geometry={g.rod} material={mt.brass} position={[0, 2.85, 0.16]} rotation={[0, 0, Math.PI / 2]} />
-      {[-1, 1].map((s) => <mesh key={s} geometry={curtain} material={cmat} position={[s * 0.98, 1.75, 0.16]} castShadow />)}
+      {[-1, 1].map((s) => <mesh key={s} geometry={curtain} material={cmat} position={[s * 1.14, 1.75, 0.16]} onUpdate={(m) => { m.receiveShadow = false; }} />)}   {/* beside the glass, never over it */}
       <Model url={F('plantSmall1')} p={[-0.5, 0.93, 0.1]} s={2.4} />
       <Model url={F('plantSmall2')} p={[0.45, 0.93, 0.1]} s={2.4} />
     </group>
@@ -212,7 +213,7 @@ const SchoolDetails: React.FC<{mt: ReturnType<typeof useMats>}> = ({mt}) => {
   );
 };
 
-export const OfficeSet: React.FC<{t: number; week: number; grade: string}> = ({t, week, grade}) => {
+export const OfficeSet: React.FC<{t: number; week: number; grade: string; table?: boolean}> = ({t, week, grade, table = false}) => {
   const mt = useMats();
   const cal = useCanvasTexture(300, 360, (g) => {
     g.fillStyle = '#fbf7ee'; g.fillRect(0, 0, 300, 360); g.fillStyle = '#d9483b'; g.fillRect(0, 0, 300, 90);
@@ -282,15 +283,16 @@ export const OfficeSet: React.FC<{t: number; week: number; grade: string}> = ({t
       <Model url={F('pottedPlant')} p={[-4.3, 0, 2.2]} s={2.3} r={[0, 2.2, 0]} />
       {/* rug + coffee table dressing */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[TABLE.x, 0.008, TABLE.z + 0.2]} receiveShadow><planeGeometry args={[3.4, 2.4]} /><meshStandardMaterial map={rug} normalMap={fbN} roughness={0.98} /></mesh>
-      <group position={[TABLE.x, 0, TABLE.z]}>
+      {/* coffee table ONLY for the report-card close-up: in every other shot it hid the seated family's legs */}
+      {table ? <group position={[TABLE.x, 0, TABLE.z]}>
         <mesh geometry={tableG.top} material={mt.darkwood} position={[0, 0.44, 0]} castShadow receiveShadow />
         {[-1, 1].map((s) => [-1, 1].map((q) => <mesh key={`${s}${q}`} geometry={tableG.leg} material={mt.darkwood} position={[s * 0.56, 0.21, q * 0.27]} castShadow />))}
         <mesh geometry={tableG.tissue} position={[-0.42, 0.535, -0.05]} castShadow><meshStandardMaterial color="#7fb5e0" roughness={0.6} /></mesh>
         <mesh position={[-0.42, 0.62, -0.05]}><boxGeometry args={[0.08, 0.06, 0.03]} /><meshStandardMaterial color="#ffffff" roughness={0.9} /></mesh>
         <mesh geometry={tableG.glassG} material={mt.glass} position={[-0.05, 0.55, 0.14]} />
         <mesh geometry={tableG.mag} position={[0.05, 0.476, -0.18]} rotation={[0, 0.3, 0]} castShadow><meshStandardMaterial color="#d9614a" roughness={0.5} /></mesh>
-      </group>
-      <ReportCard grade={grade} />
+      </group> : null}
+      {table ? <ReportCard grade={grade} /> : null}
       {/* therapist's side table: mug + notepad */}
       <group position={[T_CHAIR.x - 0.75, 0, T_CHAIR.z - 0.55]}>
         <mesh position={[0, 0.3, 0]} castShadow receiveShadow><cylinderGeometry args={[0.26, 0.26, 0.04, 40]} /><primitive object={mt.darkwood} attach="material" /></mesh>

@@ -340,7 +340,7 @@ export const SmokePlume: React.FC<{emit: (age: number) => V3; t: number; cam: V3
     out.push(
       <mesh key={i} position={p} rotation={[0, Math.atan2(cam[0] - p[0], cam[2] - p[2]), rand(i, 4) * 6.28 + age * 0.4]} scale={sc} renderOrder={5 + i} onUpdate={(m) => m.layers.set(3)}>
         <planeGeometry args={[1, 1]} />
-        <meshBasicMaterial map={tex} transparent opacity={Math.min(1, (1 - k) * 1.3) * (age < 0.12 * Math.min(1, size * 3) ? age / (0.12 * Math.min(1, size * 3)) : 1) * (size < 0.5 ? 0.75 : 1)} depthWrite={false} fog />
+        <meshBasicMaterial map={tex} transparent opacity={Math.min(1, (1 - k) * 1.3) * (age < 0.12 * Math.min(1, size * 3) ? age / (0.12 * Math.min(1, size * 3)) : 1) * (size < 0.5 ? 0.75 : 1)} depthWrite alphaTest={0.3} fog />   {/* dense core writes depth so the ink pass never draws window/frame lines THROUGH the steam (they flickered) */}
       </mesh>,
     );
   }

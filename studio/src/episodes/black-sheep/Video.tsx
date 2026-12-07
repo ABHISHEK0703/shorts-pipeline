@@ -319,12 +319,12 @@ export const SHOTS: Shot[] = [
   {name: 'setup_sis', set: 'office', s: W('setup', 'And#2') - 0.05, e: st('therapist'), a: C([0.67, 1.0, 0.1], SH, 40, 0.0), b: C([0.62, 1.0, -0.2], SH, 36, 0.0), focus: () => SH, blur: 15},
   {name: 'therapist', set: 'office', s: st('therapist'), e: st('hero_line1'), a: C([-0.7, 1.2, 3.0], THH, 46, 0.02), b: C([-1.0, 1.2, 2.6], THH, 44, 0.02), focus: () => THH, blur: 12},
   {name: 'hero_line1', set: 'office', s: st('hero_line1'), e: st('mock1') - 0.4, a: C([-1.15, 0.8, 2.7], THH, 42, 0.02), b: C([-1.2, 0.82, 2.45], THH, 40, 0.02), focus: () => THH, blur: 15},
-  {name: 'mock1', set: 'office', s: st('mock1') - 0.4, e: st('laugh_room'), a: C([-0.7, 0.78, -0.25], headOf(DADP, true), 44, -0.1), b: C([-0.78, 0.8, -0.5], headOf(DADP, true), 40, -0.12), focus: () => headOf(DADP, true), blur: 15, push: [W('mock1', 'failing')], pushK: 0.07},
+  {name: 'mock1', set: 'office', s: st('mock1') - 0.4, e: st('laugh_room'), a: C([-1.75, 0.85, 0.35], [DADP[0], 0.95, DADP[2]], 46, -0.1), b: C([-1.7, 0.85, 0.15], [DADP[0], 0.95, DADP[2]], 44, -0.12), focus: () => headOf(DADP, true), blur: 15, push: [W('mock1', 'failing')], pushK: 0.07},
   {name: 'laugh_room', set: 'office', s: st('laugh_room'), e: st('more1'), a: C([-0.4, 1.0, 1.95], [-0.4, 1.0, -1.7], 62, 0.05), b: C([-0.4, 1.0, 1.7], [-0.4, 1.0, -1.7], 60, 0.03), focus: () => FAM, blur: 6, exact: true},
   {name: 'more1', set: 'office', s: st('more1'), e: T_UP - 0.05, a: C([1.6, 1.6, -0.4], CALP, 44, 0.02), b: C([1.9, 1.75, -1.0], CALP, 40, 0.02), focus: () => CALP, blur: 10, exact: true},
   {name: 'more1b', set: 'office', s: T_UP - 0.05, e: W('more1', 'she') - 0.1, a: C([0.40, 1.25, 1.3], [1.6, 1.25, -1.0], 46, -0.05), b: C([0.50, 1.25, 1.0], [1.6, 1.25, -1.0], 44, -0.05), focus: () => [1.6, 1.2, -1.0], blur: 12},
   {name: 'more1c', set: 'office', s: W('more1', 'she') - 0.1, e: st('mock2'), a: C([-0.7, 0.8, 3.0], THH, 44, 0.03), b: C([-0.9, 0.82, 2.7], THH, 40, 0.03), focus: () => THH, blur: 12},
-  {name: 'mock2', set: 'office', s: st('mock2'), e: st('more2'), a: C([-1.55, 0.78, -0.25], headOf(DADP, true), 44, 0.1), b: C([-1.52, 0.8, -0.5], headOf(DADP, true), 40, 0.12), focus: () => headOf(DADP, true), blur: 15, push: [W('mock2', 'grounded')], pushK: 0.07},
+  {name: 'mock2', set: 'office', s: st('mock2'), e: st('more2'), a: C([-0.75, 0.85, 0.35], [DADP[0], 0.95, DADP[2]], 46, 0.1), b: C([-0.8, 0.85, 0.15], [DADP[0], 0.95, DADP[2]], 44, 0.12), focus: () => headOf(DADP, true), blur: 15, push: [W('mock2', 'grounded')], pushK: 0.07},
   {name: 'montage', set: 'study', s: st('more2'), e: T_GRADE - 0.12, a: C([-0.3, 1.72, 1.2], [-0.08, 0.9, -0.9], 52, 0.02), b: C([-0.22, 1.68, 0.92], [-0.05, 0.9, -0.9], 48, -0.02), focus: () => [0, 1.0, -0.9], blur: 7, exact: true},
   {name: 'more2b', set: 'office', s: T_GRADE - 0.12, e: st('twist'), a: C([CARD[0], CARD[1] + 0.75, CARD[2] + 0.06], CARD, 44, 0.25), b: C([CARD[0], CARD[1] + 0.55, CARD[2] + 0.05], CARD, 40, 0.1), focus: () => CARD, blur: 14, exact: true},
   {name: 'twist', set: 'office', s: st('twist'), e: W('twist', 'And#3') - 0.08, a: C([-0.68, 1.4, 1.4], [-0.68, 1.5, -1.2], 46, 0.05), b: C([-0.68, 1.45, 0.95], [-0.68, 1.5, -1.2], 42, -0.04), focus: () => [-0.68, 1.55, -1.2], blur: 11},
@@ -491,6 +491,30 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
     actors = [{spec: {who: 'mom', o: MOM, expr: shocked ? 'shock' : blocking ? 'stern' : whist ? 'stern' : t >= W('well', 'don') ? 'unbothered' : 'neutral', seed: 9, facing: -1, look: whist || blocking ? -0.95 : -0.7, blink: blinkAt(t, 3),
       fx: {arms: shocked ? 'shrug' : blocking ? 'point' : 'hips', sweat: shocked}, tilt: shocked ? 4 : 0, headTilt: whist ? -6 : 0}, pos: [0.85, 0, -0.4]}];
   }
+  // FULL BODY RULE (user, repeated): every character whose body is in frame is shown head to FEET. If the shot's
+  // camera would cut a character's legs (or head), dolly the camera straight back along its view axis until the whole
+  // body fits with a margin. Applies to every shot automatically, so no single-character shot can lose its legs.
+  {
+    const ndc = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z).project(cam);
+    const fits = () => actors.every((a) => {
+      const kid = a.spec.o.build === 'kid', sit = a.spec.mode === 'sit';
+      const top = kid ? (sit ? 1.2 : 1.4) : (sit ? 1.5 : 1.8);
+      const mid = ndc(a.pos[0], top * 0.55, a.pos[2]);
+      const v = new THREE.Vector3(a.pos[0], 1, a.pos[2]).sub(cam.position);
+      const fw = new THREE.Vector3(); cam.getWorldDirection(fw);
+      if (v.dot(fw) <= 0.2 || Math.abs(mid.x) > 0.9) return true;      // behind camera / essentially out of frame
+      return ndc(a.pos[0], 0.0, a.pos[2]).y >= -0.94 && ndc(a.pos[0], top, a.pos[2]).y <= 0.97;
+    });
+    if (shot.set !== 'study' && !fits()) {                         // (study: legs hidden behind the CLOSED desk front, as asked) smallest dolly-back that fits (bisection: smooth frame to frame)
+      const dir = new THREE.Vector3(); cam.getWorldDirection(dir); dir.multiplyScalar(-1);
+      const p0 = [...c.p] as V3, l0 = [...c.l] as V3;
+      const place = (k: number) => { for (let i = 0; i < 3; i++) { c.p[i] = p0[i] + dir.getComponent(i) * k; c.l[i] = l0[i] + dir.getComponent(i) * k; } setCam(); };
+      let lo = 0, hi = 6;
+      for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; place(m); if (fits()) hi = m; else lo = m; }
+      place(hi);
+    }
+    camV.set(c.p[0], c.p[1], c.p[2]);
+  }
   // characters are NEVER blurred: the sharp zone spans every visible character (+ margin); only what lies
   // beyond them (or in front of the nearest one) gets lens blur
   {
@@ -508,7 +532,7 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
   return (
     <>
       {shot.set === 'study' ? <StudySet t={t} ff={clamp((t - FF.s) / (FF.e - FF.s))} /> : null}
-      {shot.set === 'office' ? <OfficeSet t={t} week={week(t)} grade={grade(t)} /> : null}
+      {shot.set === 'office' ? <OfficeSet t={t} week={week(t)} grade={grade(t)} table={shot.name === 'more2b'} /> : null}
       {shot.set === 'kitchen' ? (
         <KitchenSet t={t} cam={camA} whistle={shot.name === 'well' ? clamp((t - W('well', 'whistle') + 0.1) / 0.2) : 0} plugged={t >= T_PLUG}
           burst={clamp((t - T_BURST + 0.05) / 0.15)} shake={t >= W('cooker2', 'steam') ? (t >= T_BURST ? 2.2 : 1) : 0} />
