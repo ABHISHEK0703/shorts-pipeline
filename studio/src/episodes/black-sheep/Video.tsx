@@ -270,7 +270,7 @@ const officeCast = (t: number, shot: string): Actor[] => {
   const mom: Actor = {spec: {who: 'mom', o: MOM, expr: mExpr, seed: 9, facing: fight ? -1 : blame || t >= T_NAME ? 1 : -1, look: fight ? -0.9 : blame ? 0.9 : -0.4, mode: momUp ? 'stand' : 'sit', seat: momUp ? undefined : SEAT, blink: blinkAt(t, 3),
     fx: {...mfx, arms: mArms}, headTilt: lg ? 7 + Math.sin(t * 14) * 3 : 0}, pos: momUp ? MOM_UP : MOMP};
   // sister
-  const sisBad = t >= W('twist', 'And#3') - 0.05 && t < st('pressure');
+  const sisBad = t >= W('twist', 'And#3') - 0.1 && t < st('pressure');   // switch BEFORE the cut to her (was 1 frame late)
   let sExpr: Expr = 'smile_closed', sArms: FX['arms'] = undefined, sfx: FX = {};
   if (t >= T_REST - 0.05 && t < st('yousee')) sExpr = 'shock';
   if (blame) { sExpr = 'smug'; sArms = 'point'; }
@@ -505,7 +505,8 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
       if (v.dot(fw) <= 0.2 || Math.abs(mid.x) > 0.9) return true;      // behind camera / essentially out of frame
       return ndc(a.pos[0], 0.0, a.pos[2]).y >= -0.94 && ndc(a.pos[0], top, a.pos[2]).y <= 0.97;
     });
-    if (shot.set !== 'study' && !fits()) {                         // (study: legs hidden behind the CLOSED desk front, as asked) smallest dolly-back that fits (bisection: smooth frame to frame)
+    const INSERT = shot.name === 'more1' || shot.name === 'more2b' || shot.name === 'cooker2';   // object close-ups: no people framed
+    if (shot.set !== 'study' && !INSERT && !fits()) {                         // (study: legs hidden behind the CLOSED desk front, as asked) smallest dolly-back that fits (bisection: smooth frame to frame)
       const dir = new THREE.Vector3(); cam.getWorldDirection(dir); dir.multiplyScalar(-1);
       const p0 = [...c.p] as V3, l0 = [...c.l] as V3;
       const place = (k: number) => { for (let i = 0; i < 3; i++) { c.p[i] = p0[i] + dir.getComponent(i) * k; c.l[i] = l0[i] + dir.getComponent(i) * k; } setCam(); };
