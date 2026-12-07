@@ -19,7 +19,7 @@ const F = (n: string) => `models/furniture/${n}.glb`;
 
 // ---------------------------------------------------------------- material helpers
 const useMats = () => useMemo(() => {
-  const pl = baked('planks', [5.5, 5.5]), wl = baked('plaster', [3, 1.2]), wd = baked('wood', [1, 1]), fb = baked('fabric', [3, 2]), fb2 = baked('fabric', [1.5, 1.5]);
+  const pl = baked('planks', [9, 9]), wl = baked('plaster', [3, 1.2]), wd = baked('wood', [1, 1]), fb = baked('fabric', [3, 2]), fb2 = baked('fabric', [1.5, 1.5]);
   return {
     floor: new THREE.MeshStandardMaterial({map: pl.map, normalMap: pl.normal, roughness: 0.55, metalness: 0}),
     wall: new THREE.MeshStandardMaterial({map: wl.map, normalMap: wl.normal, roughness: 0.92, color: '#f1e4c6'}),
@@ -233,7 +233,7 @@ export const OfficeSet: React.FC<{t: number; week: number; grade: string}> = ({t
       {/* light: warm sun through the window + a soft interior fill + warm lamp practicals */}
       {/* Ricks Clips interior: bare bulbs on cords over each character group, dark walls, warm pools on the floor */}
       {/* late-morning school day: sun pouring through the big window, bright sky bounce, warm floor bounce */}
-      <directionalLight position={[-9, 6.5, -6]} intensity={3.0} color="#fff0d6" castShadow shadow-mapSize={[2048, 2048]} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-bias={-0.0004} />
+      <directionalLight position={[-9, 6.5, -6]} intensity={3.0} color="#fff0d6" castShadow shadow-intensity={0.5} shadow-mapSize={[2048, 2048]} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-bias={-0.0004} />
       <hemisphereLight args={['#dfefff', '#a07a58', 0.5]} />
       <pointLight position={[0.5, 1.7, 1.6]} intensity={1.1} distance={6} color="#fff6e8" />
       <SunShafts />

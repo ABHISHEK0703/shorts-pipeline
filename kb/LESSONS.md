@@ -39,3 +39,15 @@
 - Tags/labels: never put a ring or circle right after a word (the PROBLEM tag read as "PROBLEMO"); eyelet at the tip with clear space, text centred with margin.
 - Blender check (2026-12-06): bpy 5.3 installs, but CPU-only (2 cores) Cycles ~1-3 min/frame at 1080p for real sets (35-100 h/video); Eevee needs a GPU (software 73 s at 1/4 res). Only revisit Blender with a GPU machine.
 - Never run any heavy job (Blender, TTS, stills) while a full render runs: 7 GB RAM -> OOM kills the render browser.
+
+## 2026-12-07 director review (black-sheep v5) — checklist to run on EVERY episode before rendering
+- Seated cards sit ON the seat: card plane at the seat's front edge (+0.02-0.03 m), centred on the seat (rotated chairs: offset along the chair's facing). Never push cards forward "so legs aren't cut" — that makes them hover.
+- Hard cuts only (no crossfades: they ghost and wash out); his edits cut.
+- Wides: characters >= ~35% of frame height; avoid >30% empty floor; tighter trio rather than tiny whole room.
+- Reactions must match the line: the mocked kid never laughs along; "blows up" needs big shake; "watches X" needs open eyes looking at X.
+- Every narrated action is SHOWN (block the whistle -> a hand presses it). Every payoff noun gets a visual (black sheep bubble).
+- Pop-up icons above the character they belong to, inside the frame.
+- No overlay effects that read as glitches (VHS scanlines/rolling bands).
+- Light colour must not change a character's colours (black hair stays black under bulbs).
+- Camera moves must not pass through props; split into two shots instead.
+- Mind prop scale (CK=1.55 cooker) when aiming close-ups.

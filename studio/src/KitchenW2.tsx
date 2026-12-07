@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import * as THREE from 'three';
 import {Box, Cyl, useCanvasTexture} from './three-parts';
 import {NOINK} from './lib/ink';
@@ -22,6 +22,23 @@ const Puff: React.FC<{p: [number, number, number]; s: number; a: number; cam: nu
 );
 
 /** steam: `whistle` 0..1 jets up out of the whistle; `burst` 0..1 blows sideways out of the lid rim; t drives the drift */
+// mom's hand pressing the whistle down ("Block the whistle"): round white hand + thin dark stick arm toward her
+const HAND_TOP: [number, number, number] = [0, 1.585, 0];
+const BlockingHand: React.FC = () => {
+  const arm = useMemo(() => {
+    const to = new THREE.Vector3(0.62, 0.42, 0.38), len = to.length();
+    const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().normalize());
+    const mid = to.clone().multiplyScalar(0.5).add(new THREE.Vector3(...HAND_TOP));
+    return {q, mid, len};
+  }, []);
+  return (
+    <group>
+      <mesh position={arm.mid} quaternion={arm.q} castShadow><cylinderGeometry args={[0.009, 0.009, arm.len, 10]} /><meshStandardMaterial color="#2a201d" roughness={0.6} /></mesh>
+      <mesh position={HAND_TOP} scale={[1, 0.8, 1]} castShadow><sphereGeometry args={[0.05, 24, 16]} /><meshStandardMaterial color="#ffffff" roughness={0.5} /></mesh>
+    </group>
+  );
+};
+
 export const KitchenSet: React.FC<{t: number; cam: number[]; whistle: number; burst: number; plugged: boolean; shake: number}> = ({t, cam, whistle, burst, plugged, shake}) => {
   const T = {planks: baked('planks', [2.6, 2.1]), plaster: baked('plaster', [2.5, 1]), tiles: baked('tiles', [4, 0.5]), wood: baked('wood', [4, 1]), counter: baked('counter', [4, 0.4]), steel: baked('steel', [1, 1])};
   const tiles = useCanvasTexture(256, 256, (g) => {
@@ -93,7 +110,10 @@ export const KitchenSet: React.FC<{t: number; cam: number[]; whistle: number; bu
         <Box p={[-0.33, 1.33, 0]} s={[0.16, 0.06, 0.07]} c="#1f1a24" />
         <Cyl p={[0, 1.43, 0]} r1={0.025} h={0.06} c="#8a909c" />
         {plugged ? (
-          <Cyl p={[0, 1.5, 0]} r1={0.06} r2={0.05} h={0.09} c="#c08a55" />
+          <group>
+            <Cyl p={[0, 1.5, 0]} r1={0.06} r2={0.05} h={0.09} c="#c08a55" />
+            {burst < 0.3 ? <BlockingHand /> : null}
+          </group>
         ) : (
           <group position={[0, 1.48 + jig, 0]}>
             <Cyl p={[0, 0, 0]} r1={0.06} r2={0.045} h={0.08} c="#2b2026" />

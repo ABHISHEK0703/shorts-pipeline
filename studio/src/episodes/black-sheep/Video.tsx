@@ -147,11 +147,26 @@ const Contact: React.FC<{p: V3; w?: number}> = ({p, w = 0.62}) => {
 };
 
 // ---------------------------------------------------------------- icon sprites (money, rings, storm, tag)
-type Icon = 'money' | 'rings' | 'storm' | 'tag';
+type Icon = 'money' | 'rings' | 'storm' | 'tag' | 'sheep';
 const drawIcon = (g: CanvasRenderingContext2D, k: Icon) => {
   g.clearRect(0, 0, 400, 400);
   g.lineWidth = 16; g.strokeStyle = '#1c1722'; g.lineJoin = 'round';
   const bubble = () => { g.fillStyle = '#fbf7ee'; g.beginPath(); g.arc(200, 190, 165, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.moveTo(170, 350); g.lineTo(150, 395); g.lineTo(215, 352); g.fill(); };
+  if (k === 'sheep') {
+    // payoff bubble: three white sheep and ONE black sheep
+    bubble();
+    const sheep = (x: number, y: number, sc: number, wool: string, face: string) => {
+      g.save(); g.translate(x, y); g.scale(sc, sc); g.lineWidth = 7;
+      g.fillStyle = '#1c1722'; for (const lx of [-18, -6, 8, 20]) { g.fillRect(lx - 3, 14, 6, 26); }
+      g.fillStyle = wool; for (const [cx, cy, r] of [[-22, 0, 16], [-8, -10, 17], [10, -10, 17], [22, 0, 16], [0, 6, 20], [-14, 10, 14], [14, 10, 14]]) { g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); g.stroke(); }
+      g.fillStyle = face; g.beginPath(); g.ellipse(36, -6, 12, 15, 0.3, 0, 7); g.fill(); g.stroke();
+      g.fillStyle = wool === '#ffffff' ? '#1c1722' : '#ffffff'; g.beginPath(); g.arc(40, -9, 2.6, 0, 7); g.fill();
+      g.restore();
+    };
+    sheep(130, 150, 1.05, '#ffffff', '#2a2430'); sheep(270, 150, 1.05, '#ffffff', '#2a2430');
+    sheep(130, 245, 1.05, '#ffffff', '#2a2430'); sheep(268, 248, 1.15, '#2a2430', '#1c1722');
+    return;
+  }
   if (k === 'money') {
     bubble(); g.fillStyle = '#8ac46a'; g.beginPath(); g.ellipse(200, 220, 95, 85, 0, 0, 7); g.fill(); g.stroke();
     g.beginPath(); g.moveTo(160, 140); g.lineTo(240, 140); g.lineTo(220, 110); g.lineTo(180, 110); g.closePath(); g.fill(); g.stroke();
@@ -186,10 +201,10 @@ const Sprite: React.FC<{k: Icon; p: V3; s: number; a: number; cam: number[]; rot
 
 // ---------------------------------------------------------------- staging
 const SEAT = (COUCH.seat - 0.025) / SU;
-const SZ = COUCH.z + COUCH.d / 2 + 0.2;   // card plane well in front of the seat edge: legs never cut by furniture
+const SZ = COUCH.z + 0.05 + (COUCH.d - 0.12) / 2 + 0.03;   // card at the cushion's front edge: sits ON the couch, shins hang in front
 const DADP: V3 = [-1.2, 0, SZ], MOMP: V3 = [-0.38, 0, SZ], SISP: V3 = [0.42, 0, SZ];
-const SONP: V3 = [SON_CHAIR.x, 0, SON_CHAIR.z + 0.44];
-const THP: V3 = [T_CHAIR.x + 0.22, 0, T_CHAIR.z + 0.42];
+const SONP: V3 = [SON_CHAIR.x, 0, SON_CHAIR.z + 0.27];   // front edge of the 0.48 m seat
+const THP: V3 = [T_CHAIR.x + Math.sin(0.5) * 0.33, 0, T_CHAIR.z + Math.cos(0.5) * 0.33];   // centred on the rotated armchair's seat edge
 const DAD_UP: V3 = [-1.1, 0, -1.2], MOM_UP: V3 = [-0.25, 0, -1.2], SIS_UP: V3 = [0.55, 0, -1.3], SON_UP: V3 = [1.6, 0, -1.0];
 const headOf = (pos: V3, sit: boolean, kid = false): V3 => [pos[0], sit ? (kid ? 1.02 : 1.2) : (kid ? 1.2 : 1.62), pos[2]];
 
@@ -216,7 +231,8 @@ const officeCast = (t: number, shot: string): Actor[] => {
   // therapist
   const thSpeaking = inLine('hero_line1', t);
   const thPoint = shot === 'hook' || shot === 'final_b';
-  const thExpr: Expr = shot === 'buthow' || t >= st('pressure') ? 'smug' : 'unbothered';
+  const watching = t > W('more1', 'she') - 0.1 && t < st('mock2');
+  const thExpr: Expr = watching ? 'stern' : shot === 'buthow' || t >= st('pressure') ? 'smug' : 'unbothered';
   const th: Actor = {spec: {who: 'therapist', o: THERAPIST, expr: thExpr, seed: 4, facing: 1, look: t > W('more1', 'she') - 0.1 && t < st('mock2') ? 0.9 : 0.5, mode: 'sit', seat: (T_CHAIR.seat - 0.02) / SU, blink: blinkAt(t, 1),
     fx: {arms: thPoint || thSpeaking ? 'point' : undefined, mouth: thSpeaking ? lip('hero', t) : null}}, pos: THP};
   // dad
@@ -272,8 +288,8 @@ const officeCast = (t: number, shot: string): Actor[] => {
   if (t >= T_REST - 0.05 && t < st('yousee')) { oExpr = 'smug'; }
   if (blame) { oExpr = 'angry'; oArms = 'cross'; }
   if (shot === 'setup_son') { oExpr = t < W('setup', 'lies') ? 'smug' : t < W('setup', 'fights') ? 'whistle' : 'angry'; oArms = t < W('setup', 'fights') ? 'cross' : 'hips'; }
-  if (lg) { oExpr = 'laughHard'; oArms = 'belly'; }
-  if (sonUp) { oExpr = 'angry'; oArms = 'point'; ofx = {vein: true, lines: true, mouth: 'O', shake: Math.sin(t * 45) * 3}; }
+  if (lg) { oExpr = 'angry'; oArms = 'cross'; ofx = {sweat: true}; }
+  if (sonUp) { oExpr = 'angry'; oArms = 'point'; ofx = {vein: true, lines: true, mouth: 'O', shake: Math.sin(t * 45) * 7}; }
   if (t >= st('more2') && t < st('twist')) { oExpr = 'smile'; oArms = undefined; }
   if (t >= st('twist') && t < st('pressure')) { oExpr = 'nervous'; oArms = undefined; }
   if (t >= st('pressure')) { oExpr = 'worried'; oArms = undefined; }
@@ -295,32 +311,33 @@ const CALP: V3 = [CAL.x, CAL.y, CAL.z];
 const CARD: V3 = [TABLE.x + 0.35, 0.45, TABLE.z + 0.05];
 
 export const SHOTS: Shot[] = [
-  {name: 'hook', set: 'office', s: 0, e: st('yousee'), a: C([-1.0, 0.72, 3.7], [-1.0, 1.28, -1.2], 58, 0.03), b: C([-0.95, 0.85, 1.5], PARENTS, 44, 0.02), focus: (t) => (t < T_REST - 0.3 ? FAM : PARENTS), blur: 9},
-  {name: 'yousee', set: 'office', s: st('yousee'), e: st('setup'), a: C([-0.5, 1.25, 0.9], [SONP[0], 1.0, SONP[2]], 54, -0.04), b: C([-0.1, 1.2, 0.6], [SONP[0], 1.0, SONP[2]], 50, -0.03), focus: () => OH, blur: 12, xfade: true, push: [W('yousee', 'fix')]},
+  {name: 'hook', set: 'office', s: 0, e: st('yousee'), a: C([-1.0, 0.95, 3.1], [-0.95, 1.05, -1.2], 56, 0.03), b: C([-0.95, 0.85, 1.5], PARENTS, 44, 0.02), focus: (t) => (t < T_REST - 0.3 ? FAM : PARENTS), blur: 9},
+  {name: 'yousee', set: 'office', s: st('yousee'), e: st('setup'), a: C([-0.5, 1.25, 0.9], [SONP[0], 1.0, SONP[2]], 54, -0.04), b: C([-0.1, 1.2, 0.6], [SONP[0], 1.0, SONP[2]], 50, -0.03), focus: () => OH, blur: 12, push: [W('yousee', 'fix')]},
   {name: 'setup_son', set: 'office', s: st('setup'), e: W('setup', 'Mom') - 0.1, a: C([1.20, 1.02, 0.4], OH, 40, 0.03), b: C([1.25, 1.03, 0.1], OH, 38, 0.03), focus: () => OH, blur: 14, push: [W('setup', 'fights')], pushK: 0.07},
   {name: 'setup_mom', set: 'office', s: W('setup', 'Mom') - 0.1, e: W('setup', 'Dad') - 0.1, a: C([-0.18, 1.17, -0.2], MH, 38, -0.04), b: C([-0.23, 1.18, -0.4], MH, 36, -0.04), focus: () => MH, blur: 15},
   {name: 'setup_dad', set: 'office', s: W('setup', 'Dad') - 0.1, e: W('setup', 'And#2') - 0.05, a: C([-0.95, 1.17, -0.2], headOf(DADP, true), 38, 0.05), b: C([-1.00, 1.18, -0.45], headOf(DADP, true), 36, 0.06), focus: () => headOf(DADP, true), blur: 15},
   {name: 'setup_sis', set: 'office', s: W('setup', 'And#2') - 0.05, e: st('therapist'), a: C([0.67, 1.0, 0.1], SH, 40, 0.0), b: C([0.62, 1.0, -0.2], SH, 36, 0.0), focus: () => SH, blur: 15},
-  {name: 'therapist', set: 'office', s: st('therapist'), e: st('hero_line1'), a: C([-0.7, 1.2, 3.0], THH, 46, 0.02), b: C([-1.0, 1.2, 2.6], THH, 44, 0.02), focus: () => THH, blur: 12, xfade: true},
+  {name: 'therapist', set: 'office', s: st('therapist'), e: st('hero_line1'), a: C([-0.7, 1.2, 3.0], THH, 46, 0.02), b: C([-1.0, 1.2, 2.6], THH, 44, 0.02), focus: () => THH, blur: 12},
   {name: 'hero_line1', set: 'office', s: st('hero_line1'), e: st('mock1') - 0.4, a: C([-1.15, 0.8, 2.7], THH, 42, 0.02), b: C([-1.2, 0.82, 2.45], THH, 40, 0.02), focus: () => THH, blur: 15},
   {name: 'mock1', set: 'office', s: st('mock1') - 0.4, e: st('laugh_room'), a: C([-0.7, 0.78, -0.25], headOf(DADP, true), 44, -0.1), b: C([-0.78, 0.8, -0.5], headOf(DADP, true), 40, -0.12), focus: () => headOf(DADP, true), blur: 15, push: [W('mock1', 'failing')], pushK: 0.07},
-  {name: 'laugh_room', set: 'office', s: st('laugh_room'), e: st('more1'), a: C([0.25, 0.82, 3.1], [0.2, 1.1, -1.6], 72, 0.05), b: C([0.25, 0.84, 2.85], [0.2, 1.1, -1.6], 70, 0.03), focus: () => FAM, blur: 6, exact: true},
+  {name: 'laugh_room', set: 'office', s: st('laugh_room'), e: st('more1'), a: C([-0.4, 1.0, 1.95], [-0.4, 1.0, -1.7], 62, 0.05), b: C([-0.4, 1.0, 1.7], [-0.4, 1.0, -1.7], 60, 0.03), focus: () => FAM, blur: 6, exact: true},
   {name: 'more1', set: 'office', s: st('more1'), e: T_UP - 0.05, a: C([1.6, 1.6, -0.4], CALP, 44, 0.02), b: C([1.9, 1.75, -1.0], CALP, 40, 0.02), focus: () => CALP, blur: 10, exact: true},
   {name: 'more1b', set: 'office', s: T_UP - 0.05, e: W('more1', 'she') - 0.1, a: C([0.40, 1.25, 1.3], [1.6, 1.25, -1.0], 46, -0.05), b: C([0.50, 1.25, 1.0], [1.6, 1.25, -1.0], 44, -0.05), focus: () => [1.6, 1.2, -1.0], blur: 12},
   {name: 'more1c', set: 'office', s: W('more1', 'she') - 0.1, e: st('mock2'), a: C([-0.7, 0.8, 3.0], THH, 44, 0.03), b: C([-0.9, 0.82, 2.7], THH, 40, 0.03), focus: () => THH, blur: 12},
   {name: 'mock2', set: 'office', s: st('mock2'), e: st('more2'), a: C([-1.55, 0.78, -0.25], headOf(DADP, true), 44, 0.1), b: C([-1.52, 0.8, -0.5], headOf(DADP, true), 40, 0.12), focus: () => headOf(DADP, true), blur: 15, push: [W('mock2', 'grounded')], pushK: 0.07},
-  {name: 'montage', set: 'study', s: st('more2'), e: T_GRADE - 0.12, a: C([-0.3, 1.72, 1.2], [-0.08, 0.9, -0.9], 52, 0.02), b: C([-0.22, 1.68, 0.92], [-0.05, 0.9, -0.9], 48, -0.02), focus: () => [0, 1.0, -0.9], blur: 7, xfade: true, exact: true},
+  {name: 'montage', set: 'study', s: st('more2'), e: T_GRADE - 0.12, a: C([-0.3, 1.72, 1.2], [-0.08, 0.9, -0.9], 52, 0.02), b: C([-0.22, 1.68, 0.92], [-0.05, 0.9, -0.9], 48, -0.02), focus: () => [0, 1.0, -0.9], blur: 7, exact: true},
   {name: 'more2b', set: 'office', s: T_GRADE - 0.12, e: st('twist'), a: C([CARD[0], CARD[1] + 0.75, CARD[2] + 0.06], CARD, 44, 0.25), b: C([CARD[0], CARD[1] + 0.55, CARD[2] + 0.05], CARD, 40, 0.1), focus: () => CARD, blur: 14, exact: true},
-  {name: 'twist', set: 'office', s: st('twist'), e: W('twist', 'And#3') - 0.08, a: C([-0.68, 1.4, 1.4], [-0.68, 1.5, -1.2], 46, 0.05), b: C([-0.68, 1.45, 0.95], [-0.68, 1.5, -1.2], 42, -0.04), focus: () => [-0.68, 1.55, -1.2], blur: 11, xfade: true},
+  {name: 'twist', set: 'office', s: st('twist'), e: W('twist', 'And#3') - 0.08, a: C([-0.68, 1.4, 1.4], [-0.68, 1.5, -1.2], 46, 0.05), b: C([-0.68, 1.45, 0.95], [-0.68, 1.5, -1.2], 42, -0.04), focus: () => [-0.68, 1.55, -1.2], blur: 11},
   {name: 'twist_b', set: 'office', s: W('twist', 'And#3') - 0.08, e: st('sit'), a: C([0.6, 0.85, 0.5], [0.55, 1.25, -1.3], 44, -0.14), b: C([0.58, 0.9, 0.1], [0.55, 1.22, -1.3], 40, -0.1), focus: () => headOf(SIS_UP, false, true), blur: 14, push: [W('twist', 'skipping')]},
   {name: 'sit', set: 'office', s: st('sit'), e: st('buthow'), a: C([-1.08, 1.45, 1.6], [-1.1, 1.45, -1.2], 44, 0.04), b: C([-1.18, 1.05, 0.5], [-1.2, 1.15, SZ], 42, 0.03), focus: (t) => DH(t), blur: 12},
   {name: 'buthow', set: 'office', s: st('buthow'), e: st('well'), a: C([-0.8, 1.2, 2.9], THH, 44), b: C([-1.1, 1.2, 2.5], THH, 40), focus: () => THH, blur: 13},
-  {name: 'well', set: 'kitchen', s: st('well'), e: st('cooker2'), a: C([1.15, 1.0, 2.7], [0.6, 1.25, -0.95], 52), b: C([1.05, 1.02, 2.45], [0.6, 1.25, -0.95], 50), focus: () => COOKER_TOP, blur: 8, xfade: true, exact: true},
-  {name: 'cooker2', set: 'kitchen', s: st('cooker2'), e: st('pressure'), a: C([0.12, 3.15, -0.55], [0.0, 1.2, -0.95], 52, 0.2), b: C([0.7, 1.0, 3.0], [0.55, 1.2, -0.95], 58, 0.05), focus: () => COOKER, blur: 7, exact: true},
-  {name: 'pressure', set: 'office', s: st('pressure'), e: st('label'), a: C([-0.5, 1.45, 2.9], [-0.55, 1.35, -1.9], 54), b: C([-0.55, 1.45, 2.3], [-0.55, 1.4, -1.9], 52), focus: () => [-0.55, 1.3, SZ], blur: 8, xfade: true},
+  {name: 'well', set: 'kitchen', s: st('well'), e: st('cooker2'), a: C([0.6, 1.05, 2.9], [0.42, 1.2, -0.8], 50), b: C([0.55, 1.07, 2.6], [0.42, 1.2, -0.8], 48), focus: () => COOKER_TOP, blur: 8, exact: true},
+  {name: 'cooker2', set: 'kitchen', s: st('cooker2'), e: T_BURST - 0.12, a: C([0.75, 2.75, 0.65], [0.0, 1.72, -0.95], 40, 0.06), b: C([0.66, 2.66, 0.45], [0.0, 1.74, -0.95], 36, 0.08), focus: () => COOKER_TOP, blur: 5, exact: true},
+  {name: 'burst', set: 'kitchen', s: T_BURST - 0.12, e: st('pressure'), a: C([0.55, 1.05, 2.9], [0.42, 1.2, -0.8], 54, 0.05), b: C([0.6, 1.05, 3.2], [0.42, 1.22, -0.8], 56, 0.03), focus: () => COOKER, blur: 7, exact: true},
+  {name: 'pressure', set: 'office', s: st('pressure'), e: st('label'), a: C([-0.4, 1.3, 2.7], [-0.4, 1.4, -1.9], 58), b: C([-0.4, 1.3, 2.3], [-0.4, 1.42, -1.9], 56), focus: () => [-0.55, 1.3, SZ], blur: 8},
   {name: 'label', set: 'office', s: st('label'), e: T_NAME - 0.05, a: C([1.05, 1.05, 0.45], [SONP[0], 0.95, SONP[2]], 40, -0.03), b: C([1.25, 1.03, -0.05], [SONP[0], 0.95, SONP[2]], 36, -0.03), focus: () => OH, blur: 14, push: [W('label', 'different')], pushK: 0.07},
-  {name: 'label_b', set: 'office', s: T_NAME - 0.05, e: st('final'), a: C([0.25, 0.82, 3.1], [0.2, 1.1, -1.6], 72, -0.02), b: C([0.25, 0.84, 2.9], [0.2, 1.1, -1.6], 71, -0.02), focus: () => FAM, blur: 6, exact: true},
-  {name: 'final', set: 'office', s: st('final'), e: W('final', 'But') - 0.1, a: C([1.25, 1.1, 0.75], OH, 42, 0.02), b: C([1.3, 1.08, 0.4], OH, 40, 0.02), focus: () => OH, blur: 14, xfade: true},
+  {name: 'label_b', set: 'office', s: T_NAME - 0.05, e: st('final'), a: C([0.2, 1.0, 3.4], [0.2, 1.05, -1.6], 62, -0.02), b: C([0.2, 1.0, 3.2], [0.2, 1.05, -1.6], 60, -0.02), focus: () => FAM, blur: 6, exact: true},
+  {name: 'final', set: 'office', s: st('final'), e: W('final', 'But') - 0.1, a: C([1.25, 1.1, 0.75], OH, 42, 0.02), b: C([1.3, 1.08, 0.4], OH, 40, 0.02), focus: () => OH, blur: 14},
   {name: 'final_b', set: 'office', s: W('final', 'But') - 0.1, e: TOTAL, a: C([0.95, 1.15, 1.6], [1.15, 0.8, -1.4], 50, -0.02), b: C([0.2, 1.4, 4.4], [0.2, 0.78, -1.6], 66, -0.03), focus: (t) => (t < T_NEED ? OH : FAM), blur: 6, exact: true},
 ];
 
@@ -466,8 +483,10 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
   }
   if (shot.set === 'kitchen') {
     const shocked = t >= T_BURST - 0.1;
-    actors = [{spec: {who: 'mom', o: MOM, expr: shocked ? 'shock' : t >= W('well', 'don') ? 'unbothered' : 'neutral', seed: 9, facing: -1, look: -0.7, blink: blinkAt(t, 3),
-      fx: {arms: shocked ? 'shrug' : 'hips', sweat: shocked}, tilt: shocked ? 4 : 0}, pos: [1.2, 0, -0.45]}];
+    const whist = t >= W('well', 'whistle') - 0.05 && t < W('well', 'don');
+    const blocking = t >= T_PLUG - 0.1 && !shocked;
+    actors = [{spec: {who: 'mom', o: MOM, expr: shocked ? 'shock' : blocking ? 'stern' : whist ? 'stern' : t >= W('well', 'don') ? 'unbothered' : 'neutral', seed: 9, facing: -1, look: whist || blocking ? -0.95 : -0.7, blink: blinkAt(t, 3),
+      fx: {arms: shocked ? 'shrug' : blocking ? 'point' : 'hips', sweat: shocked}, tilt: shocked ? 4 : 0, headTilt: whist ? -6 : 0}, pos: [0.85, 0, -0.4]}];
   }
   // characters are NEVER blurred: the sharp zone spans every visible character (+ margin); only what lies
   // beyond them (or in front of the nearest one) gets lens blur
@@ -496,9 +515,10 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
       {shot.set === 'office' && !sonUp ? <Sprite k="tag" p={tagPos} s={0.3} a={tagA} cam={camA} rot={-0.12} /> : null}
       {shot.set === 'office' ? (
         <>
-          <Sprite k="money" p={[-1.5, 2.05, SZ - 0.05]} s={0.55} a={pop(W('pressure', 'Money'))} cam={camA} />
-          <Sprite k="rings" p={[-0.55, 2.15, SZ - 0.05]} s={0.55} a={pop(W('pressure', 'Fights'))} cam={camA} />
-          <Sprite k="storm" p={[0.4, 2.05, SZ - 0.05]} s={0.6} a={pop(W('pressure', 'Stuff'))} cam={camA} />
+          <Sprite k="money" p={[DADP[0], 1.88, SZ - 0.05]} s={0.42} a={pop(W('pressure', 'Money'))} cam={camA} />
+          <Sprite k="rings" p={[MOMP[0], 1.98, SZ - 0.05]} s={0.42} a={pop(W('pressure', 'Fights'))} cam={camA} />
+          <Sprite k="sheep" p={[SONP[0] + 0.34, 1.42, SONP[2] + 0.05]} s={0.36} a={pop(W('final', 'black'))} cam={camA} />
+          <Sprite k="storm" p={[SISP[0], 1.86, SZ - 0.05]} s={0.46} a={pop(W('pressure', 'Stuff'))} cam={camA} />
         </>
       ) : null}
       {PBR(shot.set) ? <HDRI name="apartment" intensity={shot.set === 'office' ? 0.5 : 0.12} /> : null}
@@ -550,8 +570,6 @@ const FastForward: React.FC = () => {
   const roll = ((t * 900) % 1920);
   return (
     <AbsoluteFill style={{pointerEvents: 'none'}}>
-      <div style={{position: 'absolute', inset: 0, background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.07) 0 3px, transparent 3px 7px)'}} />
-      <div style={{position: 'absolute', left: 0, right: 0, top: roll, height: 46, background: 'rgba(255,255,255,0.10)'}} />
       <div style={{position: 'absolute', left: 70, top: 150, fontFamily: 'PoppinsB', fontSize: 92, color: '#ffffff', WebkitTextStroke: '10px #141019', paintOrder: 'stroke fill', opacity: on ? 1 : 0.55, letterSpacing: -6}}>▶▶</div>
       <div style={{position: 'absolute', left: 230, top: 168, fontFamily: 'PoppinsB', fontSize: 62, color: '#ffe04a', WebkitTextStroke: '9px #141019', paintOrder: 'stroke fill'}}>×16</div>
     </AbsoluteFill>
