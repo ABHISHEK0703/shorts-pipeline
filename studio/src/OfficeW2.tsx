@@ -200,7 +200,7 @@ const SchoolDetails: React.FC<{mt: ReturnType<typeof useMats>}> = ({mt}) => {
   return (
     <group>
       <group position={[4.97, 1.6, -1.6]} rotation={[0, -Math.PI / 2, 0]}>
-        <mesh material={mt.darkwood}><boxGeometry args={[1.5, 1.05, 0.04]} /></mesh>
+        <mesh><boxGeometry args={[1.5, 1.05, 0.04]} /><meshStandardMaterial color="#4a3020" roughness={0.6} /></mesh>   {/* plain: wood grain streaked on the thin edge */}
         <mesh position={[0, 0, 0.022]}><planeGeometry args={[1.4, 0.96]} /><meshStandardMaterial map={board} roughness={0.95} /></mesh>
       </group>
       <group position={[-3.22, 0.53, -0.1]}>
@@ -233,7 +233,7 @@ export const OfficeSet: React.FC<{t: number; week: number; grade: string}> = ({t
       {/* light: warm sun through the window + a soft interior fill + warm lamp practicals */}
       {/* Ricks Clips interior: bare bulbs on cords over each character group, dark walls, warm pools on the floor */}
       {/* late-morning school day: sun pouring through the big window, bright sky bounce, warm floor bounce */}
-      <directionalLight position={[-9, 6.5, -6]} intensity={3.0} color="#fff0d6" castShadow shadow-intensity={0.5} shadow-mapSize={[2048, 2048]} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-bias={-0.0004} />
+      <directionalLight position={[-9, 6.5, -6]} intensity={3.0} color="#fff0d6" castShadow shadow-intensity={0.5} shadow-normalBias={0.035} shadow-mapSize={[2048, 2048]} shadow-camera-left={-6} shadow-camera-right={6} shadow-camera-top={6} shadow-camera-bottom={-6} shadow-bias={-0.0004} />
       <hemisphereLight args={['#dfefff', '#a07a58', 0.5]} />
       <pointLight position={[0.5, 1.7, 1.6]} intensity={1.1} distance={6} color="#fff6e8" />
       <SunShafts />

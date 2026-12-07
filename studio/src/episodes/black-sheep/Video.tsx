@@ -467,6 +467,9 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
   const fp = new THREE.Vector3(...shot.focus(t));
   fx.lens.focus = Math.max(0.3, fp.sub(cam.position).dot(fwd));
   fx.lens.cInf = PBR(shot.set) ? shot.blur * 0.25 : shot.blur;
+  // interiors: frames/curtains/shelves sit only cm proud of the wall (<1% depth jump) and furniture edges are rounded,
+  // so the outdoor ink thresholds flicker into DASHED lines. Interior thresholds give continuous solid lines.
+  if (PBR(shot.set)) fx.ink.set({depthLo: 0.0015, depthHi: 0.004, angleLo: 18, angleHi: 28, distNear: 1.5, distFar: 12, widthNear: 4.2, widthFar: 3.2});
   fx.vig.darkness = shot.set === 'office' ? 0.22 : 0.5;
   const camV = new THREE.Vector3(...c.p);
   const camA = c.p as unknown as number[];

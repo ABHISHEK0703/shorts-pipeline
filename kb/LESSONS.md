@@ -53,3 +53,5 @@
 - Mind prop scale (CK=1.55 cooker) when aiming close-ups.
 - No white flash transitions: a flash placed before a cut washes out the outgoing frames (read as a glitch). Hard cuts.
 - SEATING RULE (user 2026-12-07, after I sank the therapist into the armchair): the card goes just IN FRONT of the furniture's frontmost face (base/arms), never inside it — legs and lower body must always be fully visible. Seated legs: knees forward and apart, shins angling back under them (visible bend). Check every seated character on a still BEFORE rendering.
+- OUTLINES (user 2026-12-07 "dashed outlines on curtains/frames/book rack"): interiors need ink.set({depthLo 0.0015, depthHi 0.004, angleLo 18, angleHi 28, distNear 1.5, distFar 12}) — outdoor thresholds break wall-hugging objects and rounded edges into dashes. Thin wood-textured edges at grazing angles streak: use plain colour; add shadow-normalBias (0.03) to shadow-casting lights (acne stripes).
+- Additive light-cone haze between camera and a character tints the character (black hair -> brown). No cones in front of characters; check character colours match across sets with a pixel sample.

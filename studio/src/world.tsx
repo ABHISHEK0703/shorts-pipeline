@@ -370,7 +370,7 @@ export const HangingBulb: React.FC<{p: [number, number, number]; ceil: number; p
       <mesh position={[p[0], p[1] + 0.09, p[2]]}><cylinderGeometry args={[0.022, 0.026, 0.06, 16]} /><meshStandardMaterial color="#6b5a3e" metalness={0.8} roughness={0.35} /></mesh>
       <mesh position={[p[0], p[1], p[2]]}><sphereGeometry args={[0.055, 24, 16]} /><meshStandardMaterial color="#fff1cf" emissive="#ffe2a8" emissiveIntensity={6} toneMapped={false} /></mesh>
       <primitive object={tgt} />
-      <spotLight position={p} target={tgt} angle={angle} penumbra={0.75} decay={1.6} distance={9} intensity={14 * power} color={color} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-radius={6} />
+      <spotLight position={p} target={tgt} angle={angle} penumbra={0.75} decay={1.6} distance={9} intensity={14 * power} color={color} castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.03} shadow-radius={6} />
       <pointLight position={[p[0], p[1] - 0.12, p[2]]} intensity={1.1 * power} distance={4.5} decay={1.6} color={color} />
       {cone ? <mesh position={[p[0], p[1] - coneH / 2, p[2]]} material={coneMat} renderOrder={5} onUpdate={(m) => m.layers.set(3)}><cylinderGeometry args={[0.04, Math.tan(angle) * coneH * 0.82, coneH, 48, 1, true]} /></mesh> : null}
     </group>
