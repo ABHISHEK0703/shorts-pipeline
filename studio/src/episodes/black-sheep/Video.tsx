@@ -529,9 +529,18 @@ const Inner: React.FC<{shot: Shot; frame: number}> = ({shot, frame}) => {
       const ok = () => { const s2 = span(); return s2.lo >= SAFE_LO && s2.hi <= SAFE_HI; };
       place(0);
       if (!ok()) {
-        let lo = 0, hi = 7;
-        for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; place(m); if (ok()) hi = m; else lo = m; }
-        place(hi);
+        // widen the lens from the SAME spot first (camera doesn't travel, so nothing beside it slides into frame)
+        const f0 = c.f, fMax = Math.max(f0, 74);
+        c.f = fMax; place(0);
+        if (ok()) {
+          let lo = f0, hi = fMax;
+          for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; c.f = m; place(0); if (ok()) hi = m; else lo = m; }
+          c.f = hi; place(0);
+        } else {                                                   // last resort: dolly back at the widest lens
+          let lo = 0, hi = 7;
+          for (let i = 0; i < 16; i++) { const m = (lo + hi) / 2; place(m); if (ok()) hi = m; else lo = m; }
+          place(hi);
+        }
       }
     }
     camV.set(c.p[0], c.p[1], c.p[2]);
